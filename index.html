@@ -337,6 +337,51 @@ html[data-theme=snow] #offer.sx{background:linear-gradient(120deg,rgba(255,255,2
 .hp-t.op::after{content:'\2713';position:absolute;right:8px;bottom:6px;font-size:12px}
 .hp-msg{margin-top:22px;padding:18px 20px;border-radius:20px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);text-align:center;font-size:15px;line-height:1.6;min-height:60px;color:rgba(255,255,255,.92)}
 .hp-msg b{color:var(--ha)}
+/* ---- Christmas polish (preview/christmas-polish): pro hat, gifts list, stats, how-it-works, daily spin ---- */
+.hh{width:34px;height:30px;left:-5px;top:-17px}
+.hp-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+.hp-stat{padding:14px 10px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);text-align:center;min-width:0}
+.hp-stat b{display:block;font-family:var(--fh);font-size:16px;color:var(--ha);line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hp-stat span{display:block;margin-top:4px;font-size:11px;color:rgba(255,255,255,.65);font-weight:600}
+.hp-how{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.hp-step{padding:14px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1)}
+.hp-step i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ha);color:#0b0f1e;font-style:normal;font-weight:800;font-size:13px;margin-bottom:8px}
+.hp-step b{display:block;font-size:14px;margin-bottom:4px}
+.hp-step span{font-size:12px;line-height:1.5;color:rgba(255,255,255,.7)}
+.hp-list{margin-top:22px}
+.hp-list-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}
+.hp-list-h h3{margin:0;font-family:var(--fh);font-size:18px}
+.hp-list-h span{font-size:12px;color:rgba(255,255,255,.6);font-weight:700;white-space:nowrap}
+.hp-lrow{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);margin-bottom:8px}
+.hp-lrow.locked{opacity:.45}
+.hp-lrow.won{border-color:rgba(242,211,122,.45);background:rgba(242,211,122,.08)}
+.hp-lday{flex:none;width:54px;font-family:var(--fh);font-size:12px;font-weight:800;letter-spacing:.05em;color:var(--ha)}
+.hp-lday em{display:block;font-style:normal;font-size:9px;letter-spacing:.14em;color:#fff;opacity:.75}
+.hp-lgift{flex:1;min-width:0;font-size:14px;font-weight:600}
+.hp-lgift small{display:block;font-size:11px;color:rgba(255,255,255,.6);font-weight:500}
+.hp-lst{flex:none;font-size:12px;font-weight:800}
+.hp-lst .won-t{color:var(--ha)}
+.hp-spin{padding:8px 16px;border-radius:999px;border:0;background:var(--ha);color:#0b0f1e;font-weight:800;font-size:12px;cursor:pointer}
+.hp-spin:active{transform:scale(.96)}
+.hp-lock{color:rgba(255,255,255,.6);font-weight:700;display:inline-flex;align-items:center;gap:5px}
+.hp-lock svg{width:12px;height:12px}
+.spin{position:fixed;inset:0;z-index:59;display:grid;place-items:center;padding:18px;background:radial-gradient(700px 420px at 50% 0,rgba(20,85,61,.55),transparent 70%),rgba(3,6,15,.82);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s;color:#fff;text-align:center;overflow:auto}
+.spin.on{opacity:1;visibility:visible}
+.sp-w{position:relative;width:min(430px,100%);margin:auto;padding:26px 20px 24px;border-radius:28px;background:linear-gradient(180deg,#0d3b2a,#071018 75%);border:1px solid rgba(242,211,122,.35);box-shadow:0 30px 70px rgba(0,0,0,.6)}
+.sp-x{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:18px;cursor:pointer}
+.sp-k{display:block;font-size:11px;letter-spacing:.26em;font-weight:800;color:var(--ha)}
+.sp-w h3{margin:8px 0 4px;font-family:var(--fh);font-size:26px}
+.sp-sub{margin:0 0 14px;font-size:14px;color:rgba(255,255,255,.75)}
+.sp-sub b{color:var(--ha)}
+.sp-wheel{position:relative;width:min(280px,78vw);margin:0 auto}
+.sp-ptr{position:absolute;top:-4px;left:50%;transform:translateX(-50%);z-index:2;width:0;height:0;border-left:11px solid transparent;border-right:11px solid transparent;border-top:18px solid #f2d37a;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+.sp-wsvg svg{width:100%;height:auto;display:block;filter:drop-shadow(0 18px 30px rgba(0,0,0,.5))}
+.sp-res{min-height:26px;margin:14px 0 10px;font-size:15px;line-height:1.5}
+.sp-res b{color:var(--ha)}
+.sp-go{padding:15px 44px;border-radius:999px;border:0;background:linear-gradient(135deg,#f2d37a,#d4af37);color:#0b0f1e;font-weight:800;font-size:16px;letter-spacing:.06em;box-shadow:0 14px 30px -10px rgba(212,175,55,.7);cursor:pointer}
+.sp-go:disabled{opacity:.5;cursor:default}
+.sp-go:active{transform:scale(.97)}
+@media(max-width:520px){.hp-stat b{font-size:13px}.hp-how{grid-template-columns:1fr}.hp-lrow{padding:10px}}
 /* ---- Log-trade form + trade detail (preview/christmas-2026) ---- */
 /* NOTE: design class .tw renamed to .lfw here — live .tw is a table wrapper. */
 #tl,#td{position:fixed;inset:0;z-index:58;overflow:auto;overscroll-behavior:contain;background:radial-gradient(900px 480px at 80% -10%,rgba(var(--accr),.18),transparent 65%),var(--bg);transform:translateY(102%);transition:transform .5s cubic-bezier(.2,1,.3,1);visibility:hidden}
@@ -1155,7 +1200,8 @@ function hpOpen(){
   for(var n=1;n<=25;n++){var at=end-(25-n)*864e5,dt=new Date(at),op=localStorage.getItem('pv_hpo_'+H.key+'_'+n)==='1',un=now>=at,td=un&&now<at+864e5;cells+='<button type=button class="hp-t '+(op?'op':un?'un':'lk')+(td&&!op?' td':'')+'" data-hpg="'+n+'"'+(un?'':' disabled')+'><small>'+dt.toLocaleDateString('en-US',{month:'short'})+'</small><b>'+dt.getDate()+'</b></button>'}
   v.style.setProperty('--h1',H.c1);v.style.setProperty('--h2',H.c2);v.style.setProperty('--ha',H.acc);
   v.className='hp on';
-  v.innerHTML='<div class=hp-w><div class=hp-top><button type=button class=hp-back data-hpback aria-label=Back>\u2039</button><span>'+esc(H.tag)+'</span></div><div class=hp-hero><div class=hp-ico>'+holGift(H.acc)+'</div><h2>'+esc(H.title)+'</h2><p>'+(t>0?days+(days===1?' day':' days')+' to go':'It is today')+'</p></div><div class=hp-cal>'+cells+'</div><div class=hp-msg id=hpmsg>Tap a lit day to open its gift.</div></div>';
+  v.innerHTML='<div class=hp-w><div class=hp-top><button type=button class=hp-back data-hpback aria-label=Back>\u2039</button><span>'+esc(H.tag)+'</span></div><div class=hp-hero><div class=hp-ico>'+holGift(H.acc)+'</div><h2>'+esc(H.title)+'</h2><p>'+(t>0?days+(days===1?' day':' days')+' to go':'It is today')+'</p></div><div class=hp-cal>'+cells+'</div><div class=hp-msg id=hpmsg>Tap a lit day to spin for its gift.</div><div id=hpstats></div><div id=hphow></div><div id=hplist></div></div>';
+  hpExtrasSync();
   v.scrollTop=0;
 }
 function hpoSync(){
@@ -1166,11 +1212,13 @@ function hpoSync(){
   o.style.setProperty('--ha',H.acc);o.style.setProperty('--h1',H.c1);o.style.setProperty('--h2',H.c2);
   o.innerHTML='<span class=hpo-ico>'+holGift(H.acc)+'</span><i></i>';
 }
+var _hg=0;
 function hatSVG(k){
   if(k==='burst')return '<svg viewBox="0 0 40 40"><path d="M6 36 L20 4 L34 36 Z" style="fill:var(--ha)"/><rect x="8" y="29" width="24" height="3" style="fill:#fff"/><circle cx="20" cy="4" r="3.5" style="fill:#fff"/></svg>';
   if(k==='crescent')return '<svg viewBox="0 0 40 40"><path d="M5 32 Q20 4 35 32 Z" style="fill:var(--ha)"/><path d="M13 27 Q20 14 27 27" style="fill:none;stroke:#fff;stroke-width:3"/></svg>';
   if(k==='lantern')return '<svg viewBox="0 0 40 40"><path d="M8 30 Q20 2 32 30 Z" style="fill:var(--ha)"/><rect x="6" y="28" width="28" height="6" rx="3" style="fill:#fff"/></svg>';
-  return '<svg viewBox="0 0 40 40"><path d="M6 30 Q14 6 30 10 Q34 4 36 14 Q28 18 34 30 Z" style="fill:#d6283b"/><rect x="4" y="26" width="32" height="8" rx="4" style="fill:#ffffff"/><circle cx="36" cy="13" r="3.5" style="fill:#ffffff"/></svg>';
+  var id='hg'+(++_hg);
+  return '<svg viewBox="0 0 64 56" aria-hidden="true"><defs><linearGradient id="'+id+'r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2495C"/><stop offset=".55" stop-color="#D81E32"/><stop offset="1" stop-color="#A80E24"/></linearGradient><radialGradient id="'+id+'p" cx=".38" cy=".34" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#f2f6fb"/><stop offset="1" stop-color="#d7e0ec"/></radialGradient></defs><path d="M7,40 C10,22 19,9 31,6 C39,4 47,8 51,15 C54,20 53,25 48,27 C44,29 40,28 38,32 C36,35 33,38 28,39 C20,40 12,41 7,40 Z" fill="url(#'+id+'r)"/><path d="M13,34 C15,22 21,13 29,10" fill="none" stroke="#ffffff" stroke-opacity=".3" stroke-width="3" stroke-linecap="round"/><path d="M5,39 Q26,35 47,39 L47,42 Q44,47 40,43 Q36,48 31,43 Q26,48 21,43 Q16,48 12,43 Q8,47 5,42 Z" fill="#c7d3e4" opacity=".35" transform="translate(0,1)"/><path d="M5,39 Q26,35 47,39 L47,42 Q44,47 40,43 Q36,48 31,43 Q26,48 21,43 Q16,48 12,43 Q8,47 5,42 Z" fill="#ffffff"/><circle cx="53.5" cy="26" r="5.8" fill="url(#'+id+'p)"/><circle cx="49.5" cy="22" r="1.8" fill="#ffffff"/><circle cx="57.5" cy="22.5" r="1.8" fill="#ffffff"/><circle cx="53.5" cy="31" r="1.8" fill="#ffffff"/><circle cx="51.5" cy="24" r="1.2" fill="#ffffff" opacity=".9"/></svg>';
 }
 function hatSync(){
   document.querySelectorAll('.hh').forEach(function(x){x.remove()});
@@ -1248,42 +1296,163 @@ function xmasShowGift(n,g,again){
   else if(g.kind==='daypass'){m.innerHTML='Day '+n+' gift: <b>'+esc(g.label)+'</b><br><span style="opacity:.75">Unlocked for 24 hours.</span>'}
   if(again)m.innerHTML+='<br><span style="opacity:.6">Already claimed — showing your gift again.</span>';
 }
-async function xmasClaim(n){
-  var H=holPick();if(!H)return;
+function xmasEffGift(n){
   var g=xmasGift(n);
+  if(g.kind==='trial'&&(SUBST.trial_used||(SUBST.trial&&SUBST.trial>Date.now())))return{kind:'code',code:'XMAS50',label:'50% off Pro',fallback:true};
+  return g;
+}
+async function xmasClaim(n){
+  var H=holPick();if(!H)return{st:false};
+  var g=xmasEffGift(n);
   var key='pv_hpo_'+H.key+'_'+n;
-  if(localStorage.getItem(key)==='1'){xmasShowGift(n,g,true);return}
-  if(g.kind==='trial'&&!sbAuthed()){toast('Sign in to claim your 7-day Pro trial.');return}
-  if(g.kind==='trial'&&(SUBST.trial_used||(SUBST.trial&&SUBST.trial>Date.now()))){
-    g={kind:'code',code:'XMAS50',label:'50% off Pro',fallback:true};
-  }
+  if(localStorage.getItem(key)==='1'){xmasShowGift(n,g,true);return{st:'again',g:g}}
+  if(g.kind==='trial'&&!sbAuthed()){toast('Sign in to claim your 7-day Pro trial.');return{st:false,g:g}}
   if(g.kind==='code'){
     var pre=await xmasCheckCode(g.code);
-    if(!pre){toast('This gift code is not ready yet — try again soon.');return}
+    if(!pre){toast('This gift code is not ready yet — try again soon.');return{st:false,g:g}}
   }
   if(sbAuthed()){
     var r;
-    try{r=await sbRest('POST','gift_claims',{user_id:SBID,holiday_key:H.key,day:n,gift:g.kind+(g.code?':'+g.code:g.feat?':'+g.feat:'')},true)}catch(e){toast('Could not save your gift — check connection and try again.');return}
+    try{r=await sbRest('POST','gift_claims',{user_id:SBID,holiday_key:H.key,day:n,gift:g.kind+(g.code?':'+g.code:g.feat?':'+g.feat:'')},true)}catch(e){toast('Could not save your gift — check connection and try again.');return{st:false,g:g}}
     if(!r.ok){
-      if(r.st===409){try{localStorage.setItem(key,'1')}catch(e){}xmasShowGift(n,g,true);return}
-      toast('Could not save your gift — check connection and try again.');return;
+      if(r.st===409){try{localStorage.setItem(key,'1')}catch(e){}xmasShowGift(n,g,true);hpExtrasSync();return{st:'again',g:g}}
+      toast('Could not save your gift — check connection and try again.');return{st:false,g:g};
     }
   }
   var ok=await xmasApply(g,n);
-  if(!ok)return;
+  if(!ok)return{st:false,g:g};
   try{localStorage.setItem(key,'1')}catch(e){}
   var tile=document.querySelector('[data-hpg="'+n+'"]');if(tile)tile.className='hp-t op';
   xmasShowGift(n,g,false);
+  hpExtrasSync();
   vib(10);
+  return{st:'won',g:g};
+}
+/* ---- Christmas polish: presents-page extras (stats, how-it-works, gifts list) + daily spin ---- */
+var hpNextAt=0;
+function hpGiftSt(n){
+  var H=holPick();if(!H)return{st:'locked',at:0};
+  var end=new Date(H.date+'T00:00:00').getTime(),at=end-(25-n)*864e5;
+  if(localStorage.getItem('pv_hpo_'+H.key+'_'+n)==='1')return{st:'won',at:at};
+  if(Date.now()>=at)return{st:'open',at:at};
+  return{st:'locked',at:at};
+}
+function hpExtrasSync(){
+  var H=holPick();if(!H)return;
+  var ls=gid('hplist'),st=gid('hpstats'),hw=gid('hphow');
+  if(!ls&&!st&&!hw)return;
+  var end=new Date(H.date+'T00:00:00').getTime(),now=Date.now(),won=0,rows='',nextOpen=null,nextFuture=null;
+  for(var n=1;n<=25;n++){
+    var g=xmasGift(n),s=hpGiftSt(n),at=end-(25-n)*864e5,td=now>=at&&now<at+864e5;
+    if(s.st==='won')won++;
+    else if(s.st==='open'&&!nextOpen)nextOpen={n:n,g:g};
+    else if(s.st==='locked'&&!nextFuture)nextFuture={n:n,g:g,at:at};
+    var act=s.st==='won'?'<span class="won-t">Won ✓</span>':s.st==='open'?'<button type=button class="hp-spin" data-hpspin="'+n+'">Spin</button>':'<span class="hp-lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Locked</span>';
+    rows+='<div class="hp-lrow '+s.st+'"><span class="hp-lday">DAY '+n+(td?'<em>TODAY</em>':'')+'</span><span class="hp-lgift">'+esc(g.label)+(g.code?'<small>Code: '+esc(g.code)+'</small>':'')+'</span><span class="hp-lst">'+act+'</span></div>';
+  }
+  if(st){
+    var days=Math.max(0,Math.ceil((end-now)/864e5)),nxT='',nxS='';
+    if(nextOpen){nxT=esc(nextOpen.g.label);nxS='Spin now';hpNextAt=0}
+    else if(nextFuture){nxT=esc(nextFuture.g.label);nxS='<span id="hpnext">--:--:--</span>';hpNextAt=nextFuture.at}
+    else{nxT='All gifts won';nxS='25 of 25';hpNextAt=0}
+    st.innerHTML='<div class="hp-stats"><div class="hp-stat"><b>'+won+' / 25</b><span>Gifts won</span></div><div class="hp-stat"><b>'+nxT+'</b><span>'+nxS+'</span></div><div class="hp-stat"><b>'+days+'</b><span>'+(H.key==='christmas-2026'?'Days to Christmas':'Days to go')+'</span></div></div>';
+  }
+  if(hw&&!hw.innerHTML)hw.innerHTML='<div class="hp-how"><div class="hp-step"><i>1</i><b>Spin daily</b><span>Every day, spin the wheel for that day\'s gift.</span></div><div class="hp-step"><i>2</i><b>Win the day\'s gift</b><span>Every spin wins — the gift of the day is yours.</span></div><div class="hp-step"><i>3</i><b>Claim it</b><span>Your gift is applied instantly — code, points, trial or 1-day pass.</span></div></div>';
+  if(ls)ls.innerHTML='<div class="hp-list"><div class="hp-list-h"><h3>All 25 gifts</h3><span>'+won+' won · '+(25-won)+' to go</span></div>'+rows+'</div>';
+}
+function hpTick(){
+  var e=gid('hpnext');if(!e||!hpNextAt)return;
+  var t=hpNextAt-Date.now();
+  if(t<=0){hpExtrasSync();return}
+  var h=Math.floor(t/36e5),m=Math.floor(t/6e4)%60,s=Math.floor(t/1e3)%60;
+  e.textContent=(h<10?'0':'')+h+':'+(m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+}
+setInterval(hpTick,1000);
+function spinWheelSvg(n){
+  var cx=140,cy=140,R=126,segs=8,s='';
+  for(var i=0;i<segs;i++){
+    var a0=(i*45-90)*Math.PI/180,a1=((i+1)*45-90)*Math.PI/180;
+    var x0=(cx+R*Math.cos(a0)).toFixed(1),y0=(cy+R*Math.sin(a0)).toFixed(1),x1=(cx+R*Math.cos(a1)).toFixed(1),y1=(cy+R*Math.sin(a1)).toFixed(1);
+    var col=i%2?'#14553d':'#f2d37a';
+    s+='<path d="M'+cx+','+cy+' L'+x0+','+y0+' A'+R+','+R+' 0 0 1 '+x1+','+y1+' Z" fill="'+col+'"/>';
+    var am=((i+0.5)*45-90)*Math.PI/180,gx=cx+90*Math.cos(am),gy=cy+90*Math.sin(am),rot=((i+0.5)*45).toFixed(0);
+    var rib=i%2?'#0d3b2a':'#8a6d1f';
+    s+='<g transform="translate('+gx.toFixed(1)+','+gy.toFixed(1)+') rotate('+rot+')"><rect x="-9" y="-3" width="18" height="13" rx="2" fill="#fff" opacity=".94"/><rect x="-11" y="-8" width="22" height="6" rx="2" fill="#fff" opacity=".94"/><rect x="-1.6" y="-8" width="3.2" height="18" fill="'+rib+'"/><circle cx="-4.5" cy="-10" r="3" fill="#fff"/><circle cx="4.5" cy="-10" r="3" fill="#fff"/></g>';
+  }
+  for(var d=0;d<12;d++){
+    var ad=(d*30-90)*Math.PI/180,dx=cx+134*Math.cos(ad),dy=cy+134*Math.sin(ad);
+    s+='<circle cx="'+dx.toFixed(1)+'" cy="'+dy.toFixed(1)+'" r="3" fill="#f2d37a"/>';
+  }
+  var hub='<circle cx="140" cy="140" r="56" fill="#0A1628" stroke="#f2d37a" stroke-width="2.5"/><text x="140" y="136" text-anchor="middle" fill="#f2d37a" font-size="16" font-weight="800">DAY '+n+'</text><text x="140" y="156" text-anchor="middle" fill="#ffffff" font-size="9" letter-spacing="2" opacity=".75">SPIN TO WIN</text>';
+  return '<svg viewBox="0 0 280 280" aria-hidden="true"><circle cx="140" cy="140" r="139" fill="#0d3b2a" stroke="#f2d37a" stroke-width="3"/><g id="spw-segs" style="transform-origin:140px 140px">'+s+'</g>'+hub+'</svg>';
+}
+var _spinN=0,_spinning=false,_spinDeg=0;
+function spinOpen(n){
+  var H=holPick();if(!H)return;
+  var g=xmasEffGift(n);
+  var key='pv_hpo_'+H.key+'_'+n;
+  if(localStorage.getItem(key)==='1'){xmasShowGift(n,g,true);return}
+  var end=new Date(H.date+'T00:00:00').getTime(),at=end-(25-n)*864e5;
+  if(Date.now()<at){toast('This gift unlocks on '+new Date(at).toLocaleDateString('en-US',{month:'short',day:'numeric'})+'.');return}
+  _spinN=n;_spinning=false;
+  var v=gid('spin');
+  if(!v){v=document.createElement('div');v.id='spin';v.setAttribute('role','dialog');v.setAttribute('aria-label','Daily spin');document.body.appendChild(v)}
+  v.style.setProperty('--h1',H.c1);v.style.setProperty('--h2',H.c2);v.style.setProperty('--ha',H.acc);
+  v.className='spin on';
+  v.innerHTML='<div class=sp-w><button type=button class=sp-x data-spinclose aria-label=Close>×</button><span class=sp-k>DAY '+n+' · '+esc(H.tag)+'</span><h3>Spin to win</h3><p class=sp-sub>Today\'s gift: <b>'+esc(g.label)+(g.code?' · '+esc(g.code):'')+'</b></p><div class=sp-wheel><div class=sp-ptr></div><div class=sp-wsvg id=spw>'+spinWheelSvg(n)+'</div></div><div class=sp-res id=spres></div><button type=button class=sp-go data-spingo id=spgo>SPIN</button></div>';
+  if(g.kind==='trial'&&!sbAuthed()){
+    var b=gid('spgo');if(b){b.disabled=true;b.textContent='Sign in to spin'}
+    var r=gid('spres');if(r)r.innerHTML='Sign in to claim your 7-day Pro trial.';
+    return;
+  }
+  if(g.kind==='code'){
+    var b2=gid('spgo');if(b2){b2.disabled=true;b2.textContent='Checking…'}
+    xmasCheckCode(g.code).then(function(pre){
+      var b3=gid('spgo');if(!b3)return;
+      if(!pre){var r2=gid('spres');if(r2)r2.innerHTML='This gift code is not ready yet — try again soon.';return}
+      b3.disabled=false;b3.textContent='SPIN';
+    });
+  }
+}
+function spinClose(){var v=gid('spin');if(v)v.classList.remove('on')}
+async function spinGo(){
+  if(_spinning||!_spinN)return;
+  var b=gid('spgo');if(b)b.disabled=true;
+  _spinning=true;
+  var w=gid('spw-segs');
+  _spinDeg+=1800+Math.floor(Math.random()*360);
+  if(w){w.style.transition='transform 3.4s cubic-bezier(.12,.8,.08,1)';w.style.transform='rotate('+_spinDeg+'deg)'}
+  await new Promise(function(r){setTimeout(r,3600)});
+  var res;
+  try{res=await xmasClaim(_spinN)}catch(e){res={st:false}}
+  var r=gid('spres');
+  if(res&&res.st==='won'){
+    if(r)r.innerHTML='You won: <b>'+esc(res.g.label)+(res.g.code?' · '+esc(res.g.code):'')+'</b>';
+    if(typeof confetti==='function')confetti();
+  }else if(res&&res.st==='again'){
+    if(r)r.innerHTML='Already claimed — showing your gift again.';
+  }else{
+    if(r)r.innerHTML='Could not save your gift — check connection and try again.';
+    if(b){b.disabled=false;b.textContent='SPIN AGAIN'}
+    _spinning=false;
+    return;
+  }
+  _spinning=false;
+  if(b)b.style.display='none';
 }
 document.addEventListener('click',function(e){
   if(e.target.closest('[data-hvclose]')){hvClose();return}
   if(e.target.closest('[data-hvgo]')){hvClose();hpOpen();return}
   if(e.target.closest('[data-hpback]')){var hp=gid('hp');if(hp)hp.classList.remove('on');return}
+  if(e.target.closest('[data-spinclose]')){spinClose();return}
+  var sg=e.target.closest('[data-spingo]');if(sg){spinGo();return}
+  var sp=e.target.closest('[data-hpspin]');if(sp){spinOpen(+sp.dataset.hpspin);return}
   var g=e.target.closest('[data-hpg]');if(!g||g.disabled)return;
-  xmasClaim(+g.dataset.hpg);
+  var n=+g.dataset.hpg,H2=holPick();
+  if(H2&&localStorage.getItem('pv_hpo_'+H2.key+'_'+n)==='1'){xmasClaim(n);return}
+  spinOpen(n);
 });
-addEventListener('keydown',function(e){if(e.key==='Escape')hvClose()});
+addEventListener('keydown',function(e){if(e.key==='Escape'){hvClose();spinClose()}});
 if(typeof CMD!=='undefined')CMD.push(['Holiday reveal','Action',function(){hvOpen()}]);
 var _sHv=show;show=function(i){_sHv(i);if(i===0){var H=holPick();if(H&&!sessionStorage.getItem('pv_hvs_'+H.key)){sessionStorage.setItem('pv_hvs_'+H.key,'1');setTimeout(hvOpen,900)}}};
 var _sHp=show;show=function(i){_sHp(i);hpoSync()};
