@@ -1,6 +1,69 @@
 {
-  "updated": "2026-12-01T06:25:53.128902+00:00",
+  "updated": "2026-12-01T07:02:45.209874+00:00",
   "changes": [
+    {
+      "date": "2026-12-01",
+      "firm": "Alpha Capital Group",
+      "field": "promotion",
+      "old": "{\"code\": \"FUNDED40\", \"discount\": \"20% off\", \"expiry\": \"2026-11-30\"}",
+      "new": "",
+      "source": "https://alphacapitalgroup.uk/product",
+      "kind": "promo"
+    },
+    {
+      "date": "2026-12-01",
+      "firm": "BrightFunded",
+      "field": "promotion (5000 (2-Step))",
+      "old": "[{\"code\": null, \"discount\": \"35% OFF\", \"source_note\": \"BrightFunded official site sale price 2026-11-24\"}]",
+      "new": "[{\"code\": null, \"discount\": \"25% OFF\", \"source_note\": \"BrightFunded official site sale price 2026-12-01\"}]",
+      "source": "https://brightfunded.com/",
+      "kind": "promo"
+    },
+    {
+      "date": "2026-12-01",
+      "firm": "BrightFunded",
+      "field": "promotion (10000 (2-Step))",
+      "old": "[{\"code\": null, \"discount\": \"35% OFF\", \"source_note\": \"BrightFunded official site sale price 2026-11-24\"}]",
+      "new": "[{\"code\": null, \"discount\": \"25% OFF\", \"source_note\": \"BrightFunded official site sale price 2026-12-01\"}]",
+      "source": "https://brightfunded.com/",
+      "kind": "promo"
+    },
+    {
+      "date": "2026-12-01",
+      "firm": "BrightFunded",
+      "field": "promotion (25000 (2-Step))",
+      "old": "[{\"code\": null, \"discount\": \"35% OFF\", \"source_note\": \"BrightFunded official site sale price 2026-11-24\"}]",
+      "new": "[{\"code\": null, \"discount\": \"25% OFF\", \"source_note\": \"BrightFunded official site sale price 2026-12-01\"}]",
+      "source": "https://brightfunded.com/",
+      "kind": "promo"
+    },
+    {
+      "date": "2026-12-01",
+      "firm": "BrightFunded",
+      "field": "promotion (50000 (2-Step))",
+      "old": "[{\"code\": null, \"discount\": \"35% OFF\", \"source_note\": \"BrightFunded official site sale price 2026-11-24\"}]",
+      "new": "[{\"code\": null, \"discount\": \"25% OFF\", \"source_note\": \"BrightFunded official site sale price 2026-12-01\"}]",
+      "source": "https://brightfunded.com/",
+      "kind": "promo"
+    },
+    {
+      "date": "2026-12-01",
+      "firm": "BrightFunded",
+      "field": "promotion (100000 (2-Step))",
+      "old": "[{\"code\": null, \"discount\": \"35% OFF\", \"source_note\": \"BrightFunded official site sale price 2026-11-24\"}]",
+      "new": "[{\"code\": null, \"discount\": \"25% OFF\", \"source_note\": \"BrightFunded official site sale price 2026-12-01\"}]",
+      "source": "https://brightfunded.com/",
+      "kind": "promo"
+    },
+    {
+      "date": "2026-12-01",
+      "firm": "BrightFunded",
+      "field": "promotion (200000 (2-Step))",
+      "old": "[{\"code\": null, \"discount\": \"35% OFF\", \"source_note\": \"BrightFunded official site sale price 2026-11-24\"}]",
+      "new": "[{\"code\": null, \"discount\": \"25% OFF\", \"source_note\": \"BrightFunded official site sale price 2026-12-01\"}]",
+      "source": "https://brightfunded.com/",
+      "kind": "promo"
+    },
     {
       "date": "2026-11-26",
       "firm": "Funded Trader Markets",
@@ -2635,69 +2698,6 @@
       "field": "plan added (20000 (Instant EOD Trailing))",
       "old": "",
       "new": "200",
-      "source": "https://pipfarm.com/instant",
-      "kind": "other"
-    },
-    {
-      "date": "2026-10-27",
-      "firm": "PipFarm",
-      "field": "plan added (50000 (Instant EOD Trailing))",
-      "old": "",
-      "new": "400",
-      "source": "https://pipfarm.com/instant",
-      "kind": "other"
-    },
-    {
-      "date": "2026-10-27",
-      "firm": "PipFarm",
-      "field": "plan added (100000 (Instant EOD Trailing))",
-      "old": "",
-      "new": "600",
-      "source": "https://pipfarm.com/instant",
-      "kind": "other"
-    },
-    {
-      "date": "2026-10-27",
-      "firm": "PipFarm",
-      "field": "plan added (150000 (Instant EOD Trailing))",
-      "old": "",
-      "new": "900",
-      "source": "https://pipfarm.com/instant",
-      "kind": "other"
-    },
-    {
-      "date": "2026-10-27",
-      "firm": "PipFarm",
-      "field": "plan added (1000 (Instant Equity Trailing))",
-      "old": "",
-      "new": "5",
-      "source": "https://pipfarm.com/instant",
-      "kind": "other"
-    },
-    {
-      "date": "2026-10-27",
-      "firm": "PipFarm",
-      "field": "plan added (2500 (Instant Equity Trailing))",
-      "old": "",
-      "new": "30",
-      "source": "https://pipfarm.com/instant",
-      "kind": "other"
-    },
-    {
-      "date": "2026-10-27",
-      "firm": "PipFarm",
-      "field": "plan added (5000 (Instant Equity Trailing))",
-      "old": "",
-      "new": "60",
-      "source": "https://pipfarm.com/instant",
-      "kind": "other"
-    },
-    {
-      "date": "2026-10-27",
-      "firm": "PipFarm",
-      "field": "plan added (10000 (Instant Equity Trailing))",
-      "old": "",
-      "new": "120",
       "source": "https://pipfarm.com/instant",
       "kind": "other"
     }
