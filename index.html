@@ -997,7 +997,25 @@ function stgRefresh(){
   var now=Date.now();if(now-STG_REMOTE._t<30000)return;STG_REMOTE._t=now;
   sbRest('POST','rpc/get_landing_promo',{}).then(function(r){var row=r&&r.j&&r.j[0];if(!row||row.kind!=='pct')return null;return xmasCheckCode(row.code).then(function(v){if(!v)return null;var eod=new Date();eod.setHours(23,59,59,999);return{code:row.code,pct:v.value,exp:eod.getTime()}})}).then(function(p){if(p){STG_REMOTE.promo=p;renderStage()}}).catch(function(){});
   sbRest('GET','partners?select=id&status=eq.active&limit=1',null).then(function(r){var n=r&&r.j?r.j.length:0;if(n!==STG_REMOTE.partners){STG_REMOTE.partners=n;renderStage()}}).catch(function(){});
-  if(sbAuthed()){var q='notifications?select=id,title,body,type,scheduled_at,created_at,expires_at,audience&user_id=is.null&type=eq.broadcast&order=created_at.desc&limit=20';sbRest('GET',q,null,true).then(function(r){if(!r.ok)throw new Error('no-exp');return r}).catch(function(){return sbRest('GET',q.replace(',expires_at',''),null,true)}).then(function(r){if(!r||!r.ok)return;var t=Date.now();STG_REMOTE.broadcasts=(r.j||[]).filter(function(n){if(n.scheduled_at&&new Date(n.scheduled_at).getTime()>t)return false;if(n.expires_at&&new Date(n.expires_at).getTime()<=t)return false;return stgAudOk(n.audience)});renderStage()}).catch(function(){})}
+  if(sbAuthed()){var q='notifications?select=id,title,body,type,scheduled_at,created_at,expires_at,audience,data&user_id=is.null&type=eq.broadcast&order=created_at.desc&limit=20';sbRest('GET',q,null,true).then(function(r){if(!r.ok)throw new Error('no-exp');return r}).catch(function(){return sbRest('GET',q.replace(',expires_at',''),null,true)}).then(function(r){if(!r||!r.ok)return;var t=Date.now();STG_REMOTE.broadcasts=(r.j||[]).filter(function(n){if(n.scheduled_at&&new Date(n.scheduled_at).getTime()>t)return false;if(n.expires_at&&new Date(n.expires_at).getTime()<=t)return false;return stgAudOk(n.audience)});renderStage()}).catch(function(){})}
+}
+/* Composer fields (control.html) travel in notifications.data: {stg_type, act_label, act_url, code, pct, kind}.
+   The stage render (renderStage/sxVis) is VERBATIM — only this data mapping reads the new fields.
+   Old rows without data render exactly as before (feature / "View" / mailbox). */
+var STG_ACTS={funding:function(){btns[3].click()},journal:function(){btns[1].click()},news:function(){openNews()},plans:function(){openSd('sub')},settings:function(){goSet()},coach:function(){openCoach()},globe:function(){location.href='/globe.html'}};
+function stgGoUrl(u){if(!u)return null;if(/^https?:\/\//i.test(u))return function(){window.open(u,'_blank')};var f=STG_ACTS[String(u).toLowerCase()];return f||null}
+function stgBcItem(n,id){
+  var d=n.data||{};if(typeof d==='string'){try{d=JSON.parse(d)}catch(e){d={}}}
+  var ty=(d.stg_type==='offer'||d.stg_type==='link')?d.stg_type:'feature';
+  var go=stgGoUrl(d.act_url);
+  var it={id:id,type:ty,title:n.title,text:n.body,act:d.act_label||(ty==='offer'?'Claim':'View'),go:go||function(){sheetOpen(mailSheet())}};
+  if(ty==='offer'){
+    var pct=+d.pct;
+    if(!(pct>0))return{id:id,type:'feature',title:n.title,text:n.body,act:d.act_label||'View',go:go||function(){sheetOpen(mailSheet())}};
+    it.pct=pct;
+    it.exp=n.expires_at?new Date(n.expires_at).getTime():(function(){var e=new Date();e.setHours(23,59,59,999);return e.getTime()})();
+  }
+  return it;
 }
 function stgItems(){
   var d=stgDis(),L=[];
@@ -1006,7 +1024,7 @@ function stgItems(){
   (A||[]).forEach(function(a){var lim=a.sz*(a.dl||0)/100;if(!lim)return;var used=-todayTr().reduce(function(s,x){return s+Math.min(0,x.p)},0),id='risk-'+a.n+'-'+tk();if(d.indexOf(id)<0&&used>=lim*.7)L.push({id:id,type:'risk',title:'Close to the daily limit',text:a.n+': '+money(used)+' of '+money(lim)+' used today.',used:used,lim:lim,act:'Open account',go:function(){btns[3].click()}})});
   if(STG_REMOTE.partners>0){var pid='partner-program';if(d.indexOf(pid)<0)L.push({id:pid,type:'partner',title:'Partner program is open',text:'Prop firms and brokers can join Pipvant. Traders get a launch code when a partner goes live.',act:'Read updates',go:function(){openNews()}})}
   if(window.NEWS&&NEWS.length){var fid='feat-'+NV;if(d.indexOf(fid)<0)L.push({id:fid,type:'feature',title:'New in Pipvant',text:NEWS[0][1]+' — '+NEWS[0][2],act:'See what\'s new',go:function(){openNews()}})}
-  STG_REMOTE.broadcasts.forEach(function(n){var id='bc-'+n.id;if(d.indexOf(id)<0)L.push({id:id,type:'feature',title:n.title,text:n.body,act:'View',go:function(){sheetOpen(mailSheet())}})});
+  STG_REMOTE.broadcasts.forEach(function(n){var id='bc-'+n.id;if(d.indexOf(id)<0)L.push(stgBcItem(n,id))});
   return L;
 }
 function sxVis(it){
