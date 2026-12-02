@@ -43,8 +43,8 @@
 .lk2-btn::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-120%);animation:lkShine 3.2s ease-in-out infinite}
 @keyframes lkShine{60%,100%{transform:translateX(120%)}}
 html[data-theme=snow] .lk2{background:linear-gradient(180deg,rgba(235,242,255,0) 0%,rgba(235,242,255,.6) 55%,rgba(235,242,255,.92) 100%)}
-.lk2-scan{position:absolute;left:0;right:0;height:34%;top:-40%;background:linear-gradient(180deg,transparent,rgba(var(--accr),.2),rgba(255,255,255,.08),transparent);pointer-events:none;animation:lkScan 3.8s ease-in-out infinite}
-@keyframes lkScan{to{top:110%}}
+.lk2-scan{position:absolute;left:0;right:0;height:34%;top:0;transform:translateY(-117.65%);background:linear-gradient(180deg,transparent,rgba(var(--accr),.2),rgba(255,255,255,.08),transparent);pointer-events:none;animation:lkScan 3.8s ease-in-out infinite}
+@keyframes lkScan{to{transform:translateY(323.53%)}}
 .lk2-foot{position:relative;margin:12px;padding:12px 14px;border-radius:18px;display:flex;align-items:center;gap:12px;width:calc(100% - 24px);background:rgba(10,18,40,.74);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(var(--icer),.2);box-shadow:0 14px 34px rgba(0,0,0,.45)}
 html[data-theme=snow] .lk2-foot{background:rgba(255,255,255,.92);border-color:rgba(20,40,90,.12);box-shadow:0 14px 30px rgba(30,55,110,.18)}
 .lk2-foot b{display:block;font-family:var(--fh);font-size:15px;letter-spacing:-.02em;white-space:normal;line-height:1.25}
@@ -256,9 +256,9 @@ html[data-theme=snow] .sx{background:rgba(255,255,255,.92);border-color:rgba(20,
 @media(max-width:520px){.sx-row{flex-wrap:wrap}.sx-tx span{white-space:normal}.sx-act{width:100%;justify-content:flex-end}}
 #offer.sx{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(168px + env(safe-area-inset-bottom,0px));width:min(540px,calc(100% - 24px));z-index:40;margin:0;border-radius:26px;background:linear-gradient(120deg,rgba(255,255,255,.12),rgba(255,255,255,0) 40%),rgba(10,18,38,.84);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);border:0;box-shadow:0 22px 50px -18px rgba(0,0,0,.75),0 0 40px -10px rgba(var(--accr),.35)}
 @media(min-width:960px){#offer.sx{bottom:138px}}
-#offer.sx::after{display:block;content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;background:conic-gradient(from var(--ang),transparent 0 62%,var(--ice2) 80%,var(--ice) 88%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask-composite:exclude;animation:ang 6s linear infinite;pointer-events:none}
-#offer.sx::before{left:-45%;top:0;bottom:0;width:32%;border-radius:0;background:linear-gradient(100deg,transparent,rgba(255,255,255,.14),transparent);transform:skewX(-20deg);animation:sxSweep 4.8s ease-in-out infinite;pointer-events:none}
-@keyframes sxSweep{55%,100%{left:120%}}
+#offer.sx::after{display:block;content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;background:conic-gradient(from var(--ang),transparent 0 62%,var(--ice2) 80%,var(--ice) 88%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask-composite:exclude;animation:ang 6s linear infinite;will-change:transform;pointer-events:none}
+#offer.sx::before{left:0;top:0;bottom:0;width:32%;border-radius:0;background:linear-gradient(100deg,transparent,rgba(255,255,255,.14),transparent);transform:skewX(-20deg) translateX(-140.625%);animation:sxSweep 4.8s ease-in-out infinite;pointer-events:none}
+@keyframes sxSweep{55%,100%{transform:skewX(-20deg) translateX(375%)}}
 .sx-row{animation:sxSwap .5s cubic-bezier(.2,.8,.2,1) both}
 @keyframes sxSwap{from{opacity:0;transform:translateY(8px)}}
 .sx-pill{background:linear-gradient(135deg,#ffffff,var(--ice2));color:#02121f;animation:pillPulse 2.6s ease-in-out infinite}
