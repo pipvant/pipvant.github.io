@@ -1,6 +1,60 @@
 {
-  "updated": "2026-12-02T06:25:44.568008+00:00",
+  "updated": "2026-12-02T07:12:23.956025+00:00",
   "changes": [
+    {
+      "date": "2026-12-02",
+      "firm": "FundedNext",
+      "field": "promotion",
+      "old": "{\"code\": \"NOVSTR\", \"discount\": \"up to 41%\", \"expiry\": null}",
+      "new": "{\"code\": \"DSTR\", \"discount\": \"up to 41%\", \"expiry\": null, \"scoped\": [{\"code\": \"FNFLEX\", \"discount\": \"up to 47% off\", \"expiry\": null, \"scope\": \"futures flex\"}, {\"code\": \"RAPID\", \"discount\": \"up to 50% off\", \"expiry\": null, \"scope\": \"futures rapid\"}, {\"code\": \"FNDIRECT\", \"discount\": \"up to 40% off\", \"expiry\": null, \"scope\": \"futures direct\"}]}",
+      "source": "https://fundednext.com/cfds",
+      "kind": "promo"
+    },
+    {
+      "date": "2026-12-02",
+      "firm": "FundedNext",
+      "field": "promotion (2000 (Stellar Instant))",
+      "old": "[{\"code\": \"NOVSTR\", \"discount\": \"up to 41%\", \"expiry\": null}, {\"code\": null, \"discount\": \"30% OFF\", \"source_note\": \"FundedNext official site sale price 2026-11-03\"}, {\"code\": \"NOVINS\", \"discount\": \"FLAT 30% OFF All Stellar Instant Accounts\", \"expiry\": \"2026-11-22\"}]",
+      "new": "[{\"code\": null, \"discount\": \"40% OFF\", \"source_note\": \"FundedNext official site sale price 2026-12-02\"}]",
+      "source": "https://fundednext.com/cfds",
+      "kind": "promo"
+    },
+    {
+      "date": "2026-12-02",
+      "firm": "FundedNext",
+      "field": "promotion (5000 (Stellar Instant))",
+      "old": "[{\"code\": \"NOVSTR\", \"discount\": \"up to 41%\", \"expiry\": null}, {\"code\": null, \"discount\": \"30% OFF\", \"source_note\": \"FundedNext official site sale price 2026-11-03\"}, {\"code\": \"NOVINS\", \"discount\": \"FLAT 30% OFF All Stellar Instant Accounts\", \"expiry\": \"2026-11-22\"}]",
+      "new": "[{\"code\": null, \"discount\": \"40% OFF\", \"source_note\": \"FundedNext official site sale price 2026-12-02\"}]",
+      "source": "https://fundednext.com/cfds",
+      "kind": "promo"
+    },
+    {
+      "date": "2026-12-02",
+      "firm": "FundedNext",
+      "field": "promotion (10000 (Stellar Instant))",
+      "old": "[{\"code\": \"NOVSTR\", \"discount\": \"up to 41%\", \"expiry\": null}, {\"code\": null, \"discount\": \"30% OFF\", \"source_note\": \"FundedNext official site sale price 2026-11-03\"}, {\"code\": \"NOVINS\", \"discount\": \"FLAT 30% OFF All Stellar Instant Accounts\", \"expiry\": \"2026-11-22\"}]",
+      "new": "[{\"code\": null, \"discount\": \"40% OFF\", \"source_note\": \"FundedNext official site sale price 2026-12-02\"}]",
+      "source": "https://fundednext.com/cfds",
+      "kind": "promo"
+    },
+    {
+      "date": "2026-12-02",
+      "firm": "FundedNext",
+      "field": "promotion (20000 (Stellar Instant))",
+      "old": "[{\"code\": \"NOVSTR\", \"discount\": \"up to 41%\", \"expiry\": null}, {\"code\": null, \"discount\": \"30% OFF\", \"source_note\": \"FundedNext official site sale price 2026-11-03\"}, {\"code\": \"NOVINS\", \"discount\": \"FLAT 30% OFF All Stellar Instant Accounts\", \"expiry\": \"2026-11-22\"}]",
+      "new": "[{\"code\": null, \"discount\": \"40% OFF\", \"source_note\": \"FundedNext official site sale price 2026-12-02\"}]",
+      "source": "https://fundednext.com/cfds",
+      "kind": "promo"
+    },
+    {
+      "date": "2026-12-02",
+      "firm": "Alpha Capital Group",
+      "field": "promotion",
+      "old": "{\"code\": \"10KFOR40\", \"discount\": \"$10K Account Deal\", \"expiry\": null}",
+      "new": "{\"code\": \"FUNDED40\", \"discount\": \"20% off\", \"expiry\": \"2026-12-31\", \"scoped\": [{\"code\": \"ALPHA20\", \"discount\": \"\", \"expiry\": \"2026-12-31\", \"scope\": \"10k\"}, {\"code\": \"10KFOR40\", \"discount\": \"$10K Account Deal\", \"expiry\": null, \"scope\": \"10k\"}]}",
+      "source": "https://alphacapitalgroup.uk/product",
+      "kind": "promo"
+    },
     {
       "date": "2026-12-01",
       "firm": "Alpha Capital Group",
@@ -2646,60 +2700,6 @@
       "new": "[{\"code\": null, \"discount\": \"20% OFF\", \"source_note\": \"FundedNext official site sale price 2026-10-27\"}]",
       "source": "https://fundednext.com/cfds",
       "kind": "promo"
-    },
-    {
-      "date": "2026-10-27",
-      "firm": "FundedNext",
-      "field": "promotion (50000 (Stellar Lite))",
-      "old": "[]",
-      "new": "[{\"code\": null, \"discount\": \"20% OFF\", \"source_note\": \"FundedNext official site sale price 2026-10-27\"}]",
-      "source": "https://fundednext.com/cfds",
-      "kind": "promo"
-    },
-    {
-      "date": "2026-10-27",
-      "firm": "PipFarm",
-      "field": "plan added (1000 (Instant EOD Trailing))",
-      "old": "",
-      "new": "5",
-      "source": "https://pipfarm.com/instant",
-      "kind": "other"
-    },
-    {
-      "date": "2026-10-27",
-      "firm": "PipFarm",
-      "field": "plan added (2500 (Instant EOD Trailing))",
-      "old": "",
-      "new": "30",
-      "source": "https://pipfarm.com/instant",
-      "kind": "other"
-    },
-    {
-      "date": "2026-10-27",
-      "firm": "PipFarm",
-      "field": "plan added (5000 (Instant EOD Trailing))",
-      "old": "",
-      "new": "60",
-      "source": "https://pipfarm.com/instant",
-      "kind": "other"
-    },
-    {
-      "date": "2026-10-27",
-      "firm": "PipFarm",
-      "field": "plan added (10000 (Instant EOD Trailing))",
-      "old": "",
-      "new": "120",
-      "source": "https://pipfarm.com/instant",
-      "kind": "other"
-    },
-    {
-      "date": "2026-10-27",
-      "firm": "PipFarm",
-      "field": "plan added (20000 (Instant EOD Trailing))",
-      "old": "",
-      "new": "200",
-      "source": "https://pipfarm.com/instant",
-      "kind": "other"
     }
   ]
 }
