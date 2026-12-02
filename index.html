@@ -2590,7 +2590,8 @@ var IC={
  cert:'<circle cx="12" cy="9" r="5.500"/><path d="M8.800 13.500 7.500 21l4.500-2.500 4.500 2.500-1.300-7.500"/>',
  bg:'<rect x="3.500" y="4.500" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.800"/><path d="m4 17 5-4.500 3.500 3 3-2.500 4.500 4"/>',
  mail:'<rect x="3.500" y="5.500" width="17" height="13" rx="3"/><path d="m4.500 8 7.500 5.500L19.500 8"/>',
- set:'<circle cx="12" cy="12" r="3"/><path d="M12 3v2.500M12 18.500V21M3 12h2.500M18.500 12H21M5.600 5.600l1.800 1.800M16.600 16.600l1.800 1.800M5.600 18.400l1.800-1.800M16.600 7.400l1.800-1.800"/>'
+ set:'<circle cx="12" cy="12" r="3"/><path d="M12 3v2.500M12 18.500V21M3 12h2.500M18.500 12H21M5.600 5.600l1.800 1.800M16.600 16.600l1.800 1.800M5.600 18.400l1.800-1.800M16.600 7.400l1.800-1.800"/>',
+ snow:'<path d="M12 2v20M3.300 7l17.400 10M3.300 17 20.700 7M9 3.500 12 6l3-2.500M9 20.500 12 18l3 2.500"/>'
 };
 function row(attr,ic,t,v,id){return '<button type=button class=mrow '+attr+'><span class=mri><svg viewBox="0 0 24 24" aria-hidden="true">'+IC[ic]+'</svg></span><span class=mrt>'+t+'</span><span class=mrv'+(id?' id='+id:'')+' data-d="'+esc9(v)+'">'+(id?'':esc9(v))+'</span>'+CH+'</button>'}
 window.MORE='<div class=grab></div><div class=shh><h3>More</h3><button class=x data-close aria-label="Close">✕</button></div>'
@@ -2607,6 +2608,7 @@ window.MORE='<div class=grab></div><div class=shh><h3>More</h3><button class=x d
 +row('data-act=bg','bg','Backgrounds','Open')
 +row('data-act=mail','mail','Mailbox','Empty','mmb')
 +row('data-act=set','set','Settings','Open')
++row('data-mact=winter','snow','Winter mode','On','mwt')
 +'</div>';
 var CALC='<div class=grab></div><div class=shh><button type=button class=mback data-mact=back>‹ More</button><button class=x data-close aria-label="Close">✕</button></div>'
 +'<div class=mc><div class=mc-h>Position size</div><h4>Risk calculator</h4><p class=mc-s>Live lots from balance, risk and stop</p>'
@@ -2620,6 +2622,7 @@ document.addEventListener('click',function(e){
   if(a==='coach'){closeSheet();openCoach()}
   else if(a==='calc'){sh.innerHTML=CALC;sh.scrollTop=0;try{calc()}catch(x){}}
   else if(a==='back'){openSheet('more')}
+  else if(a==='winter'){winter(!W.on,true);try{toast(W.on?'Winter mode on':'Winter mode off')}catch(x){}if(W.on)chime(660)}
 },true);
 
 /* ============================================================ 2. Pipvant Score */
@@ -2673,6 +2676,7 @@ function pvsRender(){
 }
 try{var _rp9=refreshPlan;refreshPlan=function(){_rp9();pvsRender()}}catch(e){}
 try{var _sh9=show;show=function(i){_sh9(i);if(i===0)setTimeout(pvsRender,60)}}catch(e){}
+try{var _ao9=afterOpen;afterOpen=function(){_ao9();btnSync()}}catch(e){}
 
 /* ============================================================ 3. WINTER WONDERLAND */
 var W={on:false,raf:0,sleigh:0,ctx:null};
@@ -2781,7 +2785,9 @@ function sleighLoop(){clearTimeout(W.sleigh);if(!W.on)return;W.sleigh=setTimeout
 var SNOWI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.300 7l17.400 10M3.300 17 20.700 7M9 3.500 12 6l3-2.500M9 20.500 12 18l3 2.500"/></svg>';
 function btnSync(){
   document.querySelectorAll('.wt-btn').forEach(function(b){b.setAttribute('aria-pressed',W.on?'true':'false')});
-  ['.top','.dtop'].forEach(function(sel){var h=document.querySelector(sel);if(!h||h.querySelector('.wt-btn'))return;
+  document.querySelectorAll('.top .wt-btn').forEach(function(b){b.remove()});
+  var m=$('mwt');if(m){m.textContent=W.on?'On':'Off';m.setAttribute('data-d',W.on?'On':'Off');var r=m.closest('.mrow');if(r)r.setAttribute('aria-pressed',W.on?'true':'false')}
+  ['.dtop'].forEach(function(sel){var h=document.querySelector(sel);if(!h||h.querySelector('.wt-btn'))return;
     var b=document.createElement('button');b.type='button';b.className='wt-btn';b.setAttribute('aria-label','Winter mode');b.setAttribute('aria-pressed',W.on?'true':'false');b.innerHTML=SNOWI;
     var chip=h.querySelector('.chip');if(chip)h.insertBefore(b,chip);else h.appendChild(b)});
 }
