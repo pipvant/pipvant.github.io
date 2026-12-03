@@ -1,6 +1,15 @@
 {
-  "updated": "2026-12-03T06:25:39.226153+00:00",
+  "updated": "2026-12-03T06:56:48.131677+00:00",
   "changes": [
+    {
+      "date": "2026-12-03",
+      "firm": "FTMO",
+      "field": "promotion (100000 (2-Step))",
+      "old": "[{\"code\": null, \"discount\": \"20% OFF\", \"source_note\": \"FTMO official site sale price 2026-11-24\"}]",
+      "new": "[{\"code\": null, \"discount\": \"19% OFF\", \"source_note\": \"FTMO official site sale price 2026-12-03\"}]",
+      "source": "https://ftmo.com/en/",
+      "kind": "promo"
+    },
     {
       "date": "2026-12-02",
       "firm": "FundedNext",
@@ -2687,15 +2696,6 @@
       "date": "2026-10-27",
       "firm": "FundedNext",
       "field": "promotion (10000 (Stellar Lite))",
-      "old": "[]",
-      "new": "[{\"code\": null, \"discount\": \"20% OFF\", \"source_note\": \"FundedNext official site sale price 2026-10-27\"}]",
-      "source": "https://fundednext.com/cfds",
-      "kind": "promo"
-    },
-    {
-      "date": "2026-10-27",
-      "firm": "FundedNext",
-      "field": "promotion (25000 (Stellar Lite))",
       "old": "[]",
       "new": "[{\"code\": null, \"discount\": \"20% OFF\", \"source_note\": \"FundedNext official site sale price 2026-10-27\"}]",
       "source": "https://fundednext.com/cfds",
