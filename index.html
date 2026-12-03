@@ -2605,7 +2605,7 @@ html[data-theme=snow] .pvs .lk2{background:linear-gradient(180deg,rgba(235,242,2
 .pfx-chip{font:700 11.5px var(--fb);padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.07);color:var(--mute);white-space:nowrap}
 .pfx-pill{display:flex;height:40px;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.07)}
 .pfx-pill i{display:flex;align-items:center;padding:0 14px;font:800 15px var(--fb);font-style:normal;min-width:44px}
-.pfx-pill .w{background:linear-gradient(90deg,#7b828d,#f3f6fa);color:#0b0d11}
+.pfx-pill .w{background:linear-gradient(90deg,var(--deep),var(--ice2));color:#fff}
 .pfx-pill .l{background:linear-gradient(90deg,#6b3a45,#ff8fa3);color:#fff;justify-content:flex-end}
 .pfx-hr{height:1px;background:rgba(255,255,255,.07);margin:16px 0}
 .pfx-b{display:grid;grid-template-columns:1fr 1fr;gap:0}
@@ -2615,7 +2615,7 @@ html[data-theme=snow] .pvs .lk2{background:linear-gradient(180deg,rgba(235,242,2
 .pfx-rr{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .pfx-rr b{font:800 26px var(--fh);letter-spacing:-.02em}
 .pfx-sl{position:relative;height:6px;border-radius:9px;background:rgba(255,255,255,.12);margin:16px 9px 6px}
-.pfx-sl i{position:absolute;left:0;top:0;bottom:0;border-radius:9px;background:linear-gradient(90deg,#7b828d,#f3f6fa)}
+.pfx-sl i{position:absolute;left:0;top:0;bottom:0;border-radius:9px;background:linear-gradient(90deg,var(--deep),var(--ice2))}
 .pfx-sl u{position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#2f6bff;border:3px solid #eaf0ff;box-shadow:0 2px 8px rgba(47,107,255,.5)}
 .pfx-sc{display:flex;justify-content:space-between;color:var(--mute);font:600 11px var(--fb);padding:0 2px}
 .pfx-bar{position:relative;height:34px;border-radius:999px;background:rgba(255,255,255,.07);overflow:hidden;margin-bottom:8px}
@@ -2626,7 +2626,97 @@ html[data-theme=snow] .pvs .lk2{background:linear-gradient(180deg,rgba(235,242,2
 .pfx-bar.w span{color:#0b0d11}
 .pfx-bar.l span{color:#fff}
 .pfx-bar.l.z span{color:var(--text)}
-#pvperf{grid-column:1/-1;min-width:0}
+#pvperf,#pvhero{grid-column:1/-1;min-width:0}
+/* ================= HERO v2: "Orbit Ring" Total P&L (original concept) ================= */
+#plh{display:none!important}
+.hro{position:relative;margin:12px 0;padding:12px 14px 14px;border-radius:28px;background:var(--card);box-shadow:var(--raise);border:1px solid var(--line);overflow:hidden;isolation:isolate;--tint:190,200,220}
+.hro.pos{--tint:94,224,166}.hro.neg{--tint:255,122,138}
+.hro::before{content:'';position:absolute;left:70px;top:110px;width:300px;height:300px;margin:-150px 0 0 -150px;z-index:-1;background:radial-gradient(closest-side,rgba(var(--tint),.15),transparent 72%);pointer-events:none}
+.hro-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.hro-top small{display:flex;align-items:center;gap:7px;color:var(--mute);font:700 11px var(--fb);letter-spacing:.14em;text-transform:uppercase}
+.hro-dot{width:7px;height:7px;border-radius:50%;background:rgb(var(--tint));box-shadow:0 0 0 3px rgba(var(--tint),.18)}
+.hro-seg{display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(var(--icer),.07);margin-left:auto}
+.hro-seg button{padding:6px 10px;border-radius:999px;font:700 12px var(--fb);color:var(--mute);background:none;border:0;box-shadow:none;min-width:0}
+.hro-seg button.on{background:rgba(var(--icer),.15);color:var(--text)}
+.hro-eye{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:rgba(var(--icer),.07);border:0;box-shadow:none;color:var(--mute);padding:0}
+.hro-seg button::before,.hro-seg button::after,.hro-eye::before,.hro-eye::after,.hro-cta::before,.hro-cta::after{display:none!important}
+.hro-eye svg{width:17px!important;height:17px!important}
+.hro-m{display:grid;grid-template-columns:112px minmax(0,1fr);gap:16px;align-items:center;margin-top:8px}
+.hro-orb{position:relative;width:112px;height:112px}
+.hro-oc{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;line-height:1;pointer-events:none}
+.hro-oc b{font:800 26px var(--fh);letter-spacing:-.03em}
+.hro-oc small{margin-top:3px;color:var(--mute);font:700 9.5px var(--fb);letter-spacing:.14em;text-transform:uppercase}
+.hro-n{min-width:0}
+.hro-n small{display:block;color:var(--mute);font:700 11px/1 var(--fb);letter-spacing:.14em;text-transform:uppercase}
+.hro-orb>svg{width:100%!important;height:100%!important;display:block;overflow:visible}
+.hro #pvhv.odo{justify-content:flex-start;margin:7px 0 5px;letter-spacing:-.045em;font-size:36px;white-space:nowrap}
+.hro-d{font:600 12px/1.25 var(--fb);color:var(--mute);min-height:15px}
+.hro-d b{font-weight:800}
+.hro-d .p{color:#5ee0a6}.hro-d .n{color:#ff7a8a}
+.hro-sp{transform-origin:120px 120px;animation:hroSpin 54s linear infinite}
+@keyframes hroSpin{to{transform:rotate(360deg)}}
+.hro-b{fill:none;stroke:rgba(var(--icer),.09);stroke-width:12;stroke-linecap:round}
+.hro-a{fill:none;stroke-width:12;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;opacity:0;transition:stroke-dashoffset .9s cubic-bezier(.2,.8,.2,1) calc(var(--i)*70ms),opacity .3s calc(var(--i)*70ms)}
+.hro-a.go{stroke-dashoffset:0;opacity:var(--o,1)}
+.hro-a.p{stroke:#5ee0a6}.hro-a.n{stroke:#ff7a8a}
+.hro-st{display:grid;grid-template-columns:repeat(3,1fr);margin-top:12px;border-top:1px solid var(--line)}
+.hro-st div{padding:9px 4px 0;text-align:center;min-width:0}
+.hro-st div+div{border-left:1px solid var(--line)}
+.hro-st small{display:block;color:var(--mute);font:600 11px var(--fb);margin-bottom:3px}
+.hro-st b{display:block;font:800 14.5px var(--fh);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hro-g{margin-top:12px}
+.hro-gl{display:flex;justify-content:space-between;color:var(--mute);font:600 12px var(--fb);margin-bottom:6px}
+.hro-gl b{color:var(--text);font-weight:800}
+.hro-gb{height:6px;border-radius:9px;background:rgba(var(--icer),.1);overflow:hidden}
+.hro-gb i{display:block;height:100%;border-radius:9px;background:rgb(var(--tint));transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.hro-cta{width:100%;justify-content:center;margin-top:12px;padding-top:11px;padding-bottom:11px}
+.hro.hid #pvhv,.hro.hid .hro-d,.hro.hid .hro-st b,.hro.hid .hro-gl b{filter:blur(11px)}
+@media(prefers-reduced-motion:reduce){.hro-sp{animation:none}.hro-a{transition:none}}
+
+/* ================= PILOT ID: profile sheet ================= */
+.pid{position:relative;display:grid;grid-template-columns:92px minmax(0,1fr);gap:16px;align-items:center;padding:16px;border-radius:26px;background:radial-gradient(120% 120% at 0 0,rgba(var(--accr),.14),transparent 60%),var(--card);border:1px solid var(--line);box-shadow:var(--raise)}
+.pid-av{position:relative;width:92px;height:92px}
+.pid-av svg{position:absolute;inset:0;width:100%!important;height:100%!important;transform:rotate(-90deg)}
+.pid-av .t{fill:none;stroke:rgba(var(--icer),.12);stroke-width:5}
+.pid-av .v{fill:none;stroke:url(#pidg);stroke-width:5;stroke-linecap:round;stroke-dasharray:339;animation:pidRing 1.1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes pidRing{from{stroke-dashoffset:339}}
+.pid-img{position:absolute;inset:9px;border-radius:50%;display:grid;place-items:center;overflow:hidden;font:800 30px var(--fh);color:#fff;background:linear-gradient(135deg,hsl(var(--h) 70% 52%),hsl(var(--h) 70% 28%));background-size:cover;background-position:center}
+.pid-lv{position:absolute;right:-2px;bottom:-2px;min-width:30px;height:30px;padding:0 7px;display:grid;place-items:center;border-radius:999px;background:var(--text);color:var(--bg);font:800 12px var(--fh);border:3px solid var(--card)}
+.pid-tx{min-width:0}
+.pid-tx h3{margin:0;font:800 20px/1.15 var(--fh);letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pid-tx small{display:block;color:var(--mute);font:600 13px var(--fb);margin:2px 0 10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pid-xp{height:6px;border-radius:9px;background:rgba(var(--icer),.12);overflow:hidden}
+.pid-xp i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--ice2),#7ff0d0)}
+.pid-tx em{display:block;margin-top:6px;color:var(--mute);font:600 11.5px var(--fb);font-style:normal}
+.pid-ed{margin-top:10px;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:rgba(var(--icer),.09);color:var(--text);font:700 12.5px var(--fb);border:0;box-shadow:none}
+.pid-ed::before,.pid-ed::after{display:none!important}
+.pid-st{display:grid;grid-template-columns:repeat(3,1fr);margin:12px 0 4px}
+.pid-st div{text-align:center;padding:4px 0}
+.pid-st div+div{border-left:1px solid var(--line)}
+.pid-st b{display:block;font:800 20px var(--fh);letter-spacing:-.02em}
+.pid-st small{color:var(--mute);font:600 11.5px var(--fb)}
+.pid-md{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:18px;background:rgba(var(--icer),.06);margin-top:12px}
+.pid-md button{padding:11px 4px;border-radius:14px;color:var(--mute);font:700 13.5px var(--fb);background:none;border:0;box-shadow:none}
+.pid-md button.on{background:var(--card2);color:var(--text);box-shadow:inset 0 0 0 1px var(--line)}
+.pid-md button::before,.pid-md button::after{display:none!important}
+.pid-mn{margin:8px 2px 0;color:var(--mute);font:500 12.5px var(--fb)}
+.pid-dk{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.pid-dk button{position:relative;display:grid;justify-items:center;gap:7px;padding:12px 2px 10px;border-radius:18px;background:var(--card);border:1px solid var(--line);color:var(--text);font:600 11.5px var(--fb);box-shadow:none}
+.pid-dk button::before,.pid-dk button::after,.pid-lk button::before,.pid-lk button::after{display:none!important}
+.pid-dk svg{width:22px!important;height:22px!important;fill:none;stroke:var(--ice2);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pid-dk b{position:absolute;top:6px;right:8px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#ff5d6c;color:#fff;font:800 10.5px/17px var(--fb);text-align:center}
+.pid-lk{margin-top:12px;border-radius:18px;background:var(--card);border:1px solid var(--line);overflow:hidden}
+.pid-lk button{display:flex;align-items:center;gap:12px;width:100%;padding:13px 14px;background:none;border:0;box-shadow:none;color:var(--text);font:600 14px var(--fb);text-align:left}
+.pid-lk button+button{border-top:1px solid var(--line)}
+.pid-lk svg{width:18px!important;height:18px!important;fill:none;stroke:var(--mute);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.pid-lk span{flex:1}
+.pid-lk i{color:var(--mute);font-style:normal}
+.pid-out{color:var(--loss)!important}.pid-out svg{stroke:var(--loss)!important}
+@media(prefers-reduced-motion:reduce){.pid-av .v{animation:none}}
+
+/* ---- Round 11 layout details (PROMPT): new cards span the full desktop row; garland hidden on desktop ---- */
+html.pv-sc .pv-inf,html.pv-sc .pv-inf::before,html.pv-sc .pv-inf::after{animation-play-state:paused!important}
+@media(min-width:960px){.wt-gl{display:none!important}}
 /* ---- Compact scale, PHONE ONLY (founder overrides: #nav excluded from zoom list; no desktop .94 rule) ---- */
 :root{--z:1}
 @media(max-width:600px){:root{--z:.88}}
@@ -2871,6 +2961,86 @@ function perfRender(){
 }
 window.perfRender=perfRender; /* exposed: refreshJ/addTrade wrappers in the main script block run outside this IIFE, so bare perfRender() there would be a swallowed ReferenceError */
 document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-pfx=more]')){var b=document.querySelector('#perf2 .lnk');if(b)b.click()}});
+
+/* ---- HERO v2 ---- */
+var HRL={today:'Today','7d':'Last 7 days','30d':'Last 30 days',all:'All time'},HRP={today:'yesterday','7d':'prev 7D','30d':'prev 30D'};
+function hroK(a){return a>=1e6?(a/1e6).toFixed(a>=1e7?1:2).replace(/(\.\d*?)0+$/,'$1').replace(/\.$/,'')+'M':a>=1e4?(a/1e3).toFixed(a>=1e5?0:1).replace(/\.0$/,'')+'K':Math.round(a).toLocaleString('en-US')}
+function hroS(v){return (v<0?'-':'+')+((PR&&PR.cur)||'$')+hroK(Math.abs(v))}
+function hroF(v){var a=Math.abs(v);return (v<0?'-':'+')+((PR&&PR.cur)||'$')+a.toLocaleString('en-US',{minimumFractionDigits:(a%1?2:0),maximumFractionDigits:2})}
+function hroArc(a0,a1,r){var P=function(a){var t=a*Math.PI/180;return[(120+r*Math.cos(t)).toFixed(2),(120+r*Math.sin(t)).toFixed(2)]},s=P(a0),e=P(a1);return 'M'+s[0]+' '+s[1]+'A'+r+' '+r+' 0 0 1 '+e[0]+' '+e[1]}
+function hroRange(a,b){var x=new Date(),y=new Date();x.setDate(x.getDate()-a);y.setDate(y.getDate()-b);var from=tk(x),to=tk(y);return allTrades().filter(function(t){return t.dt>=from&&t.dt<=to}).reduce(function(s,t){return s+t.p},0)}
+function heroRender(){
+  var host=document.getElementById('p-dash'),old=document.getElementById('plh');if(!host||!old)return;
+  var el=document.getElementById('pvhero');
+  if(!el){el=document.createElement('section');el.id='pvhero';el.setAttribute('aria-label','Total profit and loss');
+    el.innerHTML='<div class=hro-top><small><i class=hro-dot></i>Total P&amp;L</small><div class=hro-seg id=hroseg><button type=button data-plp=today>Today</button><button type=button data-plp=7d>7D</button><button type=button data-plp=30d>30D</button><button type=button data-plp=all>All</button></div><button type=button class=hro-eye data-plhide aria-label="Hide or show amounts">'+(typeof IC!=='undefined'&&IC.eye||'<svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=1.8 stroke-linecap=round stroke-linejoin=round><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx=12 cy=12 r=3 /></svg>')+'</button></div>'
+     +'<div class=hro-m><div class=hro-orb role=img id=hroorb><svg viewBox="0 0 240 240" id=hrosvg aria-hidden=true></svg><div class=hro-oc><b>7</b><small>days</small></div></div><div class=hro-n><small id=hrol></small><div class=odo id=pvhv></div><div class=hro-d id=hrod></div></div></div>'
+     +'<div class=hro-st id=hrost></div><div class=hro-g><div class=hro-gl><span>Monthly goal</span><b id=hrogv></b></div><div class=hro-gb><i id=hrogb></i></div></div>'
+     +'<button type=button class="btn main hro-cta" data-hcta></button>';
+    host.insertBefore(el,old)}
+  var tr=plTr(PLP),ps=tr.map(function(t){return t.p}),s=ps.reduce(function(a,b){return a+b},0),n=ps.length;
+  el.className='hro '+(s>0?'pos':s<0?'neg':'')+(PR&&PR.hide?' hid':'');
+  /* number */
+  var str=hroF(s),v=document.getElementById('pvhv');
+  var big=Math.abs(s)>=1e5;if(big){str=fmtPL(0).charAt(0)==='+'?str:str;str=(s<0?'-':'+')+((PR&&PR.cur)||'$')+hroK(Math.abs(s))}
+  v.classList.toggle('neg',s<0);odoSet(v,str);var L=str.length,av=(v.parentNode.clientWidth||150);v.style.fontSize=Math.max(20,Math.min(38,Math.floor(av/(L*.58))))+'px';
+  document.getElementById('hrol').textContent=HRL[PLP]||'';
+  /* delta vs previous window */
+  var d=document.getElementById('hrod'),dl='';
+  if(PLP==='today'||PLP==='7d'||PLP==='30d'){var k=PLP==='today'?1:PLP==='7d'?7:30,prev=hroRange(2*k-1,k),diff=s-prev;if(diff||prev||s)dl='<span class='+(diff<0?'n':'p')+'><b>'+(diff<0?'↘ ':'↗ ')+fmtPL(diff)+'</b></span> vs '+HRP[PLP]}
+  else dl=n+(n===1?' trade':' trades')+' logged';
+  d.innerHTML=dl;
+  /* 7-day orbit */
+  var days=[],i,mx=0.01;
+  for(i=6;i>=0;i--){var dd=new Date();dd.setDate(dd.getDate()-i);var key=tk(dd),sum=allTrades().filter(function(t){return t.dt===key}).reduce(function(a,t){return a+t.p},0);days.push({k:key,s:sum,n:dd.toLocaleDateString('en-US',{weekday:'short'})});mx=Math.max(mx,Math.abs(sum))}
+  var STEP=360/7,SPAN=42,svg='<circle cx=120 cy=120 r=80 fill=none stroke="rgba(var(--icer),.06)"/><g class="hro-sp pv-inf"><circle cx=120 cy=120 r=89 fill=none stroke="rgba(var(--icer),.28)" stroke-width=2.6 stroke-dasharray="1.5 9" stroke-linecap=round /><circle cx=120 cy=31 r=5.2 fill="rgb(var(--tint))"/></g>',aria=[];
+  days.forEach(function(x,j){var a0=-90+(STEP-SPAN)/2+j*STEP,a1=a0+SPAN,path=hroArc(a0,a1,106);svg+='<path class=hro-b d="'+path+'"/>';
+    if(x.s)svg+='<path class="hro-a '+(x.s<0?'n':'p')+'" pathLength=100 style="--i:'+j+';--o:'+(.5+.5*Math.abs(x.s)/mx).toFixed(2)+'" d="'+path+'"/>';
+    aria.push(x.n+' '+fmtPL(x.s))});
+  var tm=-90+(STEP-SPAN)/2+6*STEP+SPAN/2,tr2=tm*Math.PI/180;svg+='<circle cx="'+(120+92*Math.cos(tr2)).toFixed(1)+'" cy="'+(120+92*Math.sin(tr2)).toFixed(1)+'" r=4.4 fill="rgb(var(--tint))"/>';
+  var sv=document.getElementById('hrosvg');sv.innerHTML=svg;
+  document.getElementById('hroorb').setAttribute('aria-label','Last 7 days: '+aria.join(', '));
+  requestAnimationFrame(function(){requestAnimationFrame(function(){sv.querySelectorAll('.hro-a').forEach(function(q){q.classList.add('go')})})});
+  /* stats */
+  var best=ps.length?Math.max.apply(null,ps):0;
+  document.getElementById('hrost').innerHTML='<div><small>Trades</small><b>'+n+'</b></div><div><small>Best trade</small><b>'+(n?(Math.abs(best)>=1e4?hroS(best):hroF(best)):'-')+'</b></div><div><small>Review streak</small><b>'+streak()+'d</b></div>';
+  /* goal */
+  var mp=tk().slice(0,7),mm=allTrades().filter(function(t){return t.dt.slice(0,7)===mp}).reduce(function(a,t){return a+t.p},0),goal=PR.goal||10;
+  document.getElementById('hrogv').textContent=(Math.abs(mm)>=1e4?hroS(mm):moneyS(mm))+' of '+(goal>=1e4?((PR&&PR.cur)||'$')+hroK(goal):money(goal));document.getElementById('hrogb').style.width=Math.max(0,Math.min(100,mm/goal*100))+'%';
+  var pc=document.getElementById('plcta');document.querySelector('#pvhero .hro-cta').textContent=pc?pc.textContent:'Start pre-market plan →';
+  document.querySelectorAll('#hroseg button').forEach(function(b){b.classList.toggle('on',b.dataset.plp===PLP)});
+}
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-hcta]')){var b=document.getElementById('plcta');if(b)b.click()}});
+/* Round 11 adaptation: the reference pauses infinite animations while scrolling via a global
+   pv-inf marker IIFE; live has no such IIFE, so the hero carries pv-inf itself and this scoped
+   listener toggles html.pv-sc during scroll (planet only — no other animation is touched). */
+(function(){var t,h=document.documentElement;addEventListener('scroll',function(){h.classList.add('pv-sc');clearTimeout(t);t=setTimeout(function(){h.classList.remove('pv-sc')},180)},{passive:true,capture:true})})();
+var _updH=updPLH;updPLH=function(){var r=_updH.apply(this,arguments);try{heroRender()}catch(x){}return r};
+window.pvHero=heroRender;
+/* Round 11: refreshPlan() does not call updPLH in live, so wrap it too (same pattern as the
+   pvs/perf wrappers above). show(0) and trade-add paths already re-render via the updPLH hook. */
+try{var _rfH=refreshPlan;refreshPlan=function(){var r=_rfH.apply(this,arguments);try{heroRender()}catch(e){}return r}}catch(e){}
+try{heroRender()}catch(e){} /* boot render (this script runs after the main script built #plh) */
+
+/* ---- PILOT ID (profile sheet) ---- */
+var PI={bg:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>',cert:'<svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14l-1.5 7 5-3 5 3-1.5-7"/></svg>',mail:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>',set:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg>',sug:'<svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>',rep:'<svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>',out:'<svg viewBox="0 0 24 24"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M15 8l4 4-4 4M19 12H9"/></svg>',ed:'<svg viewBox="0 0 24 24" style="width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>'};
+var MODES=[['live','Live money','Real-money accounts. Every trade counts toward your stats.'],['paper','Paper','Practice with virtual funds. Nothing here touches your live stats.'],['prop','Prop','Funded-challenge accounts with their own rules and drawdown limits.']];
+profSheet=function(){
+  var cn=Object.keys(ACHV).length,L=lvl(),cur=((PTS.n%100)+100)%100,img=US.av||US.img||US.photo||US.avatar||US.pic||'',hasImg=/^(data:|https?:|blob:)/.test(img),
+      mode=MODES.filter(function(m){return m[0]===PR.mode})[0]||MODES[0],un=unread();
+  return '<div class=grab></div><div class=shh><h3>Your account</h3><button class=x data-close aria-label=Close>✕</button></div>'
+  +'<div class=pid><div class=pid-av><svg viewBox="0 0 120 120" aria-hidden=true><defs><linearGradient id=pidg x1=0 y1=0 x2=1 y2=1><stop offset=0 stop-color="#6ea8ff"/><stop offset=1 stop-color="#7ff0d0"/></linearGradient></defs><circle class=t cx=60 cy=60 r=54 /><circle class=v cx=60 cy=60 r=54 style="stroke-dashoffset:'+(339*(1-cur/100)).toFixed(1)+'"/></svg>'
+   +'<div class=pid-img style="--h:'+(US.hue||215)+(hasImg?';background-image:url(&quot;'+esc(img)+'&quot;)':'')+'">'+(hasImg?'':ini())+'</div><span class=pid-lv aria-label="Level '+L+'">L'+L+'</span></div>'
+   +'<div class=pid-tx><h3>'+esc(US.name)+'</h3><small>@'+esc(US.handle)+'</small><div class=pid-xp role=img aria-label="'+cur+' of 100 points"><i style="width:'+cur+'%"></i></div><em>'+cur+'/100 XP · '+(100-cur)+' to level '+(L+1)+'</em><button type=button class=pid-ed data-act=set>'+PI.ed+'Edit profile</button></div></div>'
+  +'<div class=pid-st><div><b>'+streak()+'d</b><small>Review streak</small></div><div><b>'+cn+'<span style="color:var(--mute);font-size:13px">/'+ACH.length+'</span></b><small>Certificates</small></div><div><b>'+allTrades().length+'</b><small>Trades logged</small></div></div>'
+  +'<div class=pid-md role=group aria-label="Account mode">'+MODES.map(function(m){return '<button type=button data-md="'+m[0]+'" class="'+(PR.mode===m[0]?'on':'')+'">'+m[1]+'</button>'}).join('')+'</div><p class=pid-mn>'+mode[2]+'</p>'
+  +'<div class=pid-dk><button type=button data-act=bg>'+PI.bg+'Backgrounds</button><button type=button data-act=cert>'+PI.cert+'Certificates</button><button type=button data-act=mail>'+PI.mail+'Mailbox'+(un?'<b>'+un+'</b>':'')+'</button><button type=button data-act=set>'+PI.set+'Settings</button></div>'
+  +'<div class=pid-lk><button type=button data-act=sug>'+PI.sug+'<span>Suggest a feature</span><i>›</i></button><button type=button data-act=rep>'+PI.rep+'<span>Report a problem</span><i>›</i></button><button type=button data-act=out class=pid-out>'+PI.out+'<span>Sign out</span></button></div>';
+};
+/* Round 11 adaptation: the reference Edit-profile listener looks for editProfile/openEditProfile/
+   profEdit/editProf, which do not exist in live — the old link was data-act=set (Settings page).
+   The pill above keeps data-act=set so the behaviour is exactly the old one, via the existing
+   sheet click handler; no new listener is needed. */
 
 /* ============================================================ boot */
 function boot(){btnSync();pvsRender();try{perfRender()}catch(e){};winter(wtWanted(),false)}
