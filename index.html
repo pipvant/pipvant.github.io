@@ -2967,7 +2967,7 @@ function perfRender(){
    +'<div class="pfx-bar l'+(al?'':' z')+'"><i style="width:'+(al/mx*100)+'%"></i><span><em style="font-style:normal">Loss</em><b>'+money2(al)+'</b></span></div></div></div>';
 }
 window.perfRender=perfRender; /* exposed: refreshJ/addTrade wrappers in the main script block run outside this IIFE, so bare perfRender() there would be a swallowed ReferenceError */
-document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-pfx=more]')){var b=document.querySelector('#perf2 .lnk');if(b)b.click()}});
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-pfx=more]')){if(typeof btns!=='undefined'&&btns[2])btns[2].click();else if(typeof show==='function')show(2)}});
 
 /* ---- HERO v2 ---- */
 var HRL={today:'Today','7d':'Last 7 days','30d':'Last 30 days',all:'All time'},HRP={today:'yesterday','7d':'prev 7D','30d':'prev 30D'};
