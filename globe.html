@@ -1,6 +1,20 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#03060f">
 <title>Pipvant · Global map</title>
+<meta name="description" content="See where Pipvant traders are — a live global map of prop firm traders and supported firms.">
+<meta property="og:title" content="Pipvant · Global map">
+<meta property="og:description" content="See where Pipvant traders are — a live global map of prop firm traders and supported firms.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PIPVANT">
+<meta property="og:url" content="https://pipvant.vercel.app/globe.html">
+<meta property="og:image" content="https://pipvant.vercel.app/assets/pipvanta-logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pipvant · Global map">
+<meta name="twitter:description" content="See where Pipvant traders are — a live global map of prop firm traders and supported firms.">
+<meta name="twitter:image" content="https://pipvant.vercel.app/assets/pipvanta-logo.png">
+<link rel="canonical" href="https://pipvant.vercel.app/globe.html">
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/favicon.png">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
@@ -1025,7 +1039,7 @@ new ResizeObserver(() => { layout(); baseDirty = true; }).observe($('sheet'));
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { tickSessions(); fetchSnapshot(); } });
 
 /* ============ share image ============ */
-const SITE = 'pipvant.github.io';
+const SITE = 'pipvant.vercel.app';
 async function makeShare(f, kind) {
   try { await document.fonts.ready; } catch (e) { /* fonts optional */ }
   const Wd = 1080, Hd = kind === 'story' ? 1920 : 1350, cvs = document.createElement('canvas'); cvs.width = Wd; cvs.height = Hd;
