@@ -656,7 +656,7 @@ function loadAll(){
     sb("firm_codes?select=*&order=created_at.desc").catch(function(e){return sbMiss(e)?null:Promise.reject(e)}),
     sb("control_team?select=*&order=created_at.asc").catch(function(e){return sbMiss(e)?null:Promise.reject(e)}),
      sb("trials?select=user_id").catch(function(e){return sbMiss(e)?null:Promise.reject(e)}),
-     sb("share_backgrounds?select=*&order=sort.asc,created_at.desc").catch(function(e){return sbMiss(e)?null:Promise.reject(e)})
+     sb("share_backgrounds?select=*&order=sort.asc,created_at.desc").catch(function(e){return null})
   ]).then(function(r){
     var prof=r[0]||[],trs=r[1]||[],firms=r[2]||[],pvs=r[3]||[];
     MISSING={};["messages","promo_codes","notifications","grants","gift_codes","app_settings","firm_overrides","audit_log","draws","promo_redemptions","firm_codes"].forEach(function(t,i){if(r[4+i]===null)MISSING[t]=1});
