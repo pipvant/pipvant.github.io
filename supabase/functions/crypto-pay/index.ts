@@ -151,28 +151,6 @@ Deno.serve(async (req: Request) => {
   const sb = createClient(url, service);
   const path = new URL(req.url).pathname;
 
-  // TEMP-TEST-ROUTE (remove after verification): simulates a paid IPN for one
-  // order. Guarded by the service-role key in x-test-key; never reachable by users.
-  if (path.endsWith("/test-paid")) {
-    if (req.method !== "POST") return json({ ok: false }, 405);
-    const tk = req.headers.get("x-test-key") || "";
-    let tkOk = tk !== "" && tk === service;
-    if (!tkOk && tk) {
-      const chk = await fetch(`${url}/auth/v1/admin/users?per_page=1`, {
-        headers: { apikey: tk, Authorization: `Bearer ${tk}` },
-      }).catch(() => null);
-      tkOk = !!chk && chk.ok;
-    }
-    if (!tkOk) return json({ ok: false, error: "forbidden" }, 403);
-    const body = await req.json().catch(() => ({}));
-    const orderId = String(body.order_id || "");
-    const { data: order } = await sb.from("crypto_orders").select("*").eq("id", orderId).maybeSingle();
-    if (!order) return json({ ok: false, error: "unknown_order" }, 404);
-    if (order.status === "paid") return json({ ok: true, note: "already_paid" });
-    await applyPaid(sb, url, service, order);
-    return json({ ok: true, note: "simulated_paid" });
-  }
-
   // ---------- IPN callback ----------
   if (path.endsWith("/ipn")) {
     if (req.method !== "POST") return json({ ok: false }, 405);
