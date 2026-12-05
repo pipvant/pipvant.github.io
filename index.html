@@ -3839,7 +3839,7 @@ setInterval(nowMark,60000);
 #shp .sp-rp{position:absolute;left:12px;bottom:12px;display:flex;align-items:center;gap:8px;padding:10px 15px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(6,10,20,.55);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);font-weight:800;font-size:13px;cursor:pointer}
 #shp .sp-rp svg{width:13px;height:13px;fill:currentColor;stroke:none}
 #shp .sp-fm{position:absolute;right:12px;top:12px;padding:6px 10px;border-radius:999px;background:rgba(6,10,20,.55);font:800 11px var(--fb);letter-spacing:.04em;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-#shp .sp-pn{position:relative;z-index:2;flex:none;height:min(44vh,380px);overflow-y:auto;overscroll-behavior:contain;padding:6px 14px 8px;margin:0 8px;border-radius:24px 24px 0 0;background:rgba(10,16,30,.82);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border:1px solid var(--l);border-bottom:0}
+#shp .sp-pn{position:relative;z-index:2;flex:none;height:208px;overflow-y:auto;overscroll-behavior:contain;padding:6px 14px 8px;margin:0 8px;border-radius:24px 24px 0 0;background:rgba(10,16,30,.82);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border:1px solid var(--l);border-bottom:0}
 #shp .sp-tools{position:relative;z-index:2;flex:none;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:0 8px;padding:8px 8px 4px;background:rgba(10,16,30,.92);border:1px solid var(--l);border-top:1px solid rgba(160,180,220,.1);border-bottom:0}
 #shp .sp-tools button{display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;color:#8da0c0;font:700 11px var(--fb);padding:6px 0;border-radius:12px;cursor:pointer;transition:color .2s}
 #shp .sp-tools svg{width:22px;height:22px}
@@ -3911,13 +3911,13 @@ body.spo .scr{z-index:70!important}body.spo .sh{z-index:71!important}body.spo .t
 .sp-vb svg{width:10px;height:10px}
 .sp-fv{position:absolute;right:6px;top:6px;width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,.5);color:#fff;display:grid;place-items:center;font-size:14px;line-height:1}
 .sp-fv.on{color:#ff7d9c}
-.sp-libgrid{grid-template-columns:repeat(2,1fr);gap:10px}
-.sp-lib2{position:relative;aspect-ratio:4/5;border-radius:16px;overflow:hidden;padding:0;border:2px solid transparent;background:#0b1424;cursor:pointer;text-align:left}
+.sp-libgrid{grid-template-columns:repeat(3,1fr);gap:8px}
+.sp-lib2{position:relative;aspect-ratio:1/1;border-radius:14px;overflow:hidden;padding:0;border:2px solid transparent;background:#0b1424;cursor:pointer;text-align:left}
 .sp-lib2 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .sp-lib2.on{border-color:#7dd3fc;box-shadow:0 0 0 1px #7dd3fc,0 8px 24px rgba(0,0,0,.45)}
-.sp-lov{position:absolute;left:0;right:0;bottom:0;padding:26px 10px 9px;background:linear-gradient(transparent,rgba(2,6,16,.88));color:#fff;display:block}
-.sp-lov b{display:block;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sp-lov small{display:block;font-size:11px;color:#b9c9e4;margin-top:1px}
+.sp-lov{position:absolute;left:0;right:0;bottom:0;padding:16px 7px 6px;background:linear-gradient(transparent,rgba(2,6,16,.88));color:#fff;display:block}
+.sp-lov b{display:block;font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp-lov small{display:block;font-size:10px;color:#b9c9e4;margin-top:0}
 .sp-lib2 .sp-vb{left:auto;right:8px;bottom:auto;top:8px;width:26px;height:26px;padding:0;justify-content:center;border-radius:50%}
 .sp-lpro{position:absolute;left:8px;top:8px;background:linear-gradient(135deg,#f6d365,#d4af37);color:#241a02;font-size:10px;font-weight:800;padding:3px 8px;border-radius:99px;letter-spacing:.06em}
 .sp-lck{position:absolute;right:8px;bottom:8px;width:24px;height:24px;border-radius:50%;background:#7dd3fc;color:#04263b;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
@@ -4044,7 +4044,7 @@ function drawCard(g,W,H,t,tt){
 function paint(g,W,H,k,el){X.k=k;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W*k,H*k);g.setTransform(k,0,0,k,0,0);drawBg(g,W,H,el);drawCard(g,W,H,Math.min(1,el/2.6),el)}
 /* ---------- preview loop ---------- */
 function sizeCanvas(){var d=DIM[PF.fmt],W=d[0],H=d[1],k=640/Math.max(W,H),c=$('#spcv');if(!c)return;c.width=Math.round(W*k);c.height=Math.round(H*k);X.pk=k;var f=$('.sp-fm');if(f)f.textContent=d[2]}
-function loop(){if(!X.on)return;X.raf=requestAnimationFrame(loop);if(X.rec)return;var n=performance.now();if(n-X.last<32)return;var act=PF.bgk==='video'||(n-X.t0)<(PF.bgk==='photo'?8500:3400)||(n-(X._it||0))<700;if(!act)return;X.last=n;var c=$('#spcv');if(!c)return;var d=DIM[PF.fmt];if(!X.D)X.D=buildD();paint(c.getContext('2d'),d[0],d[1],X.pk,(n-X.t0)/1000)}
+function loop(){if(!X.on)return;X.raf=requestAnimationFrame(loop);if(X.rec)return;var n=performance.now();if(PF.bgk==='video'&&X.vid&&X.vid.requestVideoFrameCallback){if(!X._vfc){X._vfc=1;X.vid.requestVideoFrameCallback(function vf(now,meta){if(!X.on||PF.bgk!=='video'||!X.vid){X._vfc=0;return}if(!X.rec){var c=$('#spcv');if(c){var d=DIM[PF.fmt];if(!X.D)X.D=buildD();paint(c.getContext('2d'),d[0],d[1],X.pk,(performance.now()-X.t0)/1000)}}X.vid.requestVideoFrameCallback(vf)})}return}if(n-X.last<32)return;var act=PF.bgk==='video'||(n-X.t0)<(PF.bgk==='photo'?8500:3400)||(n-(X._it||0))<700;if(!act)return;X.last=n;var c=$('#spcv');if(!c)return;var d=DIM[PF.fmt];if(!X.D)X.D=buildD();paint(c.getContext('2d'),d[0],d[1],X.pk,(n-X.t0)/1000)}
 /* ---------- ui ---------- */
 function thumb(id,lk,on){var b=BGS.filter(function(q){return q.id===id})[0],inner=isScene(id)?sceneHtml(id,false):'<span style="position:absolute;inset:0;background:'+bgCss(b)+'"></span>';return '<button class="sp-th'+(on?' on':'')+'" data-sp=bg data-v="'+id+'" aria-label="'+id+'">'+inner+(lk?'<i>'+IC.lock+'</i>':'')+'</button>'}
 function sl(k,l,min,max,u,v){return '<label class=sp-sl><span>'+l+'<em data-spv="'+k+'">'+v+u+'</em></span><input type=range min='+min+' max='+max+' value='+v+' data-spr="'+k+'" data-u="'+u+'"></label>'}
@@ -4155,6 +4155,8 @@ function sbgLoad(){
 }
 function sbgItems(){
   var L=(SBG.list||[]).filter(function(x){return SBG.tab==='videos'?x.type==='video':x.type==='photo'});
+  var _fr={sq:1,post:0.8,story:0.5625,wide:1.7778}[PF.fmt]||0.8;
+  L=L.filter(function(x){if(!x.width||!x.height)return true;return Math.abs((x.width/x.height)/_fr-1)<=0.12});
   if(SBG.cat!=='all')L=L.filter(function(x){return x.category===SBG.cat});
   if(SBG.q){var q=SBG.q.toLowerCase();L=L.filter(function(x){return (x.title+' '+(x.tags||[]).join(' ')+' '+x.category).toLowerCase().indexOf(q)>=0})}
   if(SBG.sort==='new')L=L.slice().sort(function(a,b){return a.created_at<b.created_at?1:-1});
@@ -4165,7 +4167,7 @@ function sbgItems(){
 function sbgGrid(){
   if(!SBG.list)return '<div class=sp-skel></div><div class=sp-skel></div><div class=sp-skel></div><div class=sp-skel></div>';
   var L=sbgItems(),pr=pro();
-  if(!L.length)return '<p class=sp-none>No backgrounds yet. Check back soon.</p>';
+  if(!L.length)return '<p class=sp-none>No backgrounds for this format yet.</p>';
   return L.map(function(x){
     var u=sbgPub(x.thumb_path||x.poster_path||x.file_path),fv=SBG.favs.indexOf(x.id)>=0;
     return '<button class="sp-lib2'+(PF.sbgid===x.id?' on':'')+'" data-sp=sbgpick data-v="'+x.id+'" aria-label="'+esc(x.title||'')+'">'
@@ -4190,7 +4192,7 @@ function sbgPick(id){
   }else{
     var v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.crossOrigin='anonymous';
     if(x.poster_path){v.poster=sbgPub(x.poster_path);var pim=new Image();pim.crossOrigin='anonymous';pim.onload=function(){X._poster=pim;X._it=performance.now()};pim.src=sbgPub(x.poster_path)}
-    X.vid=v;PF.bgk='video';X.bgt='videos';ui();
+    X.vid=v;PF.bgk='video';X.bgt='videos';v.style.cssText='position:fixed;width:2px;height:2px;opacity:0;pointer-events:none;left:-10px;top:0';document.body.appendChild(v);ui();
     v.onloadeddata=function(){v.play().catch(function(){});X._it=performance.now()};
     v.onerror=function(){try{toast('Could not load that video')}catch(e){}};
     v.src=sbgPub(x.file_path);
