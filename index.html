@@ -3839,7 +3839,7 @@ setInterval(nowMark,60000);
 #shp .sp-rp{position:absolute;left:12px;bottom:12px;display:flex;align-items:center;gap:8px;padding:10px 15px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(6,10,20,.55);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);font-weight:800;font-size:13px;cursor:pointer}
 #shp .sp-rp svg{width:13px;height:13px;fill:currentColor;stroke:none}
 #shp .sp-fm{position:absolute;right:12px;top:12px;padding:6px 10px;border-radius:999px;background:rgba(6,10,20,.55);font:800 11px var(--fb);letter-spacing:.04em;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-#shp .sp-pn{position:relative;z-index:2;flex:none;height:208px;overflow-y:auto;overscroll-behavior:contain;padding:6px 14px 8px;margin:0 8px;border-radius:24px 24px 0 0;background:rgba(10,16,30,.82);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border:1px solid var(--l);border-bottom:0}
+#shp .sp-pn{position:relative;z-index:2;flex:none;height:min(44vh,380px);overflow-y:auto;overscroll-behavior:contain;padding:6px 14px 8px;margin:0 8px;border-radius:24px 24px 0 0;background:rgba(10,16,30,.82);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border:1px solid var(--l);border-bottom:0}
 #shp .sp-tools{position:relative;z-index:2;flex:none;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:0 8px;padding:8px 8px 4px;background:rgba(10,16,30,.92);border:1px solid var(--l);border-top:1px solid rgba(160,180,220,.1);border-bottom:0}
 #shp .sp-tools button{display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;color:#8da0c0;font:700 11px var(--fb);padding:6px 0;border-radius:12px;cursor:pointer;transition:color .2s}
 #shp .sp-tools svg{width:22px;height:22px}
@@ -4212,7 +4212,7 @@ panel=function(){
     h+='<div class=sp-libctl><input class=sp-in id=spq placeholder="Search backgrounds" value="'+esc(SBG.q)+'">'
 
       +'<div class=sp-ch>'+[['pop','Popular'],['new','Newest'],['fav','Favourites']].map(function(q){return '<button class="'+(SBG.sort===q[0]?'on':'')+'" data-sp=sbgsort data-v='+q[0]+'>'+q[1]+'</button>'}).join('')+'</div></div>'
-      +'<div class=sp-row sp-libgrid>'+sbgGrid()+'</div>'+(PF.bgk==='video'?'<div class=sp-h>Sound</div>'+tog2('sound','Keep original sound'):'');
+      +'<div class="sp-libgrid">'+sbgGrid()+'</div>'+(PF.bgk==='video'?'<div class=sp-h>Sound</div>'+tog2('sound','Keep original sound'):'');
   }
   $('#sppn').innerHTML=h;
   var q=$('#spq');if(q)q.oninput=function(){SBG.q=q.value;var g=$('.sp-libgrid');if(g)g.innerHTML=sbgGrid()};
@@ -4276,6 +4276,7 @@ function recVideoWC(btn){
       var supP=(abuf&&window.AudioEncoder)?AudioEncoder.isConfigSupported({codec:'mp4a.40.2',sampleRate:abuf.sampleRate,numberOfChannels:abuf.numberOfChannels,bitrate:128000}).then(function(r){if(r.supported){useAud=true}else return AudioEncoder.isConfigSupported({codec:'opus',sampleRate:abuf.sampleRate,numberOfChannels:abuf.numberOfChannels,bitrate:128000}).then(function(r2){if(r2.supported){useAud=true;audEnc='opus';audMux='opus'}})}).catch(function(){useAud=false}):Promise.resolve();
       return supP.then(function(){
       if(PF.sound&&!abuf){try{toast('That video has no sound track')}catch(e){}}
+      if(PF.sound&&abuf&&!useAud){try{toast('Sound export is not supported on this browser')}catch(e){}}
       var mux=new Mp4Muxer.Muxer({target:new Mp4Muxer.ArrayBufferTarget(),video:{codec:'avc',width:tw,height:th},audio:useAud?{codec:audMux,sampleRate:abuf.sampleRate,numberOfChannels:abuf.numberOfChannels}:undefined,fastStart:'in-memory'});
       var encErr=null;
       var enc=new VideoEncoder({output:function(ch,meta){mux.addVideoChunk(ch,meta)},error:function(e){encErr=e}});
