@@ -144,7 +144,7 @@ Deno.serve(async (req: Request) => {
     const inv = await invRes.json().catch(() => ({}));
     if (!invRes.ok || !inv.invoice_url) {
       await sb.from("crypto_orders").update({ status: "failed" }).eq("id", order.id);
-      return json({ ok: false, error: "invoice_failed" }, 502);
+      return json({ ok: false, error: "invoice_failed", np_status: invRes.status, np_body: JSON.stringify(inv).slice(0, 300) }, 502);
     }
     await sb.from("crypto_orders").update({ np_invoice_id: String(inv.id || "") }).eq("id", order.id);
     return json({ ok: true, order_id: order.id, invoice_url: inv.invoice_url });
