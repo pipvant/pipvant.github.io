@@ -155,7 +155,15 @@ Deno.serve(async (req: Request) => {
   // order. Guarded by the service-role key in x-test-key; never reachable by users.
   if (path.endsWith("/test-paid")) {
     if (req.method !== "POST") return json({ ok: false }, 405);
-    if ((req.headers.get("x-test-key") || "") !== service) return json({ ok: false, error: "forbidden" }, 403);
+    const tk = req.headers.get("x-test-key") || "";
+    let tkOk = tk !== "" && tk === service;
+    if (!tkOk && tk) {
+      const chk = await fetch(`${url}/auth/v1/admin/users?per_page=1`, {
+        headers: { apikey: tk, Authorization: `Bearer ${tk}` },
+      }).catch(() => null);
+      tkOk = !!chk && chk.ok;
+    }
+    if (!tkOk) return json({ ok: false, error: "forbidden" }, 403);
     const body = await req.json().catch(() => ({}));
     const orderId = String(body.order_id || "");
     const { data: order } = await sb.from("crypto_orders").select("*").eq("id", orderId).maybeSingle();
