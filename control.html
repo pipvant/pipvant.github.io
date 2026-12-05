@@ -777,7 +777,6 @@ if(e.target.id==="mfa-off"){if(!confirm("إيقاف التحقق بخطوتين�
 function all(){if(!sectOK(cur)){var f0=Object.keys(N).filter(sectOK)[0];if(f0){cur=f0;document.querySelectorAll(".view").forEach(function(e){e.classList.toggle("show",e.id===cur)});$("#ti").textContent=N[cur]}}ov();br();pr();fc();nt();mk();ib();pl();fm();fg();us();fn();gr();au();ss();tm();sbg();sbgWire();mfaUi();nav()}
 $("#ti").textContent=N.overview;applyTheme();setLang(S.set.lang,true);
 (function(){var a=lg("pv_ctrl_auth",null);if(!a||!a.user){gateShow("login");return}AUTH=a;if(AUTH.login_at&&Date.now()-AUTH.login_at>43200000){clearAuth();gateShow("login");return}if(AUTH.expires_at&&Date.now()>AUTH.expires_at-60000){doRefresh().then(afterLogin).catch(function(){clearAuth();gateShow("login")})}else afterLogin()})();
-})();
 function sbgEsc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
 /* ===== Share Backgrounds (Control) ===== */
 var SBGCATS=["Cars","Nature","City","Abstract","Dark","Light","Motivation"];
@@ -967,6 +966,8 @@ function sbgWire(){
   });
 }
 
+
+})();
 </script>
 </body>
 </html>
