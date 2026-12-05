@@ -4,8 +4,10 @@
 //                                     returns pay_address / pay_amount / pay_currency
 // POST /ipn            (no JWT)    -> NOWPayments callback; HMAC-SHA512 verified;
 //                                     on finished/confirmed: mark paid + grant the plan (idempotent)
+//                                     + send a Brevo receipt email (best-effort)
 // GET  /status?order_id=.. (user JWT) -> own order status for the waiting screen
-// Secrets: NOWPAYMENTS_API_KEY, NOWPAYMENTS_IPN_SECRET (Supabase function secrets).
+// Rate limit: max 5 new orders per user per hour (both create routes).
+// Secrets: NOWPAYMENTS_API_KEY, NOWPAYMENTS_IPN_SECRET, BREVO_API_KEY (Supabase function secrets).
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
 const PRICES: Record<string, Record<string, number>> = {
@@ -50,6 +52,68 @@ function sortObject(o: unknown): unknown {
   return o;
 }
 
+// ---------- Receipt email (Brevo) ----------
+// Sent once, right after the plan grant in the IPN handler. Any failure is
+// swallowed: a receipt problem must never break payment processing.
+async function sendReceiptEmail(
+  supaUrl: string, serviceKey: string, brevoKey: string,
+  userId: string, order: Record<string, unknown>, expiresAt: string,
+): Promise<void> {
+  if (!brevoKey) return;
+  try {
+    const uRes = await fetch(`${supaUrl}/auth/v1/admin/users/${userId}`, {
+      headers: { apikey: serviceKey, Authorization: `Bearer ${serviceKey}` },
+    });
+    if (!uRes.ok) return;
+    const u = await uRes.json();
+    const email = String(u.email || "");
+    if (!email) return;
+    const name = String(u.user_metadata?.name || u.user_metadata?.display_name || "Trader");
+    const planName = order.plan === "elite" ? "Elite" : "Pro";
+    const billingName = order.billing === "yearly" ? "Yearly" : "Monthly";
+    const paidDate = new Date().toISOString().slice(0, 10);
+    const expDate = expiresAt.slice(0, 10);
+    const cryptoLine = order.pay_amount && order.pay_currency
+      ? `<p style="margin:0 0 6px;color:#9FB3C8;font-size:14px">Paid: ${order.pay_amount} ${String(order.pay_currency).toUpperCase()}</p>` : "";
+    const html = `<!DOCTYPE html><html><body style="margin:0;background:#0A1628;font-family:Arial,Helvetica,sans-serif">
+<div style="max-width:480px;margin:0 auto;padding:28px 20px">
+<p style="margin:0 0 4px;color:#7DD3FC;font-size:12px;letter-spacing:2px">PIPVANT</p>
+<h1 style="margin:0 0 14px;color:#FFFFFF;font-size:22px">Payment confirmed</h1>
+<p style="margin:0 0 14px;color:#D7E3F0;font-size:15px;line-height:1.5">Hi ${name}, your ${planName} plan is now active. Thank you for supporting PIPVANT.</p>
+<div style="background:#101F38;border:1px solid #1E3355;border-radius:12px;padding:16px;margin:0 0 16px">
+<p style="margin:0 0 6px;color:#9FB3C8;font-size:14px">Plan: <span style="color:#FFFFFF">${planName} (${billingName})</span></p>
+<p style="margin:0 0 6px;color:#9FB3C8;font-size:14px">Price: <span style="color:#FFFFFF">$${order.price_usd}</span></p>
+${cryptoLine}
+<p style="margin:0 0 6px;color:#9FB3C8;font-size:14px">Activated: <span style="color:#FFFFFF">${paidDate}</span></p>
+<p style="margin:0 0 6px;color:#9FB3C8;font-size:14px">Active until: <span style="color:#FFFFFF">${expDate}</span></p>
+<p style="margin:0;color:#9FB3C8;font-size:14px">Order: <span style="color:#FFFFFF">${String(order.id).slice(0, 8)}</span></p>
+</div>
+<a href="https://pipvant.vercel.app" style="display:inline-block;background:#7DD3FC;color:#0A1628;font-weight:bold;text-decoration:none;padding:12px 22px;border-radius:10px;font-size:15px">Open PIPVANT</a>
+<p style="margin:18px 0 0;color:#5F789E;font-size:12px;line-height:1.5">Questions about this payment? Reply to this email or contact pipvant.app@gmail.com. PIPVANT is a journaling and planning tool, not financial advice.</p>
+</div></body></html>`;
+    await fetch("https://api.brevo.com/v3/smtp/email", {
+      method: "POST",
+      headers: { "api-key": brevoKey, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        sender: { name: "PIPVANT", email: "pipvant.app@gmail.com" },
+        to: [{ email }],
+        subject: `Payment confirmed — PIPVANT ${planName} is active`,
+        htmlContent: html,
+      }),
+    });
+  } catch { /* receipt is best-effort */ }
+}
+
+// ---------- Rate limit ----------
+// Max 5 new orders per user per hour across both create routes.
+async function rateLimited(sb: ReturnType<typeof createClient>, uid: string): Promise<boolean> {
+  const since = new Date(Date.now() - 3600e3).toISOString();
+  const { count } = await sb.from("crypto_orders")
+    .select("id", { count: "exact", head: true })
+    .eq("user_id", uid).gte("created_at", since);
+  return (count || 0) >= 5;
+}
+
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   const url = Deno.env.get("SUPABASE_URL")!;
@@ -83,6 +147,7 @@ Deno.serve(async (req: Request) => {
     }).eq("id", orderId);
 
     if ((status === "finished" || status === "confirmed") && order.status !== "paid") {
+      const expiresAt = new Date(Date.now() + (DAYS[order.billing] || 30) * 864e5).toISOString();
       await sb.from("crypto_orders").update({
         status: "paid", paid_at: new Date().toISOString(),
       }).eq("id", orderId);
@@ -92,13 +157,14 @@ Deno.serve(async (req: Request) => {
         days: DAYS[order.billing] || 30,
         status: "active",
         reason: "crypto",
-        expires_at: new Date(Date.now() + (DAYS[order.billing] || 30) * 864e5).toISOString(),
+        expires_at: expiresAt,
       });
       await sb.from("audit_log").insert({
         actor_id: order.user_id, action: "crypto_paid",
         target_type: "crypto_orders", target_id: orderId,
         details: { plan: order.plan, billing: order.billing, price_usd: order.price_usd },
       });
+      await sendReceiptEmail(url, service, Deno.env.get("BREVO_API_KEY") || "", order.user_id, order, expiresAt);
     }
     return json({ ok: true });
   }
@@ -130,6 +196,7 @@ Deno.serve(async (req: Request) => {
     const billing = body.billing === "yearly" ? "yearly" : "monthly";
     const price = PRICES[plan]?.[billing];
     if (!price) return json({ ok: false, error: "bad_plan" }, 400);
+    if (await rateLimited(sb, uid)) return json({ ok: false, error: "rate_limited" }, 429);
 
     const { data: order, error: oerr } = await sb.from("crypto_orders").insert({
       user_id: uid, plan, billing, price_usd: price, status: "pending",
@@ -169,6 +236,7 @@ Deno.serve(async (req: Request) => {
     if (!price) return json({ ok: false, error: "bad_plan" }, 400);
     const payCurrency = String(body.pay_currency || "").toLowerCase();
     if (!PAY_COINS.includes(payCurrency)) return json({ ok: false, error: "bad_currency" }, 400);
+    if (await rateLimited(sb, uid)) return json({ ok: false, error: "rate_limited" }, 429);
 
     const { data: order, error: oerr } = await sb.from("crypto_orders").insert({
       user_id: uid, plan, billing, price_usd: price, status: "pending", pay_currency: payCurrency,
