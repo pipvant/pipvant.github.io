@@ -342,7 +342,7 @@ function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null
 function lg(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
 function ah(h){h=h||{};h.apikey=SB_KEY;if(AUTH&&AUTH.access_token)h.Authorization="Bearer "+AUTH.access_token;return h}
 function sb(path,opt){return sbDo(path,opt||{},false)}
-function sbDo(path,opt,retried){var o={method:opt.method||"GET",headers:ah({"Content-Type":"application/json"})};if(opt.body)o.body=JSON.stringify(opt.body);if(opt.prefer)o.headers.Prefer=opt.prefer;return fetch(SB_URL+path,o).then(function(r){return r.text().then(function(t){var j=null;try{j=t?JSON.parse(t):null}catch(e){}if(!r.ok){var e=new Error((j&&j.message)||("HTTP "+r.status));e.status=r.status;e.code=j&&j.code;if(r.status===401&&!retried&&AUTH&&AUTH.refresh_token)return doRefresh().then(function(){return sbDo(path,opt,true)}).catch(function(){throw e});throw e}return j})})}
+function sbDo(path,opt,retried){var o={method:opt.method||"GET",headers:ah({"Content-Type":"application/json"})};if(opt.body)o.body=JSON.stringify(opt.body);if(opt.prefer)o.headers.Prefer=opt.prefer;return fetch(SB_URL+path,o).catch(function(e){if(!retried)return new Promise(function(r){setTimeout(r,900)}).then(function(){return sbDo(path,opt,true)});throw e}).then(function(r){return r.text().then(function(t){var j=null;try{j=t?JSON.parse(t):null}catch(e){}if(!r.ok){var e=new Error((j&&j.message)||("HTTP "+r.status));e.status=r.status;e.code=j&&j.code;if(r.status===401&&!retried&&AUTH&&AUTH.refresh_token)return doRefresh().then(function(){return sbDo(path,opt,true)}).catch(function(){throw e});throw e}return j})})}
 function sbMiss(e){return e&&e.status===404}
 function audit(action,tt,tid,details){if(!AUTH||!AUTH.user)return Promise.resolve();return sb("audit_log",{method:"POST",prefer:"return=minimal",body:{actor_id:AUTH.user.id,action:action,target_type:tt,target_id:tid||null,details:details||{}}}).catch(function(e){console.warn("audit failed",e);to("تم الحفظ لكن سجل التدقيق فشل")})}
 var d0=new Date();function ad(n){var x=new Date(d0);x.setDate(x.getDate()+n);return x.toISOString().slice(0,10)}
@@ -639,23 +639,23 @@ function chart30(ch){var a=[];for(var i=29;i>=0;i--){a.push(ch[ad(-i)]||0)}retur
 function sbAll(path){var all=[],off=0;function next(){return sb(path+"&limit=1000&offset="+off).then(function(r){all=all.concat(r||[]);if(r&&r.length===1000){off+=1000;return next()}return all})}return next()}
 function loadAll(){
   return Promise.all([
-    getProfiles().catch(function(e){return sbMiss(e)?null:Promise.reject(e)}),
-    sbAll("trades?select=user_id,created_at&order=created_at.desc").catch(function(e){return sbMiss(e)?null:Promise.reject(e)}),
-    sb("firms?select=id,name&order=name.asc").catch(function(e){return sbMiss(e)?null:Promise.reject(e)}),
-    sbAll("page_views?select=page,visitor_id,created_at&order=created_at.desc").catch(function(e){return sbMiss(e)?null:Promise.reject(e)}),
-    sb("messages?select=*&order=created_at.desc&limit=500").catch(function(e){return sbMiss(e)?null:Promise.reject(e)}),
-    sb("promo_codes?select=*&order=created_at.desc").catch(function(e){return sbMiss(e)?null:Promise.reject(e)}),
-    sb("notifications?select=*&order=created_at.desc&limit=200").catch(function(e){return sbMiss(e)?null:Promise.reject(e)}),
-    sb("grants?select=*&order=created_at.desc&limit=500").catch(function(e){return sbMiss(e)?null:Promise.reject(e)}),
-    sb("gift_codes?select=*&order=created_at.desc&limit=500").catch(function(e){return sbMiss(e)?null:Promise.reject(e)}),
-    sb("app_settings?select=key,value").catch(function(e){return sbMiss(e)?null:Promise.reject(e)}),
-    sb("firm_overrides?select=*").catch(function(e){return sbMiss(e)?null:Promise.reject(e)}),
-    sb("audit_log?select=*&order=created_at.desc&limit=200").catch(function(e){return sbMiss(e)?null:Promise.reject(e)}),
-    sb("draws?select=*&order=created_at.desc").catch(function(e){return sbMiss(e)?null:Promise.reject(e)}),
-    sb("promo_redemptions?select=id,promo_code_id").catch(function(e){return sbMiss(e)?null:Promise.reject(e)}),
-    sb("firm_codes?select=*&order=created_at.desc").catch(function(e){return sbMiss(e)?null:Promise.reject(e)}),
-    sb("control_team?select=*&order=created_at.asc").catch(function(e){return sbMiss(e)?null:Promise.reject(e)}),
-     sb("trials?select=user_id").catch(function(e){return sbMiss(e)?null:Promise.reject(e)}),
+    getProfiles().catch(function(e){return null}),
+    sbAll("trades?select=user_id,created_at&order=created_at.desc").catch(function(e){return null}),
+    sb("firms?select=id,name&order=name.asc").catch(function(e){return null}),
+    sbAll("page_views?select=page,visitor_id,created_at&order=created_at.desc").catch(function(e){return null}),
+    sb("messages?select=*&order=created_at.desc&limit=500").catch(function(e){return null}),
+    sb("promo_codes?select=*&order=created_at.desc").catch(function(e){return null}),
+    sb("notifications?select=*&order=created_at.desc&limit=200").catch(function(e){return null}),
+    sb("grants?select=*&order=created_at.desc&limit=500").catch(function(e){return null}),
+    sb("gift_codes?select=*&order=created_at.desc&limit=500").catch(function(e){return null}),
+    sb("app_settings?select=key,value").catch(function(e){return null}),
+    sb("firm_overrides?select=*").catch(function(e){return null}),
+    sb("audit_log?select=*&order=created_at.desc&limit=200").catch(function(e){return null}),
+    sb("draws?select=*&order=created_at.desc").catch(function(e){return null}),
+    sb("promo_redemptions?select=id,promo_code_id").catch(function(e){return null}),
+    sb("firm_codes?select=*&order=created_at.desc").catch(function(e){return null}),
+    sb("control_team?select=*&order=created_at.asc").catch(function(e){return null}),
+     sb("trials?select=user_id").catch(function(e){return null}),
      sb("share_backgrounds?select=*&order=sort.asc,created_at.desc").catch(function(e){return null})
   ]).then(function(r){
     var prof=r[0]||[],trs=r[1]||[],firms=r[2]||[],pvs=r[3]||[];
