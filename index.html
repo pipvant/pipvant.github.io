@@ -3923,6 +3923,7 @@ body.spo .scr{z-index:70!important}body.spo .sh{z-index:71!important}body.spo .t
 .sp-lck{position:absolute;right:8px;bottom:8px;width:24px;height:24px;border-radius:50%;background:#7dd3fc;color:#04263b;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
 .sp-lib2 .sp-fv{top:auto;bottom:8px;right:40px}
 .sp-lib2.on .sp-fv{right:40px}
+.sp-snd{position:absolute;right:12px;bottom:12px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(6,10,20,.55);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
 </style>
 <script>
 (function(){
@@ -4063,6 +4064,7 @@ function panel(){
 function ui(){
   $$('.sp-per button').forEach(function(b){b.classList.toggle('on',b.dataset.v===X.mode)});
   $$('.sp-tools button').forEach(function(b){b.classList.toggle('on',b.dataset.v===X.tool)});
+  var sb=$('#spsnd');if(sb){var on=PF.bgk==='video'&&X.vid;sb.style.display=on?'flex':'none';if(on){var un=!X.vid.muted;sb.querySelectorAll('.sndw').forEach(function(e){e.style.display=un?'':'none'});sb.querySelectorAll('.sndx').forEach(function(e){e.style.display=un?'none':''})}}
   panel();
 }
 function build(){
@@ -4070,7 +4072,7 @@ function build(){
   var d=document.createElement('div');d.id='shp';
   d.innerHTML='<div class=sp-top><b>Share</b><button class=sp-x data-sp=close aria-label=Close>'+IC.x+'</button></div>'
    +'<div class=sp-per>'+[['trade','Trade'],['day','Day'],['week','Week'],['month','Month',1]].map(function(q){return '<button data-sp=mode data-v='+q[0]+'>'+q[1]+(q[2]&&!pro()?IC.lock:'')+'</button>'}).join('')+'</div>'
-   +'<div class=sp-pv><div class=sp-cvw><canvas id=spcv></canvas><button class=sp-rp data-sp=replay>'+IC.play+'Replay</button><span class=sp-fm></span></div></div>'
+   +'<div class=sp-pv><div class=sp-cvw><canvas id=spcv></canvas><button class=sp-rp data-sp=replay>'+IC.play+'Replay</button><button class=sp-snd id=spsnd data-sp=snd aria-label="Toggle sound" style="display:none"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path class=sndw d="M15.5 8.5a5 5 0 0 1 0 7M18.4 5.6a9 9 0 0 1 0 12.8" style="display:none"/><line class=sndx x1="16" y1="9" x2="22" y2="15"/><line class=sndx x1="22" y1="9" x2="16" y2="15"/></svg></button><span class=sp-fm></span></div></div>'
    +'<div class=sp-pn id=sppn></div>'
    +'<div class=sp-tools>'+[['look','Look',IC.look],['bg','Background',IC.bg],['adj','Adjust',IC.adj],['show','Show',IC.eye],['txt','Text',IC.txt]].map(function(q){return '<button data-sp=tool data-v='+q[0]+'>'+q[2]+q[1]+'</button>'}).join('')+'</div>'
    +'<div class=sp-act><button class=main data-sp=share>'+IC.share+'Share</button><button data-sp=video id=spvid>'+IC.vid+'Video</button><button data-sp=save aria-label="Save image">'+IC.dl+'</button></div>'
@@ -4220,6 +4222,7 @@ panel=function(){
 function tog2(k,l){return '<div class=sp-tg><span>'+l+'</span><button class="sp-sw'+(PF[k]?' on':'')+'" data-sp=sbgtog data-v="'+k+'" role=switch aria-label="'+l+'"></button></div>'}
 document.addEventListener('click',function(e){
   var t=e.target.closest&&e.target.closest('#shp [data-sp]');if(!t)return;var a=t.dataset.sp,v=t.dataset.v;
+  if(a==='snd'){if(X.vid){X.vid.muted=!X.vid.muted;if(!X.vid.muted)X.vid.play().catch(function(){});ui()}return}
   if(a==='sbgtab'){if(v==='yours'&&!pro()){openPay('Your own background');return}SBG.tab=v;X.bgt=v;panel();return}
   if(a==='sbgcat'){SBG.cat=v;panel();return}
   if(a==='sbgsort'){SBG.sort=v;panel();return}
