@@ -614,7 +614,8 @@ function loadAll(){
     sb("draws?select=*&order=created_at.desc").catch(function(e){return sbMiss(e)?null:Promise.reject(e)}),
     sb("promo_redemptions?select=id,promo_code_id").catch(function(e){return sbMiss(e)?null:Promise.reject(e)}),
     sb("firm_codes?select=*&order=created_at.desc").catch(function(e){return sbMiss(e)?null:Promise.reject(e)}),
-    sb("control_team?select=*&order=created_at.asc").catch(function(e){return sbMiss(e)?null:Promise.reject(e)})
+    sb("control_team?select=*&order=created_at.asc").catch(function(e){return sbMiss(e)?null:Promise.reject(e)}),
+     sb("trials?select=user_id").catch(function(e){return sbMiss(e)?null:Promise.reject(e)})
   ]).then(function(r){
     var prof=r[0]||[],trs=r[1]||[],firms=r[2]||[],pvs=r[3]||[];
     MISSING={};["messages","promo_codes","notifications","grants","gift_codes","app_settings","firm_overrides","audit_log","draws","promo_redemptions","firm_codes"].forEach(function(t,i){if(r[4+i]===null)MISSING[t]=1});
@@ -638,7 +639,7 @@ function loadAll(){
     S.firms=firms.map(function(f){var o=ov[f.id]||{};return{id:f.id,n:f.name,on:o.visible!==false,ft:!!o.featured}});
     var seenV={},visits=0;pvs.forEach(function(v){var pg=v.page||"";if(pg==="/__system_test__"||pg.indexOf("/home/")===0)return;if(v.visitor_id&&!seenV[v.visitor_id]){seenV[v.visitor_id]=1;visits++}});
     var firstTraders={};trs.forEach(function(t){firstTraders[t.user_id]=1});
-    S.fun=[["زوار الموقع",visits],["تسجيل",prof.length],["أول صفقة",Object.keys(firstTraders).length],["بدء تجربة",null],["اشتراك",null]];
+    var trU={},sbU={};(r[16]||[]).forEach(function(t){trU[t.user_id]=1});(r[7]||[]).forEach(function(g){if(g.reason==="crypto")sbU[g.user_id]=1});S.fun=[["زوار الموقع",visits],["تسجيل",prof.length],["أول صفقة",Object.keys(firstTraders).length],["بدء تجربة",r[16]?Object.keys(trU).length:null],["اشتراك",Object.keys(sbU).length]];
     var today=ad(0),wk=ad(-7),ch={};
     prof.forEach(function(p){var d=dstr(p.created_at);ch[d]=(ch[d]||0)+1});
     S.stats={reg:prof.length,today:prof.filter(function(p){return dstr(p.created_at)===today}).length,week:prof.filter(function(p){return dstr(p.created_at)>=wk}).length,trades:trs.length,chart:chart30(ch)};
