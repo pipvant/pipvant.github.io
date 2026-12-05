@@ -245,7 +245,32 @@ body.locked .app,body.locked .tabs{display:none}
 <div class="card sec"><h2>كثافة العرض</h2><div class="seg"><button data-sd="cozy">مريحة</button><button data-sd="compact">مضغوطة</button></div></div>
 <div class="card sec"><h2>البيانات</h2><p class="nt">كل البيانات حقيقية ومحفوظة في قاعدة البيانات.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-ex>نسخ الإعدادات JSON</button><button class="btn dg" id="sout">تسجيل الخروج</button></div></div>
 <div class="card"><h2>عن لوحة التحكم</h2><p class="nt" style="margin:0">Pipvant Control · pipvant.vercel.app</p></div></section>
-<section class="view" id="team"><div class="card"><h2>الفريق والصلاحيات</h2><p class="dp">سلّم التحكم لشخص آخر وحدّد ما يمكنه فعله. الشخص خاصو يكون عندو حساب في التطبيق، ويسجّل الدخول هنا بنفس الإيميل وكلمة السر ديالو.</p><div id="tml"></div><h3 style="margin:18px 0 8px">إضافة / تعديل عضو</h3><label>المستخدم<select id="tm-u"></select></label><div id="tm-p" style="display:grid;gap:6px;margin:12px 0"></div><button class="btn p" id="tm-save">حفظ الصلاحيات</button></div></section>
+<section class="view" id="team"><style>
+.tm-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:12px 0}
+.tm-stat{border:1px solid var(--ln);background:var(--sf2);border-radius:14px;padding:10px 12px}
+.tm-stat b{font-size:20px;display:block}
+.tm-stat small{color:var(--mu)}
+.tm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.tm-card{border:1px solid var(--ln);border-radius:16px;padding:14px;background:var(--sf);display:grid;gap:8px;align-content:start}
+.tm-card.off{opacity:.65}
+.tm-head{display:flex;gap:10px;align-items:center}
+.tm-av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;flex:none;font-size:17px}
+.tm-meta{font-size:12px;color:var(--mu);line-height:1.8}
+.tm-roles{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.tm-chip{border:1px solid var(--ln);background:var(--sf);border-radius:99px;padding:7px 16px;cursor:pointer;font-weight:600;color:var(--ink)}
+.tm-chip.on{background:var(--br);color:#fff;border-color:var(--br)}
+.tm-perms{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin:10px 0}
+.tm-perm{display:flex;align-items:center;gap:8px;border:1px solid var(--ln);border-radius:12px;padding:9px 12px;cursor:pointer;background:var(--sf);font-size:13px}
+.tm-perm.on{border-color:var(--br);background:var(--bs)}
+.tm-mx td,.tm-mx th{text-align:center}
+.tm-mx td:first-child,.tm-mx th:first-child{text-align:start}
+.tm-tgl{border:1px solid var(--ln);background:var(--sf);border-radius:8px;width:32px;height:32px;cursor:pointer;color:var(--mu);font-weight:700}
+.tm-tgl.on{background:var(--oks);color:var(--ok);border-color:var(--ok)}
+.tm-act{font-size:12px;color:var(--mu);display:grid;gap:3px}
+.tm-acts{display:flex;gap:6px;flex-wrap:wrap}
+</style><div class="card sec"><h2>الفريق والصلاحيات</h2><p class="dp">سلّم التحكم لشخص آخر وحدّد بالضبط ما يمكنه فعله. الشخص خاصو يكون عندو حساب في التطبيق، ويسجّل الدخول هنا بنفس الإيميل وكلمة السر ديالو. كل إجراء كيتسجل في سجل التدقيق باسمه.</p><div class="tm-stats" id="tm-stats"></div><div class="tm-grid" id="tml"></div></div>
+<div class="card sec"><h2 id="tm-formt">إضافة عضو</h2><label>المستخدم<select id="tm-u"></select></label><div class="tm-roles" id="tm-roles"></div><div class="tm-perms" id="tm-p"></div><div class="r2"><label>مدة الوصول<select id="tm-dur"><option value="0">دائم</option><option value="7">7 أيام</option><option value="30">30 يوم</option><option value="90">90 يوم</option></select></label><label>ملاحظة داخلية<input id="tm-note" maxlength="120" placeholder="مثال: مسؤول الدعم — وردية الليل"></label></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn p" id="tm-save">حفظ الصلاحيات</button><button class="btn" id="tm-cancel" style="display:none">إلغاء التعديل</button></div></div>
+<div class="card"><h2>مصفوفة الصلاحيات</h2><p class="nt">اضغط على أي خلية لتفعيل أو إيقاف صلاحية فوراً.</p><div class="tw"><table class="tm-mx" style="min-width:760px"><thead id="tm-mxh"></thead><tbody id="tm-mx"></tbody></table></div></div></section>
 <section class="view" id="audit"><div class="card"><h2>سجل التدقيق</h2><p class="nt">آخر 200 إجراء في لوحة التحكم.</p><div class="tw"><table style="min-width:620px"><thead><tr><th>الوقت</th><th>الإجراء</th><th>الهدف</th><th>التفاصيل</th></tr></thead><tbody id="alb"></tbody></table></div></div></section>
 </main></div>
 <nav class="nb tabs" id="tabs" aria-label="التنقل"></nav>
@@ -634,7 +659,7 @@ function gateShow(mode){document.body.classList.add("locked");$("#gate").hidden=
 function gateHide(){document.body.classList.remove("locked");$("#gate").hidden=true}
 function saveAuth(){ls("pv_ctrl_auth",AUTH)}
 function clearAuth(){AUTH=null;ls("pv_ctrl_auth",null)}
-function afterLogin(){if(!AUTH||!AUTH.user){gateShow("deny");return}function boot(){gateHide();if(JUSTLOGGED){JUSTLOGGED=false;audit("login","control",null,{founder:ISF})}loadAll().then(function(){all()}).catch(function(e){to("تعذر تحميل البيانات: "+e.message);all()})}if(FOUNDER_UIDS.indexOf(AUTH.user.id)>=0){ISF=true;PERMS=null;boot();return}sb("control_team?user_id=eq."+AUTH.user.id+"&is_active=eq.true&select=permissions").then(function(r){if(r&&r[0]){ISF=false;PERMS=r[0].permissions||{};boot()}else gateShow("deny")}).catch(function(){gateShow("deny")})}
+function afterLogin(){if(!AUTH||!AUTH.user){gateShow("deny");return}function boot(){gateHide();if(JUSTLOGGED){JUSTLOGGED=false;audit("login","control",null,{founder:ISF})}loadAll().then(function(){all()}).catch(function(e){to("تعذر تحميل البيانات: "+e.message);all()})}if(FOUNDER_UIDS.indexOf(AUTH.user.id)>=0){ISF=true;PERMS=null;boot();return}sb("control_team?user_id=eq."+AUTH.user.id+"&is_active=eq.true&select=permissions,expires_at").then(function(r){if(r&&r[0]&&(!r[0].expires_at||new Date(r[0].expires_at)>new Date())){ISF=false;PERMS=r[0].permissions||{};boot()}else gateShow("deny")}).catch(function(){gateShow("deny")})}
 var JUSTLOGGED=false,MFAFID=null;
 function mfaList(){return fetch(SB_AUTH+"/user",{headers:{apikey:SB_KEY,Authorization:"Bearer "+AUTH.access_token}}).then(function(r){return r.json()}).then(function(j){return j.factors||[]})}
 function doLogin(email,pass){return fetch(SB_AUTH+"/token?grant_type=password",{method:"POST",headers:{apikey:SB_KEY,"Content-Type":"application/json"},body:JSON.stringify({email:email,password:pass})}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error_description||j.msg||"خطأ في الدخول");return j})}).then(function(j){AUTH={access_token:j.access_token,refresh_token:j.refresh_token,expires_at:Date.now()+j.expires_in*1000,login_at:Date.now(),user:j.user};saveAuth();JUSTLOGGED=true;return mfaList().then(function(list){var f=list.filter(function(x){return x.factor_type==="totp"&&x.status==="verified"})[0];if(f){MFAFID=f.id;gateShow("mfa")}else afterLogin()}).catch(function(){afterLogin()})})}
@@ -654,21 +679,40 @@ var PERMLIST=[["view","مشاهدة الأرقام"],["inbox","الرسائل"],
 PERMLIST.forEach(function(x){PERMLBL[x[0]]=x[1]});
 function tmName(t){var u=(S.users||[]).filter(function(x){return x.id===t.user_id})[0];return t.display_name||(u?u.name:("مستخدم #"+uShort(t.user_id)))}
 function tmReload(){return sb("control_team?select=*&order=created_at.asc").then(function(r){S.team=r||[];tm()})}
-function tm(){if(!ISF)return;var L=$("#tml");if(!L)return;
-L.innerHTML=(S.team||[]).length?(S.team||[]).map(function(t){var ps=Object.keys(t.permissions||{}).filter(function(k){return t.permissions[k]}).map(function(k){return '<span class="pl q">'+es(PERMLBL[k]||k)+'</span>'}).join(" ");
-return '<div class="mi" style="cursor:default"><strong>'+es(tmName(t))+(t.is_active?"":' <span class="pl new">موقوف</span>')+'</strong><span>'+(ps||"بلا صلاحيات")+'</span><span style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm" data-tme="'+t.id+'">تعديل</button><button class="btn sm" data-tmt="'+t.id+'">'+(t.is_active?"إيقاف":"تفعيل")+'</button><button class="btn sm" data-tmd="'+t.id+'">حذف</button></span></div>'}).join(""):'<div class="em">ما كاين حتى عضو فالفريق بعد.</div>';
-var sel=$("#tm-u"),cur0=sel.value;
-sel.innerHTML=(S.users||[]).map(function(u){return '<option value="'+u.id+'">'+es(u.name||("مستخدم #"+uShort(u.id)))+'</option>'}).join("");
-if(cur0)sel.value=cur0;
-var P=$("#tm-p");if(!P.dataset.done){P.dataset.done="1";P.innerHTML=PERMLIST.map(function(x){return '<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" data-tmp="'+x[0]+'"> '+es(x[1])+'</label>'}).join("")}}
+var TMROLES=[["مشرف كامل",{view:1,inbox:1,users:1,promos:1,notifs:1,plans:1,firms:1,flags:1,audit:1,settings:1}],["دعم",{view:1,inbox:1,users:1}],["تسويق",{view:1,promos:1,notifs:1}],["خطط وشركات",{view:1,plans:1,firms:1,flags:1}],["مراقب",{view:1,audit:1}]];
+function tmRoleOf(t){if(t.role)return t.role;var p=t.permissions||{};for(var i=0;i<TMROLES.length;i++){var r=TMROLES[i][1],ok=true,k;for(k in r){if(!p[k]){ok=false;break}}if(ok){var extra=Object.keys(p).filter(function(k2){return p[k2]&&!r[k2]});if(!extra.length)return TMROLES[i][0]}}return "مخصص"}
+function tmExpired(t){return t.expires_at&&new Date(t.expires_at)<=new Date()}
+function tmD(s){return s?String(s).slice(0,10):""}
+function tmAvColor(uid){var h=0,s=String(uid||"");for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%360;return "hsl("+h+",55%,45%)"}
+function tmActs(uid){return (S.audit||[]).filter(function(x){return x.actor_id===uid})}
+function tm(){if(!ISF)return;var L=$("#tml");if(!L)return;var team=S.team||[];
+var today=new Date().toISOString().slice(0,10);
+var actToday=(S.audit||[]).filter(function(x){return String(x.created_at||"").slice(0,10)===today&&team.some(function(t){return t.user_id===x.actor_id})}).length;
+var expSoon=team.filter(function(t){return t.expires_at&&!tmExpired(t)&&(new Date(t.expires_at)-new Date())<7*864e5}).length;
+$("#tm-stats").innerHTML='<div class="tm-stat"><b>'+team.length+'</b><small>أعضاء الفريق</small></div><div class="tm-stat"><b>'+team.filter(function(t){return t.is_active&&!tmExpired(t)}).length+'</b><small>نشطون الآن</small></div><div class="tm-stat"><b>'+actToday+'</b><small>إجراءات الفريق اليوم</small></div><div class="tm-stat"><b>'+expSoon+'</b><small>وصول ينتهي قريباً</small></div>';
+L.innerHTML=team.length?team.map(function(t){var name=tmName(t);var ps=Object.keys(t.permissions||{}).filter(function(k){return t.permissions[k]}).map(function(k){return '<span class="pl q">'+es(PERMLBL[k]||k)+'</span>'}).join(" ");
+var st=tmExpired(t)?'<span class="pl prog">منتهي</span>':(t.is_active?'<span class="pl done">نشط</span>':'<span class="pl new">موقوف</span>');
+var acts=tmActs(t.user_id);var last=acts.length?tmD(acts[0].created_at):"لا نشاط بعد";
+var exp=t.expires_at?(tmExpired(t)?"انتهى "+tmD(t.expires_at):"ينتهي "+tmD(t.expires_at)+" (باقي "+Math.max(0,Math.ceil((new Date(t.expires_at)-new Date())/864e5))+" يوم)"):"دائم";
+var actList=acts.slice(0,5).map(function(x){return '<span>'+tmD(x.created_at)+' — '+es(x.action||"")+'</span>'}).join("");
+return '<div class="tm-card'+(t.is_active&&!tmExpired(t)?"":" off")+'"><div class="tm-head"><div class="tm-av" style="background:'+tmAvColor(t.user_id)+'">'+es((name||"?").slice(0,1).toUpperCase())+'</div><div style="flex:1;min-width:0"><strong>'+es(name)+'</strong><div><span class="pl" style="background:var(--bs);color:var(--br)">'+es(tmRoleOf(t))+'</span> '+st+'</div></div></div><div>'+(ps||"بلا صلاحيات")+'</div><div class="tm-meta">انضم '+tmD(t.created_at)+' · آخر نشاط: '+last+'<br>الوصول: '+exp+(t.note?'<br>'+es(t.note):"")+'</div><div class="tm-act" id="tm-act-'+t.id+'" style="display:none">'+(actList||"لا إجراءات مسجلة")+'</div><div class="tm-acts"><button class="btn sm" data-tme="'+t.id+'">تعديل</button><button class="btn sm" data-tma="'+t.id+'">النشاط</button><button class="btn sm" data-tmc="'+t.id+'">نسخ الدعوة</button><button class="btn sm" data-tmt="'+t.id+'">'+(t.is_active?"إيقاف":"تفعيل")+'</button><button class="btn sm" data-tmd="'+t.id+'">حذف</button></div></div>'}).join(""):'<div class="em">ما كاين حتى عضو فالفريق بعد.</div>';
+$("#tm-mxh").innerHTML='<tr><th>العضو</th>'+PERMLIST.map(function(x){return '<th>'+es(x[1])+'</th>'}).join("")+'</tr>';
+$("#tm-mx").innerHTML=team.length?team.map(function(t){return '<tr><td>'+es(tmName(t))+'</td>'+PERMLIST.map(function(x){var on=!!(t.permissions&&t.permissions[x[0]]);return '<td><button class="tm-tgl'+(on?" on":"")+'" data-tmx="'+t.id+'|'+x[0]+'" title="'+es(x[1])+'">'+(on?"✓":"—")+'</button></td>'}).join("")+'</tr>'}).join(""):'<tr><td colspan="11" style="text-align:center;color:var(--mu)">لا أعضاء بعد</td></tr>';
+var sel=$("#tm-u"),cur0=sel.value;sel.innerHTML=(S.users||[]).map(function(u){return '<option value="'+u.id+'">'+es(u.name||("مستخدم #"+uShort(u.id)))+'</option>'}).join("");if(cur0)sel.value=cur0;
+var R=$("#tm-roles");if(R&&!R.dataset.done){R.dataset.done="1";R.innerHTML=TMROLES.map(function(r,i){return '<button type="button" class="tm-chip" data-tmr="'+i+'">'+es(r[0])+'</button>'}).join("")}
+var P=$("#tm-p");if(!P.dataset.done){P.dataset.done="1";P.innerHTML=PERMLIST.map(function(x){return '<label class="tm-perm"><input type="checkbox" data-tmp="'+x[0]+'"> '+es(x[1])+'</label>'}).join("")}}
 document.addEventListener("click",function(e){if(!ISF)return;
-if(e.target.id==="tm-save"){var uid=$("#tm-u").value;if(!uid){to("اختر مستخدم");return}
-var perms={};document.querySelectorAll("[data-tmp]").forEach(function(c){perms[c.dataset.tmp]=c.checked});
-var u=(S.users||[]).filter(function(x){return x.id===uid})[0];
-sb("control_team?on_conflict=user_id",{method:"POST",prefer:"resolution=merge-duplicates,return=minimal",body:{user_id:uid,display_name:u?u.name:null,permissions:perms,is_active:true,granted_by:AUTH.user.id,updated_at:new Date().toISOString()}}).then(function(){audit("team_grant","control_team",uid,{perms:perms});return tmReload()}).then(function(){to("تم حفظ الصلاحيات")}).catch(function(err){to("تعذر الحفظ: "+err.message)});return}
-var ed=e.target.closest("[data-tme]"),tg=e.target.closest("[data-tmt]"),dl=e.target.closest("[data-tmd]");
 function row(id){return (S.team||[]).filter(function(x){return x.id===id})[0]}
-if(ed){var t=row(ed.dataset.tme);if(!t)return;$("#tm-u").value=t.user_id;document.querySelectorAll("[data-tmp]").forEach(function(c){c.checked=!!(t.permissions&&t.permissions[c.dataset.tmp])});$("#tm-u").scrollIntoView({behavior:"smooth",block:"center"});return}
+function tmSetPerms(perms){document.querySelectorAll("[data-tmp]").forEach(function(c){c.checked=!!perms[c.dataset.tmp];c.closest(".tm-perm").classList.toggle("on",c.checked)})}
+var rc=e.target.closest("[data-tmr]");if(rc){var r0=TMROLES[+rc.dataset.tmr];document.querySelectorAll("[data-tmr]").forEach(function(x){x.classList.toggle("on",x===rc)});tmSetPerms(r0[1]);return}
+if(e.target.matches&&e.target.matches("[data-tmp]")){e.target.closest(".tm-perm").classList.toggle("on",e.target.checked);return}
+var mx=e.target.closest("[data-tmx]");if(mx){var parts=mx.dataset.tmx.split("|");var t0=row(parts[0]);if(!t0)return;var np=Object.assign({},t0.permissions||{});np[parts[1]]=!np[parts[1]];sb("control_team?id=eq."+t0.id,{method:"PATCH",prefer:"return=minimal",body:{permissions:np,role:tmRoleOf({permissions:np}),updated_at:new Date().toISOString()}}).then(function(){audit("team_perm_toggle","control_team",t0.user_id,{perm:parts[1],on:np[parts[1]]});return tmReload()}).catch(function(err){to("تعذر التحديث: "+err.message)});return}
+if(e.target.id==="tm-cancel"){$("#tm-formt").textContent="إضافة عضو";$("#tm-cancel").style.display="none";tmSetPerms({});$("#tm-note").value="";$("#tm-dur").value="0";document.querySelectorAll("[data-tmr]").forEach(function(x){x.classList.remove("on")});return}
+if(e.target.id==="tm-save"){var uid=$("#tm-u").value;if(!uid){to("اختر مستخدم");return}var perms={};document.querySelectorAll("[data-tmp]").forEach(function(c){perms[c.dataset.tmp]=c.checked});var u=(S.users||[]).filter(function(x){return x.id===uid})[0];var dur=+$("#tm-dur").value;var expAt=dur>0?new Date(Date.now()+dur*864e5).toISOString():null;var note=$("#tm-note").value.trim()||null;var role=tmRoleOf({permissions:perms});sb("control_team?on_conflict=user_id",{method:"POST",prefer:"resolution=merge-duplicates,return=minimal",body:{user_id:uid,display_name:u?u.name:null,permissions:perms,role:role,note:note,expires_at:expAt,is_active:true,granted_by:AUTH.user.id,updated_at:new Date().toISOString()}}).then(function(){audit("team_grant","control_team",uid,{perms:perms,role:role,expires_at:expAt});return tmReload()}).then(function(){to("تم حفظ الصلاحيات");$("#tm-cancel").click()}).catch(function(err){to("تعذر الحفظ: "+err.message)});return}
+var ed=e.target.closest("[data-tme]"),tg=e.target.closest("[data-tmt]"),dl=e.target.closest("[data-tmd]"),ac=e.target.closest("[data-tma]"),cp=e.target.closest("[data-tmc]");
+if(ac){var d=$("#tm-act-"+ac.dataset.tma);if(d)d.style.display=d.style.display==="none"?"grid":"none";return}
+if(cp){var t4=row(cp.dataset.tmc);if(!t4)return;var pl=Object.keys(t4.permissions||{}).filter(function(k){return t4.permissions[k]}).map(function(k){return PERMLBL[k]||k}).join("، ");var txt="تمت إضافتك إلى فريق PIPVANT Control.\nسجّل الدخول من: https://pipvant.vercel.app/control.html\nبنفس إيميل وكلمة سر حسابك في التطبيق.\nصلاحياتك: "+(pl||"لا شيء بعد");if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){to("تم نسخ رسالة الدعوة")}).catch(function(){to("تعذر النسخ")})}else{to("النسخ غير متاح في هذا المتصفح")}return}
+if(ed){var t=row(ed.dataset.tme);if(!t)return;$("#tm-u").value=t.user_id;tmSetPerms(t.permissions||{});$("#tm-note").value=t.note||"";var dv="0";if(t.expires_at){var dl2=(new Date(t.expires_at)-new Date())/864e5;dv=dl2<=7?"7":(dl2<=30?"30":"90")}$("#tm-dur").value=dv;$("#tm-formt").textContent="تعديل عضو";$("#tm-cancel").style.display="";document.querySelectorAll("[data-tmr]").forEach(function(x){x.classList.toggle("on",TMROLES[+x.dataset.tmr][0]===tmRoleOf(t))});$("#tm-formt").scrollIntoView({behavior:"smooth",block:"center"});return}
 if(tg){var t2=row(tg.dataset.tmt);if(!t2)return;sb("control_team?id=eq."+t2.id,{method:"PATCH",prefer:"return=minimal",body:{is_active:!t2.is_active,updated_at:new Date().toISOString()}}).then(function(){audit("team_toggle","control_team",t2.user_id,{active:!t2.is_active});return tmReload()}).catch(function(err){to("تعذر التحديث: "+err.message)});return}
 if(dl){var t3=row(dl.dataset.tmd);if(!t3)return;if(!confirm("حذف هذا العضو نهائياً؟"))return;sb("control_team?id=eq."+t3.id,{method:"DELETE",prefer:"return=minimal"}).then(function(){audit("team_remove","control_team",t3.user_id,{});return tmReload()}).then(function(){to("تم الحذف")}).catch(function(err){to("تعذر الحذف: "+err.message)})}});
 var MFAST={id:null,secret:null,qr:null},MFASTATE=null;
