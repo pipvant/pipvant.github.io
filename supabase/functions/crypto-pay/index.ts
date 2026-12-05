@@ -1,8 +1,10 @@
 // crypto-pay: NOWPayments checkout for PIPVANT plans.
-// POST /create  (user JWT)  -> creates an order + NOWPayments invoice, returns invoice_url
-// POST /ipn     (no JWT)    -> NOWPayments callback; HMAC-SHA512 verified;
-//                              on finished/confirmed: mark paid + grant the plan (idempotent)
-// GET  /status?order_id=..  (user JWT) -> own order status for the waiting screen
+// POST /create         (user JWT)  -> order + NOWPayments hosted invoice, returns invoice_url
+// POST /create-payment (user JWT)  -> order + direct NOWPayments payment (pay on our page),
+//                                     returns pay_address / pay_amount / pay_currency
+// POST /ipn            (no JWT)    -> NOWPayments callback; HMAC-SHA512 verified;
+//                                     on finished/confirmed: mark paid + grant the plan (idempotent)
+// GET  /status?order_id=.. (user JWT) -> own order status for the waiting screen
 // Secrets: NOWPAYMENTS_API_KEY, NOWPAYMENTS_IPN_SECRET (Supabase function secrets).
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
@@ -12,6 +14,7 @@ const PRICES: Record<string, Record<string, number>> = {
 };
 const DAYS: Record<string, number> = { monthly: 30, yearly: 365 };
 const NP_API = "https://api.nowpayments.io/v1";
+const PAY_COINS = ["usdtbsc", "usdttrc20", "btc", "ltc", "eth", "sol"];
 
 const CORS = {
   "Access-Control-Allow-Origin": "*",
@@ -113,7 +116,7 @@ Deno.serve(async (req: Request) => {
   if (path.endsWith("/status")) {
     const orderId = new URL(req.url).searchParams.get("order_id") || "";
     const { data: order } = await sb.from("crypto_orders")
-      .select("id,plan,billing,price_usd,status,created_at,paid_at")
+      .select("id,plan,billing,price_usd,status,created_at,paid_at,pay_currency,pay_amount,pay_address")
       .eq("id", orderId).eq("user_id", uid).maybeSingle();
     if (!order) return json({ ok: false, error: "not_found" }, 404);
     return json({ ok: true, order });
@@ -154,6 +157,52 @@ Deno.serve(async (req: Request) => {
     }
     await sb.from("crypto_orders").update({ np_invoice_id: String(inv.id || "") }).eq("id", order.id);
     return json({ ok: true, order_id: order.id, invoice_url: inv.invoice_url });
+  }
+
+  if (path.endsWith("/create-payment")) {
+    if (req.method !== "POST") return json({ ok: false }, 405);
+    if (!npKey) return json({ ok: false, error: "not_configured" }, 503);
+    const body = await req.json().catch(() => ({}));
+    const plan = String(body.plan || "");
+    const billing = body.billing === "yearly" ? "yearly" : "monthly";
+    const price = PRICES[plan]?.[billing];
+    if (!price) return json({ ok: false, error: "bad_plan" }, 400);
+    const payCurrency = String(body.pay_currency || "").toLowerCase();
+    if (!PAY_COINS.includes(payCurrency)) return json({ ok: false, error: "bad_currency" }, 400);
+
+    const { data: order, error: oerr } = await sb.from("crypto_orders").insert({
+      user_id: uid, plan, billing, price_usd: price, status: "pending", pay_currency: payCurrency,
+    }).select("id").single();
+    if (oerr || !order) return json({ ok: false, error: "order_failed" }, 500);
+
+    const ipnUrl = `${url}/functions/v1/crypto-pay/ipn`;
+    const payRes = await fetch(`${NP_API}/payment`, {
+      method: "POST",
+      headers: { "x-api-key": npKey, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        price_amount: price,
+        price_currency: "usd",
+        pay_currency: payCurrency,
+        order_id: order.id,
+        order_description: `PIPVANT ${plan} ${billing}`,
+        ipn_callback_url: ipnUrl,
+      }),
+    });
+    const pay = await payRes.json().catch(() => ({}));
+    if (!payRes.ok || !pay.pay_address) {
+      await sb.from("crypto_orders").update({ status: "failed" }).eq("id", order.id);
+      return json({ ok: false, error: "payment_failed", np_status: payRes.status, np_body: JSON.stringify(pay).slice(0, 300) }, 502);
+    }
+    await sb.from("crypto_orders").update({
+      np_payment_id: String(pay.payment_id || ""),
+      pay_amount: pay.pay_amount ?? null,
+      pay_address: String(pay.pay_address || ""),
+    }).eq("id", order.id);
+    return json({
+      ok: true, order_id: order.id,
+      pay_address: pay.pay_address, pay_amount: pay.pay_amount,
+      pay_currency: payCurrency, payment_id: pay.payment_id,
+    });
   }
 
   return json({ ok: false, error: "not_found" }, 404);
