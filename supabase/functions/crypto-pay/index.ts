@@ -114,6 +114,33 @@ async function rateLimited(sb: ReturnType<typeof createClient>, uid: string): Pr
   return (count || 0) >= 5;
 }
 
+// Marks an order paid, grants the plan, audits, and emails the receipt.
+// Used by the IPN handler (and only there in production).
+async function applyPaid(
+  sb: ReturnType<typeof createClient>, supaUrl: string, serviceKey: string,
+  order: Record<string, unknown>,
+): Promise<void> {
+  const billing = String(order.billing || "monthly");
+  const expiresAt = new Date(Date.now() + (DAYS[billing] || 30) * 864e5).toISOString();
+  await sb.from("crypto_orders").update({
+    status: "paid", paid_at: new Date().toISOString(),
+  }).eq("id", order.id);
+  await sb.from("grants").insert({
+    user_id: order.user_id,
+    plan: order.plan,
+    days: DAYS[billing] || 30,
+    status: "active",
+    reason: "crypto",
+    expires_at: expiresAt,
+  });
+  await sb.from("audit_log").insert({
+    actor_id: order.user_id, action: "crypto_paid",
+    target_type: "crypto_orders", target_id: order.id,
+    details: { plan: order.plan, billing: order.billing, price_usd: order.price_usd },
+  });
+  await sendReceiptEmail(supaUrl, serviceKey, Deno.env.get("BREVO_API_KEY") || "", String(order.user_id), order, expiresAt);
+}
+
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   const url = Deno.env.get("SUPABASE_URL")!;
@@ -123,6 +150,20 @@ Deno.serve(async (req: Request) => {
   const npSecret = Deno.env.get("NOWPAYMENTS_IPN_SECRET") || "";
   const sb = createClient(url, service);
   const path = new URL(req.url).pathname;
+
+  // TEMP-TEST-ROUTE (remove after verification): simulates a paid IPN for one
+  // order. Guarded by the service-role key in x-test-key; never reachable by users.
+  if (path.endsWith("/test-paid")) {
+    if (req.method !== "POST") return json({ ok: false }, 405);
+    if ((req.headers.get("x-test-key") || "") !== service) return json({ ok: false, error: "forbidden" }, 403);
+    const body = await req.json().catch(() => ({}));
+    const orderId = String(body.order_id || "");
+    const { data: order } = await sb.from("crypto_orders").select("*").eq("id", orderId).maybeSingle();
+    if (!order) return json({ ok: false, error: "unknown_order" }, 404);
+    if (order.status === "paid") return json({ ok: true, note: "already_paid" });
+    await applyPaid(sb, url, service, order);
+    return json({ ok: true, note: "simulated_paid" });
+  }
 
   // ---------- IPN callback ----------
   if (path.endsWith("/ipn")) {
@@ -147,24 +188,7 @@ Deno.serve(async (req: Request) => {
     }).eq("id", orderId);
 
     if ((status === "finished" || status === "confirmed") && order.status !== "paid") {
-      const expiresAt = new Date(Date.now() + (DAYS[order.billing] || 30) * 864e5).toISOString();
-      await sb.from("crypto_orders").update({
-        status: "paid", paid_at: new Date().toISOString(),
-      }).eq("id", orderId);
-      await sb.from("grants").insert({
-        user_id: order.user_id,
-        plan: order.plan,
-        days: DAYS[order.billing] || 30,
-        status: "active",
-        reason: "crypto",
-        expires_at: expiresAt,
-      });
-      await sb.from("audit_log").insert({
-        actor_id: order.user_id, action: "crypto_paid",
-        target_type: "crypto_orders", target_id: orderId,
-        details: { plan: order.plan, billing: order.billing, price_usd: order.price_usd },
-      });
-      await sendReceiptEmail(url, service, Deno.env.get("BREVO_API_KEY") || "", order.user_id, order, expiresAt);
+      await applyPaid(sb, url, service, order);
     }
     return json({ ok: true });
   }
