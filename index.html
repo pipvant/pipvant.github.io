@@ -4200,8 +4200,9 @@ function sbgPick(id){
     X.vid=v;PF.bgk='video';X.bgt='videos';X.t0=performance.now();X._cc=null;sizeCanvas();vidSync();ui();
     v.onloadeddata=function(){v.play().catch(function(){});X._it=performance.now()};
     v.onerror=function(){try{toast('Could not load that video')}catch(e){}};
-    var _u=sbgPub(x.file_path);
-    fetch(_u).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){if(X.vid===v&&PF.sbgid===id){v.src=URL.createObjectURL(b);v.play().catch(function(){})}}).catch(function(){if(X.vid===v&&PF.sbgid===id)v.src=_u});
+    var _u=sbgPub(x.play_path||x.file_path);
+    function _setB(b){if(X.vid===v&&PF.sbgid===id){v.src=URL.createObjectURL(b);v.play().catch(function(){})}}
+    (window.caches?caches.open('pv-bg-v1').then(function(c){return c.match(_u).then(function(hit){if(hit)return hit.blob().then(_setB);return fetch(_u).then(function(r){if(!r.ok)throw 0;var cl=r.clone();c.put(_u,cl).catch(function(){});return r.blob()}).then(_setB)})}):fetch(_u).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(_setB)).catch(function(){if(X.vid===v&&PF.sbgid===id)v.src=_u});
   }
   sbgBump('use');
 }
