@@ -4473,7 +4473,7 @@ var recVideoLocal=function(btn){
 
 window.shareOpen=function(d){open(d)};
 window.PVShare={open:open,
-_setup:function(o){open(o.d||{});if(o.D)X.D=o.D;if(o.mode)X.mode=o.mode;if(o.pf){Object.keys(o.pf).forEach(function(k){PF[k]=o.pf[k]});X._cc=null}X.dirty=1},
+_setup:function(o){open(o.d||{});if(o.D)X.D=o.D;if(o.mode)X.mode=o.mode;if(o.pf){Object.keys(o.pf).forEach(function(k){PF[k]=o.pf[k]});X._cc=null}X.vid=document.getElementById('spvv');X.dirty=1},
 _frames:function(w,h,times){var c=document.createElement('canvas');c.id='spcv';c.width=w;c.height=h;var g=c.getContext('2d');var out=[];times.forEach(function(el){paint(g,w,h,1,el);out.push(c.toDataURL('image/png'))});return out}};
 document.addEventListener('pointerdown',function(e){if(X.on)X._it=performance.now()},{passive:true});
 document.addEventListener('input',function(e){if(X.on)X._it=performance.now()},{passive:true});
