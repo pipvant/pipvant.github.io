@@ -4057,8 +4057,14 @@ function syncVid(){
 function paint(g,W,H,k,el){X.k=k;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W*k,H*k);g.setTransform(k,0,0,k,0,0);var t=Math.min(1,el/2.6),useC=t>=1;var pvV=g.canvas.id==='spcv'&&PF.bgk==='video'&&X.vid&&X.vid.id==='spvv';if(pvV){if(useC)g.drawImage(cardCache(W,H,k,el),0,0,W,H);else{ovl(g,W,H);drawCard(g,W,H,t,el)}return}X._skipOv=useC?1:0;drawBg(g,W,H,el);X._skipOv=0;if(useC)g.drawImage(cardCache(W,H,k,el),0,0,W,H);else drawCard(g,W,H,t,el)}
 /* ---------- preview loop ---------- */
 function sizeCanvas(){var d=DIM[PF.fmt],W=d[0],H=d[1],k=(PF.bgk==='video'?480:640)/Math.max(W,H),c=$('#spcv');if(!c)return;c.width=Math.round(W*k);c.height=Math.round(H*k);X.pk=k;var pv=c.parentElement&&c.parentElement.parentElement;var aw=((pv?pv.clientWidth:0)||360)-28,ah=((pv?pv.clientHeight:0)||400)-24;var sc=Math.min(aw/W,ah/H);if(sc>0){c.style.width=Math.round(W*sc)+'px';c.style.height=Math.round(H*sc)+'px'}var f=$('.sp-fm');if(f)f.textContent=d[2]}
+/* intro frame cache: pre-render ovl+drawCard intro frames once per card/settings, blit during preview */
+function introKey(W,H,k){return JSON.stringify([PF,X.mode,X.uid,k,W,H,X.D,pro(),NMS()])}
+function introStep(c){return (c.width*c.height*4*79>50331648)?2:1}
+function introFrame(W,H,k,el){var oc=document.createElement('canvas');oc.width=Math.round(W*k);oc.height=Math.round(H*k);var og=oc.getContext('2d');og.setTransform(k,0,0,k,0,0);ovl(og,W,H);drawCard(og,W,H,Math.min(1,el/2.6),el);return oc}
+function introBuild(){var ic=X._ic;if(!ic||ic.done||ic.building)return;ic.building=1;(function slice(){if(X._ic!==ic){ic.building=0;return}var t0=performance.now();while(ic.next<ic.n&&performance.now()-t0<10){ic.frames[ic.next]=introFrame(ic.W,ic.H,ic.k,ic.next*ic.step/30);ic.next++}if(ic.next<ic.n)requestAnimationFrame(slice);else{ic.done=1;ic.building=0}})()}
+function introGet(W,H,k,el){var key=introKey(W,H,k);if(!X._ic||X._ic.key!==key){var c=$('#spcv');var step=c?introStep(c):1;X._ic={key:key,W:W,H:H,k:k,step:step,n:Math.floor(78/step)+1,frames:[],next:0,done:0,building:0}}introBuild();var ic=X._ic,idx=Math.min(ic.n-1,Math.max(0,Math.floor(el*30/ic.step)));while(idx>0&&!ic.frames[idx])idx--;return ic.frames[idx]||null}
 function loop(){if(!X.on)return;X.raf=requestAnimationFrame(loop);if(X.rec)return;var n=performance.now();if(n-X.last<32)return;X.last=n;var c=$('#spcv');if(!c)return;var d=DIM[PF.fmt];if(!X.D)X.D=buildD();var g=c.getContext('2d');
-  if(vidOn()){var v=X.vid;if(v.currentTime<(X.lt||0)-.5){X.t0=n;X.dirty=1}X.lt=v.currentTime;var el=(n-X.t0)/1000;if(el>2.7&&!X.dirty&&X.drawn)return;X.k=X.pk;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);g.setTransform(X.pk,0,0,X.pk,0,0);ovl(g,d[0],d[1]);drawCard(g,d[0],d[1],Math.min(1,el/2.6),el);X.drawn=1;if(el>2.7)X.dirty=0}
+  if(vidOn()){var v=X.vid;X.lt=v.currentTime;var el=(n-X.t0)/1000;if(el>2.7&&!X.dirty&&X.drawn)return;if(el<=2.7&&n-(X._ld||0)<50)return;X._ld=n;X.k=X.pk;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);g.setTransform(X.pk,0,0,X.pk,0,0);var icf=el<=2.7?introGet(d[0],d[1],X.pk,el):null;if(icf)g.drawImage(icf,0,0,d[0],d[1]);else{ovl(g,d[0],d[1]);drawCard(g,d[0],d[1],Math.min(1,el/2.6),el)}X.drawn=1;if(el>2.7)X.dirty=0}
   else paint(g,d[0],d[1],X.pk,(n-X.t0)/1000)}
 /* ---------- ui ---------- */
 function thumb(id,lk,on){var b=BGS.filter(function(q){return q.id===id})[0],inner=isScene(id)?sceneHtml(id,false):'<span style="position:absolute;inset:0;background:'+bgCss(b)+'"></span>';return '<button class="sp-th'+(on?' on':'')+'" data-sp=bg data-v="'+id+'" aria-label="'+id+'">'+inner+(lk?'<i>'+IC.lock+'</i>':'')+'</button>'}
@@ -4102,7 +4108,7 @@ function open(d){
   try{getLogo(function(){})}catch(e){}
   X.D=buildD();sizeCanvas();ui();cancelAnimationFrame(X.raf);loop();
 }
-function close(){document.body.classList.remove('spo');X.on=0;if(X._bu){try{URL.revokeObjectURL(X._bu)}catch(e){}X._bu=null}try{if(window.scn){scn.hidden=false;if(window.sceneLoop)sceneLoop()}}catch(e){}cancelAnimationFrame(X.raf);var s=document.getElementById('shp');if(s)s.classList.remove('on');if(X.vid)try{X.vid.pause()}catch(e){}}
+function close(){document.body.classList.remove('spo');X.on=0;X._ic=null;if(X._bu){try{URL.revokeObjectURL(X._bu)}catch(e){}X._bu=null}try{if(window.scn){scn.hidden=false;if(window.sceneLoop)sceneLoop()}}catch(e){}cancelAnimationFrame(X.raf);var s=document.getElementById('shp');if(s)s.classList.remove('on');if(X.vid)try{X.vid.pause()}catch(e){}}
 function refresh(){X.D=buildD()}
 /* ---------- export ---------- */
 function out(){var d=DIM[PF.fmt],cv=document.createElement('canvas');cv.width=d[0];cv.height=d[1];if(!X.D)X.D=buildD();paint(cv.getContext('2d'),d[0],d[1],1,4);return cv}
