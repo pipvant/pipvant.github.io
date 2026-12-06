@@ -4110,8 +4110,9 @@ function toFile(cb){out().toBlob(function(b){cb(b)},'image/png')}
 function deliver(blob,name,type){
   var f=null;try{f=new File([blob],name,{type:type})}catch(e){}
   try{unlock('sharer');logAct('Shared a trade image')}catch(e){}
-  if(f&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:'Pipvant',text:caption()}).catch(function(){})}
-  else{var u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},5000);try{navigator.clipboard.writeText(caption()).catch(function(){})}catch(e){}try{toast('Saved. Caption copied')}catch(e){}}
+  function dl(){var u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},5000);try{navigator.clipboard.writeText(caption()).catch(function(){})}catch(e){}try{toast('Saved. Caption copied')}catch(e){}}
+  if(f&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:'Pipvant',text:caption()}).catch(function(){dl()})}
+  else dl();
 }
 function recVideoServer(btn){
   if(X.rec)return Promise.reject(new Error('busy'));
