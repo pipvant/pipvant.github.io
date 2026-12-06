@@ -4133,7 +4133,9 @@ function recVideoServer(btn){
     bgP=fetch(SB_ORIGIN+'/storage/v1/object/renders/'+up,{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+tk,'Content-Type':X._file.type||'video/mp4'},body:X._file}).then(function(r){if(!r.ok)throw new Error('upload');return {bg_id:null,bg_path:up}});
   }else return fail(new Error('nobg'));
   return bgP.then(function(bg){
-    var job={user_id:uid,bg_id:bg.bg_id,bg_path:bg.bg_path,bg_kind:isVid?'video':'photo',fmt:PF.fmt,width:W,height:H,duration:dur,settings:pf,trade:{d:X.d,D:X.D,mode:X.mode}};
+    var _ckStr=JSON.stringify([bg.bg_id||bg.bg_path,PF.fmt,W,H,pf,X.D,X.mode]);
+    var _h=5381;for(var _i=0;_i<_ckStr.length;_i++)_h=((_h<<5)+_h+_ckStr.charCodeAt(_i))>>>0;
+    var job={user_id:uid,bg_id:bg.bg_id,bg_path:bg.bg_path,bg_kind:isVid?'video':'photo',fmt:PF.fmt,width:W,height:H,duration:dur,settings:pf,trade:{d:X.d,D:X.D,mode:X.mode},cache_key:'ck'+_h.toString(36)};
     return fetch(SB_ORIGIN+'/rest/v1/render_jobs',{method:'POST',headers:hdrs(),body:JSON.stringify(job)}).then(function(r){if(!r.ok)throw new Error('job');return r.json()}).then(function(rows){return rows[0]});
   }).then(function(job){
     return new Promise(function(res,rej){
