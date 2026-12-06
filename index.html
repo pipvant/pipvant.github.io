@@ -4211,9 +4211,8 @@ function sbgPick(id){
     v.onloadeddata=function(){v.play().catch(function(){});X._it=performance.now();if(v.videoWidth>2000||v.videoHeight>2000){try{toast('This video is very large. For the smoothest result use 1080p')}catch(e){}}};
     v.onerror=function(){try{toast('Could not load that video')}catch(e){}};
     var _u=sbgPub(x.preview_path||x.play_path||x.file_path);
-    v.src=_u;
-    function _setB(b){if(X.vid===v&&PF.sbgid===id){var ct=v.currentTime||0;if(X._bu)try{URL.revokeObjectURL(X._bu)}catch(e){}X._bu=URL.createObjectURL(b);v.src=X._bu;try{v.currentTime=ct}catch(e){}v.play().catch(function(){})}}
-    (window.caches?caches.open('pv-bg-v1').then(function(c){return c.match(_u).then(function(hit){if(hit)return hit.blob().then(_setB);return fetch(_u).then(function(r){if(!r.ok)throw 0;var cl=r.clone();c.put(_u,cl).catch(function(){});return r.blob()}).then(_setB)})}):fetch(_u).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(_setB)).catch(function(){});
+    function _setB(b){if(X.vid===v&&PF.sbgid===id){if(X._bu)try{URL.revokeObjectURL(X._bu)}catch(e){}X._bu=URL.createObjectURL(b);v.src=X._bu;v.play().catch(function(){})}}
+    (window.caches?caches.open('pv-bg-v1').then(function(c){return c.match(_u).then(function(hit){if(hit)return hit.blob().then(_setB);return fetch(_u).then(function(r){if(!r.ok)throw 0;var cl=r.clone();c.put(_u,cl).catch(function(){});return r.blob()}).then(_setB)})}):fetch(_u).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(_setB)).catch(function(){if(X.vid===v&&PF.sbgid===id)v.src=_u});
   }
   sbgBump('use');
 }
@@ -4302,17 +4301,24 @@ function recVideoWC(btn){
       }).catch(function(){return null});
     }
     return audioP.then(function(abuf){
-      var muxer=new Mp4Muxer.Muxer({target:new Mp4Muxer.ArrayBufferTarget(),video:{codec:'avc',width:tw,height:th},audio:abuf?{codec:'aac',sampleRate:abuf.sampleRate,numberOfChannels:abuf.numberOfChannels}:undefined,fastStart:'in-memory',firstTimestampBehavior:'cross-track-offset'});
+      var codecP=Promise.resolve(null);
+      if(abuf){
+        codecP=AudioEncoder.isConfigSupported({codec:'mp4a.40.2',sampleRate:abuf.sampleRate,numberOfChannels:abuf.numberOfChannels,bitrate:128000}).then(function(r){
+          if(!r.supported)return AudioEncoder.isConfigSupported({codec:'opus',sampleRate:abuf.sampleRate,numberOfChannels:abuf.numberOfChannels,bitrate:128000}).then(function(r2){if(!r2.supported)throw new Error('noaudio');return 'opus'});
+          return 'mp4a.40.2';
+        }).catch(function(){return null});
+      }
+      return codecP.then(function(acodec){
+      var muxer=new Mp4Muxer.Muxer({target:new Mp4Muxer.ArrayBufferTarget(),video:{codec:'avc',width:tw,height:th},audio:(abuf&&acodec)?{codec:acodec==='opus'?'opus':'aac',sampleRate:abuf.sampleRate,numberOfChannels:abuf.numberOfChannels}:undefined,fastStart:'in-memory',firstTimestampBehavior:'cross-track-offset'});
       var encErr=null;
       var enc=new VideoEncoder({output:function(ch,meta){muxer.addVideoChunk(ch,meta)},error:function(e){encErr=e}});
       enc.configure(cfg);
       var aenc=null,aencP=Promise.resolve();
-      if(abuf){
-        aencP=AudioEncoder.isConfigSupported({codec:'mp4a.40.2',sampleRate:abuf.sampleRate,numberOfChannels:abuf.numberOfChannels,bitrate:128000}).then(function(r){
-          if(!r.supported)return AudioEncoder.isConfigSupported({codec:'opus',sampleRate:abuf.sampleRate,numberOfChannels:abuf.numberOfChannels,bitrate:128000}).then(function(r2){if(!r2.supported)throw new Error('noaudio');return 'opus'});
-          return 'mp4a.40.2';
-        }).then(function(codec){
-          aenc=new AudioEncoder({output:function(ch,meta){muxer.addAudioChunk(ch,meta)},error:function(e){}});
+      if(abuf&&acodec){
+        aencP=Promise.resolve(acodec).then(function(codec){
+          var asc=null;
+          if(codec==='mp4a.40.2'){var sfi={96000:0,88200:1,64000:2,48000:4,44100:5,32000:6,24000:7,22050:8,16000:9,12000:10,11025:11,8000:12}[abuf.sampleRate];if(sfi!=null){var bits=(2<<11)|(sfi<<7)|(abuf.numberOfChannels<<3);asc=new Uint8Array([(bits>>8)&255,bits&255])}}
+          aenc=new AudioEncoder({output:function(ch,meta){if(asc&&meta&&meta.decoderConfig){try{meta={decoderConfig:{codec:meta.decoderConfig.codec,sampleRate:meta.decoderConfig.sampleRate,numberOfChannels:meta.decoderConfig.numberOfChannels,description:asc}}}catch(e){}}muxer.addAudioChunk(ch,meta)},error:function(e){}});
           aenc.configure({codec:codec,sampleRate:abuf.sampleRate,numberOfChannels:abuf.numberOfChannels,bitrate:128000});
           var CH=abuf.numberOfChannels,SR=abuf.sampleRate,total=Math.min(abuf.length,Math.round(dur*SR)),step=1024;
           for(var off=0;off<total;off+=step){
@@ -4366,6 +4372,7 @@ function recVideoWC(btn){
         restore();
         return blob;
       }).catch(function(e){try{enc.close()}catch(x){}restore();throw e});
+    });
     });
   });
 }
