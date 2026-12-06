@@ -4153,9 +4153,10 @@ function recVideoServer(btn){
           if(!j)return rej(new Error('gone'));
           if(j.status==='done')return res(j);
           if(j.status==='failed')return rej(new Error(j.error||'failed'));
-          if(++tries>40)return rej(new Error('timeout'));
+          if(j.status==='pending'&&tries>9)return rej(new Error('busy'));
+          if(++tries>30)return rej(new Error('timeout'));
           setTimeout(poll,3000);
-        }).catch(function(){if(++tries>40)rej(new Error('timeout'));else setTimeout(poll,3000)});
+        }).catch(function(){if(++tries>30)rej(new Error('timeout'));else setTimeout(poll,3000)});
       })();
     });
   }).then(function(j){
