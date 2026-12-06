@@ -4200,7 +4200,8 @@ function sbgPick(id){
     X.vid=v;PF.bgk='video';X.bgt='videos';X.t0=performance.now();X._cc=null;sizeCanvas();vidSync();ui();
     v.onloadeddata=function(){v.play().catch(function(){});X._it=performance.now()};
     v.onerror=function(){try{toast('Could not load that video')}catch(e){}};
-    v.src=sbgPub(x.file_path);
+    var _u=sbgPub(x.file_path);
+    fetch(_u).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){if(X.vid===v&&PF.sbgid===id){v.src=URL.createObjectURL(b);v.play().catch(function(){})}}).catch(function(){if(X.vid===v&&PF.sbgid===id)v.src=_u});
   }
   sbgBump('use');
 }
@@ -4317,7 +4318,7 @@ function recVideoWC(btn){
         }
         return c;
       }
-      if(v.requestVideoFrameCallback){
+      if(false&&v.requestVideoFrameCallback){
         chain=new Promise(function(res,rej){
           var last=-1,fi=0,fin=false,attached=false;
           if(!v.isConnected){v.style.cssText='position:fixed;width:2px;height:2px;opacity:0;pointer-events:none;left:-10px;top:0';document.body.appendChild(v);attached=true}
