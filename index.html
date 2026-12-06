@@ -4159,8 +4159,12 @@ function recVideoServer(btn){
       })();
     });
   }).then(function(j){
-    return fetch(SB_ORIGIN+'/storage/v1/object/sign/renders/'+j.result_path,{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+tk,'Content-Type':'application/json'},body:JSON.stringify({expiresIn:3600})}).then(function(r){if(!r.ok)throw new Error('sign');return r.json()}).then(function(sg){return fetch(SB_ORIGIN+'/storage/v1'+sg.signedURL)});
-  }).then(function(r){if(!r.ok)throw new Error('dl');return r.blob()}).then(function(blob){
+    btn.textContent='Downloading…';
+    function dlTry(n){
+      return fetch(SB_ORIGIN+'/storage/v1/object/sign/renders/'+j.result_path,{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+tk,'Content-Type':'application/json'},body:JSON.stringify({expiresIn:3600})}).then(function(r){if(!r.ok)throw new Error('sign');return r.json()}).then(function(sg){return fetch(SB_ORIGIN+'/storage/v1'+sg.signedURL)}).then(function(r){if(!r.ok)throw new Error('dl');return r.blob()}).catch(function(e){if(n>=3)throw e;return new Promise(function(rs){setTimeout(rs,2500)}).then(function(){return dlTry(n+1)})});
+    }
+    return dlTry(1);
+  }).then(function(blob){
     X.rec=0;btn.textContent='Video';
     if(PF.sbgid)sbBump(PF.sbgid,'share');
     return blob;
