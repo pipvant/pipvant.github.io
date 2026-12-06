@@ -4166,7 +4166,7 @@ function recVideoServer(btn){
     return dlTry(1);
   }).then(function(blob){
     X.rec=0;btn.textContent='Video';
-    if(PF.sbgid)sbBump(PF.sbgid,'share');
+    try{if(PF.sbgid)sbgBump('share')}catch(e){}
     return blob;
   }).catch(fail);
 }
