@@ -4195,7 +4195,7 @@ document.addEventListener('input',function(e){
 },true);
 document.addEventListener('change',function(e){
   var t=e.target;if(t.id==='spfi'&&t.files&&t.files[0]){var im=new Image();im.onload=function(){X.img=im;PF.bgk='photo';PF.bg='custom';X.bgt='photo';X.t0=performance.now();X._cc=null;ui()};im.src=URL.createObjectURL(t.files[0]);t.value=''}
-  if(t.id==='spfv'&&t.files&&t.files[0]){var v=document.getElementById('spvv')||document.createElement('video');v.preload='auto';v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.src=URL.createObjectURL(t.files[0]);v.onloadeddata=function(){X.vid=v;PF.bgk='video';X.bgt='video';X.t0=performance.now();X._cc=null;sizeCanvas();syncVid();v.play().catch(function(){});ui();if(v.videoWidth>2000||v.videoHeight>2000){try{toast('This video is very large. For the smoothest result use 1080p')}catch(e){}}};t.value=''}
+  if(t.id==='spfv'&&t.files&&t.files[0]){var v=document.getElementById('spvv')||document.createElement('video');v.preload='auto';v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.src=URL.createObjectURL(t.files[0]);v.onloadeddata=function(){X.vid=v;X._file=t.files[0];PF.sbgid='';PF.bgk='video';X.bgt='video';X.t0=performance.now();X._cc=null;sizeCanvas();syncVid();v.play().catch(function(){});ui();if(v.videoWidth>2000||v.videoHeight>2000){try{toast('This video is very large. For the smoothest result use 1080p')}catch(e){}}};t.value=''}
 },true);
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&X.on&&!X.rec)close()});
 /* ===== Share Backgrounds library + WebCodecs export (added) ===== */
@@ -4242,7 +4242,7 @@ function sbgGrid(){
 function sbgPick(id){
   var x=(SBG.list||[]).filter(function(y){return y.id===id})[0];if(!x)return;
   if(x.pro&&!pro()){openPay('Pro backgrounds');return}
-  PF.sbgid=id;PF.fx=x.focus_x==null?50:+x.focus_x;PF.fy=x.focus_y==null?50:+x.focus_y;PF.zoom=100;sv();
+  PF.sbgid=id;X._file=null;PF.fx=x.focus_x==null?50:+x.focus_x;PF.fy=x.focus_y==null?50:+x.focus_y;PF.zoom=100;sv();
   if(x.type==='photo'){
     var im=new Image();im.crossOrigin='anonymous';
     im.onload=function(){X.img=im;PF.bgk='photo';X.bgt='photos';X.t0=performance.now();X._cc=null;ui()};
