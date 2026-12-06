@@ -4275,6 +4275,7 @@ drawBg=function(g,W,H,tt){
 /* ---------- WebCodecs deterministic export ---------- */
 var _recVideo0=recVideo;
 function sbgSeek(v,t){return new Promise(function(res){var done=false;function ok(){if(!done){done=true;res()}}v.addEventListener('seeked',ok,{once:true});setTimeout(ok,1200);try{v.currentTime=t}catch(e){ok()}})}
+function sbgDownload(blob,name){var u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},6000);try{toast('Saved to downloads')}catch(e){}}
 function sbgMuxerLib(){return new Promise(function(res,rej){if(window.Mp4Muxer)return res();var s=document.createElement('script');s.src='assets/mp4-muxer.min.js';s.onload=function(){res()};s.onerror=function(){rej(new Error('muxer'))};document.head.appendChild(s)})}
 function seekTo(v,t){return new Promise(function(res){var done=0,f=function(){if(done)return;done=1;v.removeEventListener('seeked',on);res()},on=function(){if(v.requestVideoFrameCallback){var to=setTimeout(f,250);v.requestVideoFrameCallback(function(){clearTimeout(to);f()})}else f()};v.addEventListener('seeked',on);setTimeout(f,2500);if(Math.abs(v.currentTime-t)<.0005){on()}else v.currentTime=t})}
 function recVideoWC(btn){
