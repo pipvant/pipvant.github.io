@@ -906,6 +906,7 @@ function sbgEditor(){
     +'<label>العنوان<input id="sbg-t" value="'+sbgEsc(x.title||"")+'"></label>'
     +'<label>الوسوم (مفصولة بفواصل)<input id="sbg-tags" value="'+sbgEsc((x.tags||[]).join(", "))+'"></label>'
     +'<label>الفئة<select id="sbg-cat">'+SBGCATS.map(function(c){return '<option'+(c===x.category?" selected":"")+'>'+c+'</option>'}).join("")+'</select></label>'
+    +'<label>العرض (Format)<select id="sbg-fmt">'+[["","تلقائي حسب الأبعاد"],["sq","Square 1:1"],["post","Post 4:5"],["story","Story 9:16"],["wide","Wide 16:9"],["all","كل الأحجام"]].map(function(o){return '<option value="'+o[0]+'"'+((x.fmt||"")===o[0]?" selected":"")+'>'+o[1]+'</option>'}).join("")+'</select></label>'
     +'<label>نغمة النص<select id="sbg-tone"><option value="dark"'+(x.tone==="dark"?" selected":"")+'>داكن (نص فاتح)</option><option value="light"'+(x.tone==="light"?" selected":"")+'>فاتح (نص داكن)</option></select></label>'
     +'<label>الترتيب<input id="sbg-sort" type="number" value="'+(x.sort||0)+'"></label>'
     +'<label>نقطة التركيز X: <span id="sbg-fxv">'+(x.focus_x==null?50:x.focus_x)+'</span><input id="sbg-fx" type="range" min="0" max="100" value="'+(x.focus_x==null?50:x.focus_x)+'"></label>'
@@ -919,7 +920,7 @@ function sbgEditor(){
   function pv(){var pos=fx.value+"% "+fy.value+"%";e.querySelectorAll(".sbg-pvb img").forEach(function(im){im.style.objectPosition=pos});$("#sbg-fxv").textContent=fx.value;$("#sbg-fyv").textContent=fy.value}
   fx.oninput=pv;fy.oninput=pv;
   $("#sbg-save").onclick=function(){
-    var body={title:$("#sbg-t").value.slice(0,120),tags:$("#sbg-tags").value.split(",").map(function(t){return t.trim()}).filter(Boolean).slice(0,12),category:$("#sbg-cat").value,tone:$("#sbg-tone").value,sort:+$("#sbg-sort").value||0,focus_x:+fx.value,focus_y:+fy.value,pro:$("#sbg-pro").checked,updated_at:new Date().toISOString()};
+    var body={title:$("#sbg-t").value.slice(0,120),tags:$("#sbg-tags").value.split(",").map(function(t){return t.trim()}).filter(Boolean).slice(0,12),category:$("#sbg-cat").value,fmt:$("#sbg-fmt").value,tone:$("#sbg-tone").value,sort:+$("#sbg-sort").value||0,focus_x:+fx.value,focus_y:+fy.value,pro:$("#sbg-pro").checked,updated_at:new Date().toISOString()};
     sb("share_backgrounds?id=eq."+x.id,{method:"PATCH",prefer:"return=minimal",body:body}).then(function(){audit("sharebg_edit","share_background",x.id,body);to("تم الحفظ");loadAll().then(all)}).catch(function(er){to("خطأ: "+er.message)});
   };
   $("#sbg-pub").onclick=function(){
