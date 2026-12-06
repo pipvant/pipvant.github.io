@@ -310,9 +310,10 @@ body.locked .app,body.locked .tabs{display:none}
 </div>
 <div id="sbg-grid" class="sbg-grid"></div></div>
 <div id="sbg-ed"></div>
-<div class="card sec"><div class="top"><h2 style="margin:0;flex:1">طلبات الفيديو والتحميلات</h2><button id="rn-refresh" class="btn sm">تحديث</button></div>
+<div class="card sec"><div class="top"><h2 style="margin:0;flex:1">طلبات الفيديو والتحميلات</h2><button id="rn-storage" class="btn sm">حجم التخزين</button> <button id="rn-refresh" class="btn sm">تحديث</button></div>
 <p class="dp">كل فيديو صنعه المستخدمون في الاستوديو. إذا لم يصل الفيديو لمستخدم، ابحث عنه هنا وحمّل ملفه أو انسخ رابطه وأرسله له.</p>
 <div id="rn-stats" class="nt"></div>
+<div id="rn-user" class="nt"></div>
 <div class="sbg-filters"><input id="rn-q" placeholder="بحث باسم المستخدم أو المعرف…"><select id="rn-fstatus"><option value="all">كل الحالات</option><option value="done">تم</option><option value="failed">فشل</option><option value="pending">قيد الانتظار</option><option value="rendering">يصنع الآن</option></select></div>
 <div class="tw"><table style="min-width:640px"><thead><tr><th>الوقت</th><th>المستخدم</th><th>العرض</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody id="rnb"></tbody></table></div></div>
 </section>
@@ -963,7 +964,8 @@ function renders(){
   var dn=L.filter(function(x){return x.status==="done"}).length;
   var fl=L.filter(function(x){return x.status==="failed"}).length;
   var td=L.filter(function(x){return (x.created_at||"").slice(0,10)===today}).length;
-  $("#rn-stats").textContent="المجموع "+L.length+" · تم "+dn+" · فشل "+fl+" · اليوم "+td;
+  var fl24=L.filter(function(x){return x.status==="failed"&&(Date.now()-new Date(x.created_at).getTime())<864e5}).length;
+  $("#rn-stats").innerHTML="المجموع "+L.length+" · تم "+dn+" · فشل "+fl+" · اليوم "+td+(fl24?' · <b style="color:var(--bd)">تنبيه: '+fl24+' فشل في آخر 24 ساعة</b>':"");
   var q=(($("#rn-q")||{}).value||"").toLowerCase();
   var fs=(($("#rn-fstatus")||{}).value||"all");
   var F=L.filter(function(x){
@@ -973,10 +975,10 @@ function renders(){
   });
   b.innerHTML=F.map(function(x){
     var acts="";
-    if(x.status==="done"&&x.result_path){acts='<button class="btn sm" data-rndl="'+x.id+'">تحميل</button> <button class="btn sm" data-rnlink="'+x.id+'">نسخ رابط</button>'}
+    if(x.status==="done"&&x.result_path){acts='<button class="btn sm" data-rndl="'+x.id+'">تحميل</button> <button class="btn sm" data-rnlink="'+x.id+'">نسخ رابط</button> <button class="btn sm" data-rnsend="'+x.id+'">إرسال للمستخدم</button>'}
     if(x.status==="failed"){acts='<button class="btn sm" data-rnretry="'+x.id+'">إعادة المحاولة</button>'}
     var err=x.status==="failed"&&x.error?'<div class="nt" style="color:var(--bd)">'+rnEsc(String(x.error).slice(0,80))+'</div>':"";
-    return "<tr><td>"+rnEsc((x.created_at||"").slice(0,16).replace("T"," "))+"</td><td>"+rnEsc(rnUserName(x.user_id))+"</td><td>"+rnEsc(x.fmt||"")+"</td><td>"+(RNST[x.status]||x.status)+err+"</td><td>"+acts+"</td></tr>";
+    return "<tr><td>"+rnEsc((x.created_at||"").slice(0,16).replace("T"," "))+"</td><td><a href=\"#\" data-rnuser=\""+x.user_id+"\" style=\"color:var(--br)\">"+rnEsc(rnUserName(x.user_id))+"</a></td><td>"+rnEsc(x.fmt||"")+"</td><td>"+(RNST[x.status]||x.status)+err+"</td><td>"+acts+"</td></tr>";
   }).join("")||'<tr><td colspan="5" class="nt">لا توجد طلبات بعد.</td></tr>';
 }
 function rnSign(path){return fetch("https://acpkzavmifjwnskiaret.supabase.co/storage/v1/object/sign/renders/"+path,{method:"POST",headers:ah({"Content-Type":"application/json"}),body:JSON.stringify({expiresIn:86400})}).then(function(r){if(!r.ok)throw new Error("sign "+r.status);return r.json()}).then(function(j){return "https://acpkzavmifjwnskiaret.supabase.co/storage/v1"+j.signedURL})}
@@ -986,11 +988,26 @@ function rendersWire(){
   var q=$("#rn-q");if(q)q.addEventListener("input",renders);
   var fs=$("#rn-fstatus");if(fs)fs.addEventListener("change",renders);
   var rf=$("#rn-refresh");if(rf)rf.addEventListener("click",function(){sb("render_jobs?select=*&order=created_at.desc&limit=200").then(function(r){S.renders=r||[];renders();to("تم التحديث")}).catch(function(){to("فشل التحديث")})});
+  var stg=$("#rn-storage");if(stg)stg.addEventListener("click",function(){
+    stg.textContent="يحسب…";
+    function listP(prefix){return fetch("https://acpkzavmifjwnskiaret.supabase.co/storage/v1/object/list/renders",{method:"POST",headers:ah({"Content-Type":"application/json"}),body:JSON.stringify({prefix:prefix,limit:500})}).then(function(r){return r.json()})}
+    listP("").then(function(folders){
+      var fs=(folders||[]).filter(function(f){return f&&f.name&&!f.id});
+      return Promise.all(fs.map(function(f){return listP(f.name)}));
+    }).then(function(lists){
+      var n=0,bytes=0,oldest=null;
+      (lists||[]).forEach(function(l){(l||[]).forEach(function(f){if(!f.id)return;n++;bytes+=(f.metadata&&f.metadata.size)||0;var t=f.updated_at||f.created_at;if(t&&(!oldest||t<oldest))oldest=t})});
+      stg.textContent="حجم التخزين";
+      to("ملفات الفيديو: "+n+" · الحجم: "+(bytes/1048576).toFixed(1)+"MB"+(oldest?" · الأقدم: "+oldest.slice(0,10):""));
+    }).catch(function(){stg.textContent="حجم التخزين";to("فشل حساب التخزين")});
+  });
   document.addEventListener("click",function(e){
-    var dl=e.target.closest("[data-rndl]"),lk=e.target.closest("[data-rnlink]"),rt=e.target.closest("[data-rnretry]");
+    var dl=e.target.closest("[data-rndl]"),lk=e.target.closest("[data-rnlink]"),rt=e.target.closest("[data-rnretry]"),sn=e.target.closest("[data-rnsend]"),us2=e.target.closest("[data-rnuser]");
     if(dl){var j=rnJob(dl.getAttribute("data-rndl"));if(!j)return;rnSign(j.result_path).then(function(u){var a=document.createElement("a");a.href=u;a.download="pipvant-video.mp4";document.body.appendChild(a);a.click();a.remove();audit("render_download","render_job",j.id,{})}).catch(function(){to("فشل التحميل")})}
     if(lk){var j2=rnJob(lk.getAttribute("data-rnlink"));if(!j2)return;rnSign(j2.result_path).then(function(u){return navigator.clipboard.writeText(u)}).then(function(){to("نُسخ الرابط (صالح 24 ساعة)");audit("render_link","render_job",j2.id,{})}).catch(function(){to("فشل نسخ الرابط")})}
     if(rt){var j3=rnJob(rt.getAttribute("data-rnretry"));if(!j3)return;sb("render_jobs?id=eq."+j3.id,{method:"PATCH",prefer:"return=minimal",body:{status:"pending",error:null}}).then(function(){j3.status="pending";j3.error=null;renders();to("أُعيد إلى قائمة الانتظار");audit("render_retry","render_job",j3.id,{})}).catch(function(){to("فشلت الإعادة")})}
+    if(sn){var j4=rnJob(sn.getAttribute("data-rnsend"));if(!j4)return;rnSign(j4.result_path).then(function(u){return sb("notifications",{method:"POST",prefer:"return=minimal",body:{user_id:j4.user_id,title:"Your video is ready",body:"Here is your share video: "+u,type:"system",audience:"all"}})}).then(function(){to("أُرسل للمستخدم داخل التطبيق");audit("render_send","render_job",j4.id,{})}).catch(function(){to("فشل الإرسال")})}
+    if(us2){e.preventDefault();var uid=us2.getAttribute("data-rnuser");var u=(S.users||[]).filter(function(x){return x.id===uid})[0]||{};var mine=(S.renders||[]).filter(function(x){return x.user_id===uid});var last=mine[0];$("#rn-user").innerHTML="<b>"+rnEsc(rnUserName(uid))+"</b> · الخطة: "+rnEsc(planOf(uid))+" · الصفقات: "+(u.tr||0)+" · طلبات الفيديو: "+mine.length+(last?" · آخر طلب: "+rnEsc((last.created_at||"").slice(0,16).replace("T"," "))+" ("+(RNST[last.status]||last.status)+")":"");var q2=$("#rn-q");if(q2){q2.value=rnUserName(uid);renders()}}
   });
 }
 function sbgWire(){
