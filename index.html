@@ -4140,8 +4140,8 @@ document.addEventListener('input',function(e){
   if(t.hasAttribute('data-sph')){PF.head=t.value;sv();var cp=$('#spcap');if(cp)cp.value=caption()}
 },true);
 document.addEventListener('change',function(e){
-  var t=e.target;if(t.id==='spfi'&&t.files&&t.files[0]){var im=new Image();im.onload=function(){X.img=im;PF.bgk='photo';PF.bg='custom';X.bgt='photo';ui()};im.src=URL.createObjectURL(t.files[0]);t.value=''}
-  if(t.id==='spfv'&&t.files&&t.files[0]){var v=document.getElementById('spvbg')||document.createElement('video');v.preload='auto';v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.src=URL.createObjectURL(t.files[0]);v.onloadeddata=function(){X.vid=v;PF.bgk='video';X.bgt='video';sizeCanvas();vidSync();v.play().catch(function(){});ui()};t.value=''}
+  var t=e.target;if(t.id==='spfi'&&t.files&&t.files[0]){var im=new Image();im.onload=function(){X.img=im;PF.bgk='photo';PF.bg='custom';X.bgt='photo';X.t0=performance.now();X._cc=null;ui()};im.src=URL.createObjectURL(t.files[0]);t.value=''}
+  if(t.id==='spfv'&&t.files&&t.files[0]){var v=document.getElementById('spvbg')||document.createElement('video');v.preload='auto';v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.src=URL.createObjectURL(t.files[0]);v.onloadeddata=function(){X.vid=v;PF.bgk='video';X.bgt='video';X.t0=performance.now();X._cc=null;sizeCanvas();vidSync();v.play().catch(function(){});ui()};t.value=''}
 },true);
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&X.on&&!X.rec)close()});
 /* ===== Share Backgrounds library + WebCodecs export (added) ===== */
@@ -4191,13 +4191,13 @@ function sbgPick(id){
   PF.sbgid=id;PF.fx=x.focus_x==null?50:+x.focus_x;PF.fy=x.focus_y==null?50:+x.focus_y;PF.zoom=100;sv();
   if(x.type==='photo'){
     var im=new Image();im.crossOrigin='anonymous';
-    im.onload=function(){X.img=im;PF.bgk='photo';X.bgt='photos';ui()};
+    im.onload=function(){X.img=im;PF.bgk='photo';X.bgt='photos';X.t0=performance.now();X._cc=null;ui()};
     im.onerror=function(){try{toast('Could not load that background')}catch(e){}};
     im.src=sbgPub(x.file_path);
   }else{
     var v=document.getElementById('spvbg')||document.createElement('video');v.preload='auto';v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.crossOrigin='anonymous';
     if(x.poster_path){v.poster=sbgPub(x.poster_path);var pim=new Image();pim.crossOrigin='anonymous';pim.onload=function(){X._poster=pim;X._it=performance.now()};pim.src=sbgPub(x.poster_path)}
-    X.vid=v;PF.bgk='video';X.bgt='videos';sizeCanvas();vidSync();ui();
+    X.vid=v;PF.bgk='video';X.bgt='videos';X.t0=performance.now();X._cc=null;sizeCanvas();vidSync();ui();
     v.onloadeddata=function(){v.play().catch(function(){});X._it=performance.now()};
     v.onerror=function(){try{toast('Could not load that video')}catch(e){}};
     v.src=sbgPub(x.file_path);
