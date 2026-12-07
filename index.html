@@ -4222,7 +4222,7 @@ function sbgPub(p){return p?('https://acpkzavmifjwnskiaret.supabase.co/storage/v
 function sbgBump(kind){if(!PF.sbgid)return;try{fetch(SB_URL+'rpc/sb_bump',{method:'POST',headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({bg_id:PF.sbgid,kind:kind})}).catch(function(){})}catch(e){}}
 function sbgLoad(){
   if(SBG.list||SBG.loading)return;SBG.loading=1;
-  fetch(SB_URL+'share_backgrounds?select=id,type,title,tags,category,pro,file_path,thumb_path,poster_path,width,height,duration,focus_x,focus_y,tone,uses,created_at&status=eq.published&order=sort.asc,created_at.desc',{headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY}})
+  fetch(SB_URL+'share_backgrounds?select=id,type,title,tags,category,pro,file_path,thumb_path,poster_path,play_path,preview_path,fmt,width,height,duration,focus_x,focus_y,tone,uses,created_at&status=eq.published&order=sort.asc,created_at.desc',{headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY}})
   .then(function(r){return r.json()}).then(function(j){SBG.list=Array.isArray(j)?j:[];SBG.loading=0;if(X.tool==='bg')panel()})
   .catch(function(){SBG.list=[];SBG.loading=0;if(X.tool==='bg')panel()});
 }
