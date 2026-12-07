@@ -4266,11 +4266,12 @@ function sbgPick(id){
     var v=document.getElementById('spvv')||document.createElement('video');v.preload='auto';v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.crossOrigin='anonymous';
     if(x.poster_path){v.poster=sbgPub(x.poster_path);var pim=new Image();pim.crossOrigin='anonymous';pim.onload=function(){X._poster=pim;X._it=performance.now()};pim.src=sbgPub(x.poster_path)}
     X.vid=v;PF.bgk='video';X.bgt='videos';X.t0=performance.now();X._cc=null;sizeCanvas();syncVid();ui();
+    X._clr=1;try{v.pause();v.removeAttribute('src');v.load()}catch(e){}
     v.onloadeddata=function(){v.play().catch(function(){});X._it=performance.now();if(v.videoWidth>2000||v.videoHeight>2000){try{toast('This video is very large. For the smoothest result use 1080p')}catch(e){}}};
-    v.onerror=function(){try{toast('Could not load that video')}catch(e){}};
+    v.onerror=function(){if(X._clr)return;try{toast('Could not load that video')}catch(e){}};
     var _u=sbgPub(x.preview_path||x.play_path||x.file_path);
-    function _setB(b){if(X.vid===v&&PF.sbgid===id){if(X._bu)try{URL.revokeObjectURL(X._bu)}catch(e){}X._bu=URL.createObjectURL(b);v.src=X._bu;v.play().catch(function(){})}}
-    (window.caches?caches.open('pv-bg-v1').then(function(c){return c.match(_u).then(function(hit){if(hit)return hit.blob().then(_setB);return fetch(_u).then(function(r){if(!r.ok)throw 0;var cl=r.clone();c.put(_u,cl).catch(function(){});return r.blob()}).then(_setB)})}):fetch(_u).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(_setB)).catch(function(){if(X.vid===v&&PF.sbgid===id)v.src=_u});
+    function _setB(b){if(X.vid===v&&PF.sbgid===id){X._clr=0;if(X._bu)try{URL.revokeObjectURL(X._bu)}catch(e){}X._bu=URL.createObjectURL(b);v.src=X._bu;v.play().catch(function(){})}}
+    (window.caches?caches.open('pv-bg-v1').then(function(c){return c.match(_u).then(function(hit){if(hit)return hit.blob().then(_setB);return fetch(_u).then(function(r){if(!r.ok)throw 0;var cl=r.clone();c.put(_u,cl).catch(function(){});return r.blob()}).then(_setB)})}):fetch(_u).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(_setB)).catch(function(){if(X.vid===v&&PF.sbgid===id){X._clr=0;v.src=_u}});
   }
   sbgBump('use');
 }
