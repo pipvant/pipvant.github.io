@@ -1753,7 +1753,7 @@ async function lfSave(){
   Object.keys(M).forEach(function(id){var s=gid(id),v=s?s.value:'';if(v==='__new__')v=(gid(id+'-new')||{value:''}).value.trim();if(v){vals[M[id][1]]=v;if(M[id][0]!=='style')lstAdd(M[id][0],v)}});
   vals.em=q('lf-feel');
   var amt=parseFloat(q('lf-amt')),risk=parseFloat(q('lf-risk')),rrp=parseFloat(q('lf-rr')),Rv=parseFloat(q('lf-res'));
-  if(isNaN(Rv))Rv=pnl>0?(isNaN(rrp)?1:rrp):pnl<0?-1:0;
+  if(isNaN(Rv))Rv=pnl>0?(isNaN(rrp)?1:rrp):pnl<0?-1:0;if(pnl===0)Rv=0;
   var acKey=(function(){var _lv=gid('lf-acct')?gid('lf-acct').value:'';return(_lv&&_lv!=='__new__')?_lv:activeKey()})();
   var editing=!!LF.id,old=editing?S.find(function(x){return x.id===LF.id}):null;
   if(editing&&!old){toast('Trade not found');return}
@@ -3960,7 +3960,7 @@ function anchor(all){var k=typeof tk==='function'?tk():'',has=all.some(function(
 function buildD(){
   var all=trades(),m=X.mode,sh=PF.show,D;
   if(m==='trade'){
-    var t=findTrade(),d=X.d||{sym:'EURUSD',side:'Long',date:'Nov 5',pnl:'+$2.00',r:'+1.0R',note:''},neg=String(d.pnl).charAt(0)==='-',p=t?t.p:(neg?-1:1)*parseFloat(String(d.pnl).replace(/[^0-9.]/g,'')||0),r=t?t.r:parseFloat(d.r)||0;
+    var t=findTrade(),d=X.d||{sym:'EURUSD',side:'Long',date:'Nov 5',pnl:'+$2.00',r:'+1.0R',note:''},neg=String(d.pnl).charAt(0)==='-',p=t?t.p:(neg?-1:1)*parseFloat(String(d.pnl).replace(/[^0-9.]/g,'')||0),r=t?t.r:parseFloat(d.r)||0;if(p===0)r=0;
     var ln=[];if(sh.setup&&t&&t.su)ln.push(['Setup',t.su]);if(sh.setup&&t&&t.ty)ln.push(['Type',t.ty]);if(sh.session&&t&&t.ss)ln.push(['Session',t.ss+(t.tm?' · '+t.tm:'')]);if(sh.emotion&&t&&t.em)ln.push(['Mood',t.em]);
     D={m:m,title:d.sym,sub:(d.side+' · '+d.date).toUpperCase(),p:p,r:r,dec:2,lines:ln,note:sh.note?(d.note||(t&&t.n)||''):'',curve:null,mk:'trade'};
   }else{
@@ -4041,7 +4041,7 @@ function drawCard(g,W,H,t,tt){
   g.textAlign='left';var a4=ease((t-.6)/.3);g.globalAlpha=a4;
   if(L==='ticket'){g.strokeStyle='rgba(255,255,255,.2)';g.lineWidth=2*s;g.setLineDash([10*s,10*s]);g.beginPath();g.moveTo(xl,fy-96*s);g.lineTo(xl+cw,fy-96*s);g.stroke();g.setLineDash([])}
   var fx=ce?ax:xl;g.textAlign=al;
-  if(mark){var lg=window.LGI;if(lg&&lg.complete&&lg.naturalWidth&&!ce){g.save();g.beginPath();g.arc(xl+32*s,fy-14*s,34*s,0,7);g.clip();g.drawImage(lg,xl-2*s,fy-48*s,68*s,68*s);g.restore()}g.fillStyle='#fff';g.font='800 '+36*s+'px '+F1;g.fillText('Pipvant',ce?ax:xl+(lg&&lg.naturalWidth?82*s:0),fy-8*s);if(sh.handle){g.fillStyle='rgba(200,220,255,.75)';g.font='500 '+26*s+'px '+F1;g.fillText('@'+((X.handle)||(typeof US!=='undefined'&&US.handle)||'trader'),ce?ax:xl+(lg&&lg.naturalWidth?82*s:0),fy+28*s)}}
+  if(mark){var lg=window.LGI,hasLg=!!(lg&&lg.complete&&lg.naturalWidth);g.fillStyle='#fff';g.font='800 '+36*s+'px '+F1;if(ce){var tw=g.measureText('Pipvant').width;if(hasLg){var lx=ax-(tw+82*s)/2;g.save();g.beginPath();g.arc(lx+34*s,fy-14*s,34*s,0,7);g.clip();g.drawImage(lg,lx,fy-48*s,68*s,68*s);g.restore()}g.textAlign='center';g.fillText('Pipvant',ax+(hasLg?41*s:0),fy-8*s);if(sh.handle){g.fillStyle='rgba(200,220,255,.75)';g.font='500 '+26*s+'px '+F1;g.fillText('@'+((X.handle)||(typeof US!=='undefined'&&US.handle)||'trader'),ax+(hasLg?41*s:0),fy+28*s)}}else{if(hasLg){g.save();g.beginPath();g.arc(xl+32*s,fy-14*s,34*s,0,7);g.clip();g.drawImage(lg,xl-2*s,fy-48*s,68*s,68*s);g.restore()}g.fillText('Pipvant',xl+(hasLg?82*s:0),fy-8*s);if(sh.handle){g.fillStyle='rgba(200,220,255,.75)';g.font='500 '+26*s+'px '+F1;g.fillText('@'+((X.handle)||(typeof US!=='undefined'&&US.handle)||'trader'),xl+(hasLg?82*s:0),fy+28*s)}}}
   else if(sh.handle){g.fillStyle='#fff';g.font='800 '+34*s+'px '+F1;g.fillText('@'+((X.handle)||(typeof US!=='undefined'&&US.handle)||'trader'),ax,fy)}
   g.globalAlpha=1;
   if(PF.stk){var tx=PF.stk,pw=0;g.font='800 '+36*s+'px '+F1;pw=g.measureText(tx).width+56*s;var sc=1+.25*Math.max(0,1-Math.abs((t-.8)*6));g.save();g.translate(wide?W-pad-pw/2:W-pad-pw/2,pad+54*s);g.rotate(-.1);g.scale(Math.min(sc,1.25)*ease((t-.7)/.15),Math.min(sc,1.25)*ease((t-.7)/.15));var gd=g.createLinearGradient(-pw/2,0,pw/2,0);gd.addColorStop(0,'#fff1b8');gd.addColorStop(.5,'#e9b73c');gd.addColorStop(1,'#b8821c');g.fillStyle=gd;rr(g,-pw/2,-34*s,pw,68*s,34*s);g.fill();g.fillStyle='#3b2605';g.textAlign='center';g.fillText(tx,0,13*s);g.restore()}
