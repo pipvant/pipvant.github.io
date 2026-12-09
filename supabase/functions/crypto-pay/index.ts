@@ -2,10 +2,6 @@
 // POST /create         (user JWT)  -> order + NOWPayments hosted invoice, returns invoice_url
 // POST /create-payment (user JWT)  -> order + direct NOWPayments payment (pay on our page),
 //                                     returns pay_address / pay_amount / pay_currency
-// Promo codes: both create routes accept {promo_code, price_usd}. The code is
-// re-validated server-side via rpc/validate_promo_code and the NOWPayments
-// amount comes from the validated discounted price — never from the client
-// alone, and never silently at full price for a discounted display.
 // POST /ipn            (no JWT)    -> NOWPayments callback; HMAC-SHA512 verified;
 //                                     on finished/confirmed: mark paid + grant the plan (idempotent)
 //                                     + send a Brevo receipt email (best-effort)
@@ -118,48 +114,6 @@ async function rateLimited(sb: ReturnType<typeof createClient>, uid: string): Pr
   return (count || 0) >= 5;
 }
 
-// ---------- Promo codes ----------
-// Both create routes accept {promo_code, price_usd} from the client. The code
-// is re-validated here via rpc/validate_promo_code (same RPC the gift codes
-// use client-side: args p_code + p_billing, returns rows {kind, value,
-// expires_at}). The NOWPayments amount always comes from the server-computed
-// discounted price; the client-sent price_usd is only a cross-check — if it
-// disagrees with the server price the order is rejected, never silently
-// charged at full price for a discounted display.
-async function priceWithPromo(
-  sb: ReturnType<typeof createClient>,
-  body: Record<string, unknown>,
-  plan: string, billing: string, basePrice: number,
-): Promise<{ price: number; promoCode: string | null } | { error: string }> {
-  const rawPromo = String(body.promo_code || "").trim().toUpperCase();
-  let price = basePrice;
-  let promoCode: string | null = null;
-  if (rawPromo) {
-    const { data, error } = await sb.rpc("validate_promo_code", {
-      p_code: rawPromo, p_billing: billing,
-    });
-    if (error) return { error: "bad_promo" };
-    const row = (Array.isArray(data) ? data[0] : data) as Record<string, unknown> | null | undefined;
-    if (!row) return { error: "bad_promo" };
-    if (row.expires_at) {
-      const exp = new Date(String(row.expires_at) + "T23:59:59").getTime();
-      if (Number.isFinite(exp) && Date.now() > exp) return { error: "bad_promo" };
-    }
-    const value = Number(row.value);
-    if (!Number.isFinite(value) || value < 0) return { error: "bad_promo" };
-    price = String(row.kind) === "fix"
-      ? Math.max(0, basePrice - value)
-      : Math.max(0, Math.round(basePrice * (100 - value)) / 100);
-    promoCode = rawPromo;
-    if (price <= 0) return { error: "promo_zero" };
-  }
-  const clientPrice = body.price_usd == null ? null : Number(body.price_usd);
-  if (clientPrice != null && (!Number.isFinite(clientPrice) || Math.abs(clientPrice - price) > 0.001)) {
-    return { error: "promo_mismatch" };
-  }
-  return { price, promoCode };
-}
-
 // Marks an order paid, grants the plan, audits, and emails the receipt.
 // Used by the IPN handler (and only there in production).
 async function applyPaid(
@@ -250,19 +204,13 @@ Deno.serve(async (req: Request) => {
     const body = await req.json().catch(() => ({}));
     const plan = String(body.plan || "");
     const billing = body.billing === "yearly" ? "yearly" : "monthly";
-    const basePrice = PRICES[plan]?.[billing];
-    if (!basePrice) return json({ ok: false, error: "bad_plan" }, 400);
-    // Promo: re-validate server-side and price from the validated discount.
-    const priced = await priceWithPromo(sb, body, plan, billing, basePrice);
-    if ("error" in priced) return json({ ok: false, error: priced.error }, 400);
-    const { price, promoCode } = priced;
+    const price = PRICES[plan]?.[billing];
+    if (!price) return json({ ok: false, error: "bad_plan" }, 400);
     if (await rateLimited(sb, uid)) return json({ ok: false, error: "rate_limited" }, 429);
 
-    const orderRow: Record<string, unknown> = {
+    const { data: order, error: oerr } = await sb.from("crypto_orders").insert({
       user_id: uid, plan, billing, price_usd: price, status: "pending",
-    };
-    if (promoCode) orderRow.promo_code = promoCode;
-    const { data: order, error: oerr } = await sb.from("crypto_orders").insert(orderRow).select("id").single();
+    }).select("id").single();
     if (oerr || !order) return json({ ok: false, error: "order_failed" }, 500);
 
     const ipnUrl = `${url}/functions/v1/crypto-pay/ipn`;
@@ -294,21 +242,15 @@ Deno.serve(async (req: Request) => {
     const body = await req.json().catch(() => ({}));
     const plan = String(body.plan || "");
     const billing = body.billing === "yearly" ? "yearly" : "monthly";
-    const basePrice = PRICES[plan]?.[billing];
-    if (!basePrice) return json({ ok: false, error: "bad_plan" }, 400);
-    // Promo: re-validate server-side and price from the validated discount.
-    const priced = await priceWithPromo(sb, body, plan, billing, basePrice);
-    if ("error" in priced) return json({ ok: false, error: priced.error }, 400);
-    const { price, promoCode } = priced;
+    const price = PRICES[plan]?.[billing];
+    if (!price) return json({ ok: false, error: "bad_plan" }, 400);
     const payCurrency = String(body.pay_currency || "").toLowerCase();
     if (!PAY_COINS.includes(payCurrency)) return json({ ok: false, error: "bad_currency" }, 400);
     if (await rateLimited(sb, uid)) return json({ ok: false, error: "rate_limited" }, 429);
 
-    const orderRow: Record<string, unknown> = {
+    const { data: order, error: oerr } = await sb.from("crypto_orders").insert({
       user_id: uid, plan, billing, price_usd: price, status: "pending", pay_currency: payCurrency,
-    };
-    if (promoCode) orderRow.promo_code = promoCode;
-    const { data: order, error: oerr } = await sb.from("crypto_orders").insert(orderRow).select("id").single();
+    }).select("id").single();
     if (oerr || !order) return json({ ok: false, error: "order_failed" }, 500);
 
     const ipnUrl = `${url}/functions/v1/crypto-pay/ipn`;
