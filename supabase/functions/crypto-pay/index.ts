@@ -121,7 +121,7 @@ async function rateLimited(sb: ReturnType<typeof createClient>, uid: string): Pr
 // ---------- Promo codes ----------
 // Both create routes accept {promo_code, price_usd} from the client. The code
 // is re-validated here via rpc/validate_promo_code (same RPC the gift codes
-// use client-side: args p_code + p_billing, returns rows {kind, value,
+// use client-side: args p_code + p_billing + p_user_id, returns rows {kind, value,
 // expires_at}). The NOWPayments amount always comes from the server-computed
 // discounted price; the client-sent price_usd is only a cross-check — if it
 // disagrees with the server price the order is rejected, never silently
@@ -129,14 +129,14 @@ async function rateLimited(sb: ReturnType<typeof createClient>, uid: string): Pr
 async function priceWithPromo(
   sb: ReturnType<typeof createClient>,
   body: Record<string, unknown>,
-  plan: string, billing: string, basePrice: number,
+  plan: string, billing: string, basePrice: number, uid: string,
 ): Promise<{ price: number; promoCode: string | null } | { error: string }> {
   const rawPromo = String(body.promo_code || "").trim().toUpperCase();
   let price = basePrice;
   let promoCode: string | null = null;
   if (rawPromo) {
     const { data, error } = await sb.rpc("validate_promo_code", {
-      p_code: rawPromo, p_billing: billing,
+      p_code: rawPromo, p_billing: billing, p_user_id: uid,
     });
     if (error) return { error: "bad_promo" };
     const row = (Array.isArray(data) ? data[0] : data) as Record<string, unknown> | null | undefined;
@@ -253,7 +253,7 @@ Deno.serve(async (req: Request) => {
     const basePrice = PRICES[plan]?.[billing];
     if (!basePrice) return json({ ok: false, error: "bad_plan" }, 400);
     // Promo: re-validate server-side and price from the validated discount.
-    const priced = await priceWithPromo(sb, body, plan, billing, basePrice);
+    const priced = await priceWithPromo(sb, body, plan, billing, basePrice, uid);
     if ("error" in priced) return json({ ok: false, error: priced.error }, 400);
     const { price, promoCode } = priced;
     if (await rateLimited(sb, uid)) return json({ ok: false, error: "rate_limited" }, 429);
@@ -297,7 +297,7 @@ Deno.serve(async (req: Request) => {
     const basePrice = PRICES[plan]?.[billing];
     if (!basePrice) return json({ ok: false, error: "bad_plan" }, 400);
     // Promo: re-validate server-side and price from the validated discount.
-    const priced = await priceWithPromo(sb, body, plan, billing, basePrice);
+    const priced = await priceWithPromo(sb, body, plan, billing, basePrice, uid);
     if ("error" in priced) return json({ ok: false, error: priced.error }, 400);
     const { price, promoCode } = priced;
     const payCurrency = String(body.pay_currency || "").toLowerCase();
