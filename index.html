@@ -1649,10 +1649,10 @@ function xfieldSel(id,label,key,val){
   if(val&&XLST[key].indexOf(val)<0)XLST[key].push(val);
   return '<label class=fl2>'+label+'<select class=fld id="'+id+'" data-lst="'+key+'">'+XLST[key].map(function(x){return '<option'+(x===val?' selected':'')+'>'+esc(x)+'</option>'}).join('')+'<option value="__new__">+ Add new</option></select><input class=fld id="'+id+'-new" placeholder="New name" hidden style="margin-top:6px"></label>';
 }
-function fillLfAcc(sel){
+function fillLfAcc(sel,editing){
   var e=gid('lf-acct');if(!e)return;
-  var _sa=sel?accByKey(sel):null;var k=_sa?accKey(_sa):activeKey();
-  e.innerHTML=(typeof A!=='undefined'&&A?A:[]).map(function(a){return'<option value="'+accKey(a)+'"'+(accKey(a)===k?' selected':'')+'>'+esc(a.n)+' · '+money(a.sz)+'</option>'}).join('');
+  var _sa=sel?accByKey(sel):null;var k=_sa?accKey(_sa):(editing?'__none__':activeKey());
+  e.innerHTML='<option value="__none__"'+(k==='__none__'?' selected':'')+'>Unassigned</option>'+(typeof A!=='undefined'&&A?A:[]).map(function(a){return'<option value="'+accKey(a)+'"'+(accKey(a)===k?' selected':'')+'>'+esc(a.n)+' · '+money(a.sz)+'</option>'}).join('');
 }
 function lfHtml(o){
   var v=o||{},nw=new Date(),c=function(k,d){return v[k]!==undefined&&v[k]!==null&&v[k]!==''?v[k]:d};
@@ -1681,7 +1681,7 @@ function openTL(o,fromTD){
   if(sh.classList.contains('on')){var _rm=__retMore;__retMore=false;closeSheet();__retMore=_rm;}LF={keep:(o&&o.images?o.images.slice():[]),add:[],del:[],id:o?o.id:null,td:!!fromTD};
   tl.innerHTML='<div class=lfw><div class=grab></div><div class=shh><h3>'+(o?'Edit trade':'Log a trade')+'</h3><button type=button class=x data-close aria-label=Close>✕</button></div>'+lfHtml(o)+'</div><div class=tfoot><button class="btn main" data-lfsave>'+(o?'Save changes':'Save trade')+'</button></div>';
   tl.classList.add('on');scr.classList.add('on');tl.scrollTop=0;lfThumbs();
-  fillLfAcc(o?o.ac:null);
+  fillLfAcc(o?o.ac:null,!!o);
   var dz=gid('lf-drop');
   dz.addEventListener('click',function(){gid('lf-file').click()});
   dz.addEventListener('dragover',function(e){e.preventDefault();dz.classList.add('over')});
@@ -1756,7 +1756,7 @@ async function lfSave(){
   vals.em=q('lf-feel');
   var amt=parseFloat(q('lf-amt')),risk=parseFloat(q('lf-risk')),rrp=parseFloat(q('lf-rr')),Rv=parseFloat(q('lf-res'));
   if(isNaN(Rv))Rv=pnl>0?(isNaN(rrp)?1:rrp):pnl<0?-1:0;if(pnl===0)Rv=0;
-  var acKey=(function(){var _lv=gid('lf-acct')?gid('lf-acct').value:'';return(_lv&&_lv!=='__new__')?_lv:activeKey()})();
+  var acKey=(function(){var _lv=gid('lf-acct')?gid('lf-acct').value:'';if(_lv==='__none__')return null;return(_lv&&_lv!=='__new__')?_lv:activeKey()})();
   var editing=!!LF.id,old=editing?S.find(function(x){return x.id===LF.id}):null;
   if(editing&&!old){toast('Trade not found');return}
   var o={s:sym,d:dir,p:pnl,r:Rv,n:q('lf-notes').trim(),dt:q('lf-date')||tk(),tm:q('lf-time'),ss:vals.ss||'',ty:vals.ty||'',su:vals.su||'',em:vals.em||'',ac:acKey,grade:grade,execution:exec,htf_bias:vals.htf_bias||'',daily_ctx:vals.daily_ctx||'',dol:vals.dol||'',strategy:vals.strategy||'',concepts:conc,market:vals.market||'Forex',news_impact:vals.news_impact||'None',tags:tags,risk_pct:isNaN(risk)?null:risk,risk_usd:isNaN(amt)?null:amt,planned_rr:isNaN(rrp)?null:rrp,outcome:outcome,images:LF.keep.slice()};
