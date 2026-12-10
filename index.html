@@ -2920,7 +2920,8 @@ var IC={
  bg:'<rect x="3.500" y="4.500" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.800"/><path d="m4 17 5-4.500 3.500 3 3-2.500 4.500 4"/>',
  mail:'<rect x="3.500" y="5.500" width="17" height="13" rx="3"/><path d="m4.500 8 7.500 5.500L19.500 8"/>',
  set:'<circle cx="12" cy="12" r="3"/><path d="M12 3v2.500M12 18.500V21M3 12h2.500M18.500 12H21M5.600 5.600l1.800 1.800M16.600 16.600l1.800 1.800M5.600 18.400l1.800-1.800M16.600 7.400l1.800-1.800"/>',
- snow:'<path d="M12 2v20M3.300 7l17.400 10M3.300 17 20.700 7M9 3.500 12 6l3-2.500M9 20.500 12 18l3 2.500"/>'
+ snow:'<path d="M12 2v20M3.300 7l17.400 10M3.300 17 20.700 7M9 3.500 12 6l3-2.500M9 20.500 12 18l3 2.500"/>',
+ link:'<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>'
 };
 function row(attr,ic,t,v,id){return '<button type=button class=mrow '+attr+'><span class=mri><svg viewBox="0 0 24 24" aria-hidden="true">'+IC[ic]+'</svg></span><span class=mrt>'+t+'</span><span class=mrv'+(id?' id='+id:'')+' data-d="'+esc9(v)+'">'+(id?'':esc9(v))+'</span>'+CH+'</button>'}
 window.MORE='<div class=grab></div><div class=shh><h3>More</h3><button class=x data-close aria-label="Close">✕</button></div>'
@@ -2930,6 +2931,7 @@ window.MORE='<div class=grab></div><div class=shh><h3>More</h3><button class=x d
 +'<div class=mlist>'
 +row('data-mact=coach','coach','Coach','Full view')
 +row('data-act=prop','prop','Prop firms','Add an account')
++row('data-act=connect','link','Connect account','Open')
 +row('data-act=mkt','news','News','Calendar','mkn')
 +row('data-mact=calc','calc','Position size','Calculator')
 +row('data-act=news','upd','Updates','What’s new','mnw')
