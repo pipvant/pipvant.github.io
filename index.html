@@ -4145,8 +4145,9 @@ function recVideoServer(btn){
   return bgP.then(function(bg){
     var _ckStr=JSON.stringify([bg.bg_id||bg.bg_path,PF.fmt,W,H,pf,X.D,X.mode,(typeof US!=='undefined'&&US.handle)||'']);
     var _h=5381;for(var _i=0;_i<_ckStr.length;_i++)_h=((_h<<5)+_h+_ckStr.charCodeAt(_i))>>>0;
-    var job={user_id:uid,bg_id:bg.bg_id,bg_path:bg.bg_path,bg_kind:isVid?'video':'photo',fmt:PF.fmt,width:W,height:H,duration:dur,settings:pf,trade:{d:X.d,D:X.D,mode:X.mode,handle:(typeof US!=='undefined'&&US.handle)||''},cache_key:'ck'+_h.toString(36)};
-    return fetch(SB_ORIGIN+'/rest/v1/render_jobs',{method:'POST',headers:hdrs(),body:JSON.stringify(job)}).then(function(r){if(!r.ok)throw new Error('job');return r.json()}).then(function(rows){return rows[0]});
+    var _ck='ck'+_h.toString(36);
+    var job={user_id:uid,bg_id:bg.bg_id,bg_path:bg.bg_path,bg_kind:isVid?'video':'photo',fmt:PF.fmt,width:W,height:H,duration:dur,settings:pf,trade:{d:X.d,D:X.D,mode:X.mode,handle:(typeof US!=='undefined'&&US.handle)||''},cache_key:_ck};
+    return fetch(SB_ORIGIN+'/rest/v1/render_jobs?cache_key=eq.'+_ck+'&status=in.(pending,rendering)&select=id&limit=1',{headers:{apikey:SB_KEY,Authorization:'Bearer '+tk}}).then(function(r){return r.json()}).then(function(rows){if(rows&&rows[0])return rows[0];return fetch(SB_ORIGIN+'/rest/v1/render_jobs',{method:'POST',headers:hdrs(),body:JSON.stringify(job)}).then(function(r){if(!r.ok)throw new Error('job');return r.json()}).then(function(rs){return rs[0]})});
   }).then(function(job){
     return new Promise(function(res,rej){
       var tries=0;
@@ -4157,10 +4158,10 @@ function recVideoServer(btn){
           if(!j)return rej(new Error('gone'));
           if(j.status==='done')return res(j);
           if(j.status==='failed')return rej(new Error(j.error||'failed'));
-          if(j.status==='pending'&&tries>9)return rej(new Error('busy'));
-          if(++tries>30)return rej(new Error('timeout'));
+          if(j.status==='pending'&&tries>60)return rej(new Error('busy'));
+          if(++tries>180)return rej(new Error('timeout'));
           setTimeout(poll,3000);
-        }).catch(function(){if(++tries>30)rej(new Error('timeout'));else setTimeout(poll,3000)});
+        }).catch(function(){if(++tries>180)rej(new Error('timeout'));else setTimeout(poll,3000)});
       })();
     });
   }).then(function(j){
@@ -4440,6 +4441,8 @@ function recVideoWC(btn){
   });
 }
 
+function vidCheck(bl,exp,ok,bad){try{var u=URL.createObjectURL(bl),v=document.createElement('video'),dn=false;v.preload='metadata';v.onloadedmetadata=function(){if(dn)return;dn=true;var d=v.duration||0;try{URL.revokeObjectURL(u)}catch(e){}if(d>=exp*0.8||!isFinite(d))ok();else bad(d)};v.onerror=function(){if(dn)return;dn=true;try{URL.revokeObjectURL(u)}catch(e){}ok()};v.src=u;setTimeout(function(){if(dn)return;dn=true;try{URL.revokeObjectURL(u)}catch(e){}ok()},4000)}catch(e){ok()}}
+function deliverVid(bl,name,exp,btn){vidCheck(bl,exp,function(){try{sbgBump('share')}catch(e){}if(X._vmode==='save')sbgDownload(bl,name);else deliver(bl,name,'video/mp4')},function(d){try{toast('Video came out too short ('+(d||0).toFixed(1)+'s) — retrying on the server')}catch(e){}if(X._vretry)return;X._vretry=1;try{recVideoServer(btn).then(function(b2){if(X._vmode==='save')sbgDownload(b2,name);else deliver(b2,name,'video/mp4')}).catch(function(){try{toast('Server rendering is busy — please try again in a moment')}catch(e){}})}catch(e){}})}
 function recVideoMR(btn){
   var v=X.vid,d=DIM[PF.fmt],sc=Math.min(1,1280/Math.max(d[0],d[1])),cv=document.createElement('canvas');
   cv.width=Math.round(d[0]*sc/2)*2;cv.height=Math.round(d[1]*sc/2)*2;
@@ -4450,14 +4453,15 @@ function recVideoMR(btn){
   mr.ondataavailable=function(e){if(e.data&&e.data.size)ch.push(e.data)};
   var dur=Math.min(v.duration||6,30),t0=performance.now(),done=false;
   function fin(){if(done)return;done=true;try{mr.stop()}catch(e){}try{v.pause();v.muted=true;v.loop=true;v.play().catch(function(){})}catch(e){}if(ac)try{ac.close()}catch(e){}}
-  mr.onstop=function(){X.rec=0;btn.disabled=false;btn.classList.remove('rec');btn.innerHTML=IC.vid+'Video';var blob=new Blob(ch,{type:mt||'video/mp4'});sbgBump('share');if(X._vmode==='save')sbgDownload(blob,'pipvant-'+X.mode+'.mp4');else deliver(blob,'pipvant-'+X.mode+'.mp4','video/mp4')};
+  mr.onstop=function(){X.rec=0;btn.disabled=false;btn.classList.remove('rec');btn.innerHTML=IC.vid+'Video';var blob=new Blob(ch,{type:mt||'video/mp4'});deliverVid(blob,'pipvant-'+X.mode+'.mp4',dur,btn)};
   X.rec=1;btn.disabled=true;btn.classList.add('rec');btn.textContent='Recording 0%';
   try{v.loop=false;v.currentTime=0;v.play().catch(function(){})}catch(e){}
   mr.start(250);
-  (function tick(){if(done)return;var el=(performance.now()-t0)/1000;paint(g,d[0],d[1],k,el);btn.textContent='Recording '+Math.min(100,Math.round(el/dur*100))+'%';if(el>=dur||v.ended){fin();return}requestAnimationFrame(tick)})();
+  (function tick(){if(done)return;var el=(performance.now()-t0)/1000;paint(g,d[0],d[1],k,el);btn.textContent='Recording '+Math.min(100,Math.round(el/dur*100))+'%';if(el>=dur){fin();return}requestAnimationFrame(tick)})();
 }
 recVideo=function(btn){
   if(X.rec)return;
+  X._vretry=0;
   if(PF.bgk==='video'&&X.vid&&PF.sbgid||PF.bgk==='video'&&X._file){
     try{toast('Rendering your video on the server — it will be ready in a moment')}catch(e){}
     recVideoServer(btn).then(function(blob){
@@ -4477,7 +4481,7 @@ var recVideoLocal=function(btn){
     X.rec=1;btn.classList.add('rec');btn.textContent='Rendering 0%';try{toast('Rendering your video — it will be ready in a moment')}catch(e){}
     recVideoWC(btn).then(function(blob){
       X.rec=0;btn.disabled=false;btn.classList.remove('rec');btn.innerHTML=IC.vid+'Video';
-      sbgBump('share');if(X._vmode==='save')sbgDownload(blob,'pipvant-'+X.mode+'.mp4');else deliver(blob,'pipvant-'+X.mode+'.mp4','video/mp4');
+      var _exp=Math.min(30,(X.vid&&X.vid.duration)||6);deliverVid(blob,'pipvant-'+X.mode+'.mp4',_exp,btn);
     }).catch(function(err){
       X.rec=0;btn.disabled=false;btn.classList.remove('rec');btn.innerHTML=IC.vid+'Video';
       if(err&&String(err.message||err)==='cancel'){try{toast('Export cancelled')}catch(e){}return}
