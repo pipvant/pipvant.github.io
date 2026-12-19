@@ -1,6 +1,15 @@
 {
-  "updated": "2026-12-19T06:25:48.145946+00:00",
+  "updated": "2026-12-19T07:36:41.381514+00:00",
   "changes": [
+    {
+      "date": "2026-12-19",
+      "firm": "FundedNext",
+      "field": "price (50000 (Futures Direct))",
+      "old": "284.99",
+      "new": "249.99",
+      "source": "https://fundednext.com/cfds",
+      "kind": "price"
+    },
     {
       "date": "2026-12-09",
       "firm": "BrightFunded",
@@ -2687,15 +2696,6 @@
       "date": "2026-10-27",
       "firm": "FundedNext",
       "field": "promotion (25000 (Stellar 2-Step))",
-      "old": "[]",
-      "new": "[{\"code\": null, \"discount\": \"20% OFF\", \"source_note\": \"FundedNext official site sale price 2026-10-27\"}]",
-      "source": "https://fundednext.com/cfds",
-      "kind": "promo"
-    },
-    {
-      "date": "2026-10-27",
-      "firm": "FundedNext",
-      "field": "promotion (50000 (Stellar 2-Step))",
       "old": "[]",
       "new": "[{\"code\": null, \"discount\": \"20% OFF\", \"source_note\": \"FundedNext official site sale price 2026-10-27\"}]",
       "source": "https://fundednext.com/cfds",
