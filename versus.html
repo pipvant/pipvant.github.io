@@ -3,18 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Versus — Weekly Prop Firm Battle | PIPVANT</title>
-<meta name="description" content="One weekly head-to-head between two prop firms, with real prices, splits and drawdowns from official firm pages — and the community's pick.">
+<title>Prop Firm Versus — Weekly Head-to-Head Battle | PIPVANT</title>
+<meta name="description" content="Compare two prop firms head-to-head every week: starting prices, profit splits, drawdown and daily loss from official firm pages, plus the community's pick.">
 <link rel="canonical" href="https://pipvant.vercel.app/versus.html">
-<meta property="og:title" content="Versus — Weekly Prop Firm Battle | PIPVANT">
+<meta property="og:title" content="Prop Firm Versus — Weekly Head-to-Head Battle | PIPVANT">
 <meta property="og:site_name" content="PIPVANT">
-<meta property="og:description" content="One weekly head-to-head between two prop firms, with real prices, splits and drawdowns from official firm pages — and the community's pick.">
+<meta property="og:description" content="Compare two prop firms head-to-head every week: starting prices, profit splits, drawdown and daily loss from official firm pages, plus the community's pick.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://pipvant.vercel.app/versus.html">
 <meta property="og:image" content="https://pipvant.vercel.app/assets/pipvanta-logo.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Versus — Weekly Prop Firm Battle | PIPVANT">
-<meta name="twitter:description" content="One weekly head-to-head between two prop firms, with real prices, splits and drawdowns from official firm pages — and the community's pick.">
+<meta name="twitter:title" content="Prop Firm Versus — Weekly Head-to-Head Battle | PIPVANT">
+<meta name="twitter:description" content="Compare two prop firms head-to-head every week: starting prices, profit splits, drawdown and daily loss from official firm pages, plus the community's pick.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How does PIPVANT Versus work?","acceptedAnswer":{"@type":"Answer","text":"Every week, two prop firms go head-to-head on this page. Each firm's starting price, best profit split, max drawdown and daily loss are shown side by side, and signed-in PIPVANT traders pick the firm they prefer. The firm with more picks that week takes the battle."}},
+{"@type":"Question","name":"Where do the Versus prices, splits and drawdowns come from?","acceptedAnswer":{"@type":"Answer","text":"Stats are taken from official firm pages and re-verified by the hourly sync. The starting price is the firm's cheapest plan before any promo, and promo prices apply the plan's own code. The profit split shown is the best split across the firm's plans, while max drawdown and daily loss come from that cheapest plan's rules."}},
+{"@type":"Question","name":"How do I vote in the weekly prop firm battle?","acceptedAnswer":{"@type":"Answer","text":"Sign in on PIPVANT and tap Pick on the firm you prefer. Your pick is your community like — it counts toward this week's battle only, and tapping again removes it. Vote counts come from real likes made this week, never from invented numbers."}},
+{"@type":"Question","name":"When does the Versus pairing change?","acceptedAnswer":{"@type":"Answer","text":"A new pairing runs every week, and each battle week starts on Monday (UTC). Picks from previous weeks do not carry over, so every battle starts from zero."}},
+{"@type":"Question","name":"How should I choose between the two firms?","acceptedAnswer":{"@type":"Answer","text":"Start with the four stats on this page — starting price, best profit split, max drawdown and daily loss — then check the full rules before buying, because drawdown type, consistency rules and payout terms differ by plan. The PIPVANT comparison lets you compare every verified firm side by side, and the deals page lists active promo codes."}}
+]}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -62,6 +71,10 @@
   .error{display:none;margin-top:26px;padding:18px;border:1px solid #dc2626;border-radius:14px;color:#fca5a5;font-size:14px;line-height:1.6}
   .error.show{display:block}
   .error button{margin-top:10px;min-height:40px;padding:0 18px;border:0;border-radius:10px;background:#dc2626;color:#fff;font-weight:700;cursor:pointer}
+  .faq{margin-top:34px}
+  .faq h2{font-size:22px;margin:0 0 6px}
+  .faq h3{font-size:15.5px;margin:20px 0 6px}
+  .faq p{color:var(--secondary);font-size:14px;line-height:1.7;margin:0;max-width:760px}
   footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;line-height:1.8}
   footer a{color:var(--secondary)}
 </style>
@@ -100,8 +113,22 @@
 
   <p class="note" id="voteNote">Sign in on PIPVANT to pick a winner. <b>Your pick is your community like</b> — it counts toward this week's battle only, and tapping again removes it. Vote counts come from real likes made this week, never from invented numbers.</p>
 
+  <section class="faq" aria-label="Versus frequently asked questions">
+    <h2>Versus FAQs</h2>
+    <h3>How does PIPVANT Versus work?</h3>
+    <p>Every week, two prop firms go head-to-head on this page. Each firm's starting price, best profit split, max drawdown and daily loss are shown side by side, and signed-in PIPVANT traders pick the firm they prefer. The firm with more picks that week takes the battle.</p>
+    <h3>Where do the Versus prices, splits and drawdowns come from?</h3>
+    <p>Stats are taken from official firm pages and re-verified by the hourly sync. The starting price is the firm's cheapest plan before any promo, and promo prices apply the plan's own code. The profit split shown is the best split across the firm's plans, while max drawdown and daily loss come from that cheapest plan's rules.</p>
+    <h3>How do I vote in the weekly prop firm battle?</h3>
+    <p>Sign in on PIPVANT and tap Pick on the firm you prefer. Your pick is your community like — it counts toward this week's battle only, and tapping again removes it. Vote counts come from real likes made this week, never from invented numbers.</p>
+    <h3>When does the Versus pairing change?</h3>
+    <p>A new pairing runs every week, and each battle week starts on Monday (UTC). Picks from previous weeks do not carry over, so every battle starts from zero.</p>
+    <h3>How should I choose between the two firms?</h3>
+    <p>Start with the four stats on this page — starting price, best profit split, max drawdown and daily loss — then check the full rules before buying, because drawdown type, consistency rules and payout terms differ by plan. The <a href="prop-firm-comparison.html">PIPVANT comparison</a> lets you compare every verified firm side by side, and the <a href="prop-firm-deals.html">deals page</a> lists active promo codes.</p>
+  </section>
+
   <footer>
-    <a href="index.html">PIPVANT home</a> · <a href="prop-firm-deals.html">Deals</a> · <a href="prop-firm-comparison.html">Comparison</a> · <a href="data-ledger.html">Data Ledger</a><a href="changelog.html">Changelog</a><br>
+    <a href="index.html">PIPVANT home</a> · <a href="prop-firm-deals.html">Deals</a> · <a href="prop-firm-comparison.html">Comparison</a> · <a href="data-ledger.html">Data Ledger</a> · <a href="changelog.html">Changelog</a><br>
     Stats are taken from official firm pages and re-verified by the hourly sync. Prices shown are the cheapest plan before any promo; promo prices apply the plan's own code.
   </footer>
 </div>
