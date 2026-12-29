@@ -545,6 +545,7 @@ html[data-theme=snow] #offer.sx{background:linear-gradient(120deg,rgba(255,255,2
 .cfm-row .go{flex:0 0 auto;color:#0369a1;font-size:16px;font-weight:900}
 .cfm-kill{font-size:11.5px;color:#bfdbfe;line-height:1.5;margin-top:8px}
 .cfm-kill b{color:#fff}
+#cpan .ctb button{min-height:40px}#cpan .csend{min-width:44px;min-height:44px}#cpan .chead button{min-width:40px;min-height:40px}#cpan .cmenu button{min-height:42px}#cpan textarea{font-size:16px}
 .cwk-kill{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 2px}
 .cwk-kill span{padding:5px 10px;border-radius:999px;background:rgba(244,63,94,.14);border:1px solid rgba(253,164,175,.35);color:#fecdd3;font-size:11.5px;font-weight:700}
 .cwk-foot{margin-top:14px;padding-top:11px;border-top:1px solid rgba(190,215,255,.14);font-size:11px;color:#8fb8e2;display:flex;justify-content:space-between;gap:10px}
@@ -4616,7 +4617,7 @@ function cycleInfo(){
    on save (that duplicated rows server-side and collapsed ordering).
    Dedupe by cid and by scheduled key (wk), chronological stable sort. */
 function cidTs(cid){var m=/^c([0-9a-z]{8,})/.exec(String(cid||''));
-  if(!m)return 0;var t=parseInt(m[1].slice(0,9),36);
+  if(!m)return 0;var t=parseInt(m[1].slice(0,8),36);
   return t>1e12&&t<Date.now()+864e5?t:0;}
 function keySet(k){var v=J(k,{});return v&&typeof v==='object'?v:{};}
 function markKey(k,key){var s=keySet(k);if(s[key])return false;s[key]=Date.now();W(k,s);return true;}
@@ -4662,7 +4663,7 @@ function normalizeHist(tab){
   out=keep;
   out.sort(function(a,b){return (a.ts-b.ts)||((a._seq||0)-(b._seq||0));});
   out.forEach(function(m){delete m._seq;});
-  CH[tab]=out.slice(-160);return CH[tab];}
+  var keep=out.slice(-160);CH[tab].length=0;Array.prototype.push.apply(CH[tab],keep);return CH[tab];}
 function normalizeAll(){normalizeHist('coach');normalizeHist('fund');}
 function scrollLatest(){
   function go(){try{var bd=document.getElementById('cbody');
