@@ -10,7 +10,7 @@ const FOUNDER_UIDS = [
 ];
 
 const TABLES = [
-  "trades", "accounts", "broker_connections", "certificates", "coach_usage",
+  "trades", "accounts", "broker_connections", "certificates", "coach_usage", "coach_messages", "coach_profile", "coach_weekly",
   "control_team", "discipline_checkins", "discoverable_profiles",
   "firm_likes", "firm_ratings", "gift_claims", "grants", "messages",
   "notifications", "promo_redemptions", "public_feed", "public_profiles",
