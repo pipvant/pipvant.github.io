@@ -534,6 +534,17 @@ html[data-theme=snow] #offer.sx{background:linear-gradient(120deg,rgba(255,255,2
 .cwk-firm small{display:block;color:#3d5a80;font-size:12.5px;line-height:1.45}
 .cwk-firm .fit{display:inline-block;margin-top:5px;padding:2px 8px;border-radius:999px;background:#dcfce7;color:#166534;font-size:11px;font-weight:800}
 .cwk-firm .go{white-space:nowrap;display:inline-block;margin-top:6px;font-size:12px;font-weight:900;color:#0369a1}
+.cfm{padding:16px 14px 12px}
+.cfm-row{cursor:pointer;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.96);color:#0a1628;border-radius:14px;padding:9px 11px;margin:7px 0;box-shadow:0 8px 18px -12px rgba(2,12,27,.6)}
+.cfm-row img{width:30px;height:30px;object-fit:contain;border-radius:9px;flex:0 0 30px;background:#eef6ff;border:1px solid #dbeafe}
+.cfm-row .rk{flex:0 0 auto;padding:2px 7px;border-radius:999px;background:linear-gradient(90deg,#0284c7,#38bdf8);color:#fff;font-size:9.5px;font-weight:900;letter-spacing:.6px}
+.cfm-row .tx{flex:1;min-width:0}
+.cfm-row b{display:block;font-size:13.5px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cfm-row small{display:block;color:#3d5a80;font-size:11.5px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cfm-row .why{color:#166534;font-weight:700}
+.cfm-row .go{flex:0 0 auto;color:#0369a1;font-size:16px;font-weight:900}
+.cfm-kill{font-size:11.5px;color:#bfdbfe;line-height:1.5;margin-top:8px}
+.cfm-kill b{color:#fff}
 .cwk-kill{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 2px}
 .cwk-kill span{padding:5px 10px;border-radius:999px;background:rgba(244,63,94,.14);border:1px solid rgba(253,164,175,.35);color:#fecdd3;font-size:11.5px;font-weight:700}
 .cwk-foot{margin-top:14px;padding-top:11px;border-top:1px solid rgba(190,215,255,.14);font-size:11px;color:#8fb8e2;display:flex;justify-content:space-between;gap:10px}
@@ -4565,13 +4576,31 @@ setTimeout(function(){try{sbgLoad()}catch(e){}},2500);
    real trades, guardrail alerts, monthly layer. Real data only. */
 (function(){
 'use strict';
-var LS_CH='pv_ch',LS_WK='pv_cwk',LS_PF='pv_cprof',LS_AL='pv_calert',LS_MO='pv_cmo';
+var LS_CH='pv_ch',LS_WK='pv_cwk',LS_PF='pv_cprof',LS_AL='pv_calert',LS_MO='pv_cmo',LS_FM='pv_cfirm',LS_AN='pv_canchor',LS_FEV='pv_cfev';
 function J(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}}
 function W(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 function uid2(){return 'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,9)}
 function esc2(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function trades(){try{return (typeof allTradeObjsAll==='function'?allTradeObjsAll():allTradeObjs()).filter(function(x){return !x.demo})}catch(e){return[]}}
 function authed(){try{return typeof sbAuthed==='function'&&sbAuthed()}catch(e){return false}}
+/* Timing per account from registration day (founder 2026-12-29):
+   weekly every 7 days from signup, firm-fit every 14 days offset +10
+   so the two never land the same day. Guest: first-seen anchor. */
+function coachAnchor(){
+  try{if(authed()&&typeof AUTH!=='undefined'&&AUTH.user&&AUTH.user.created_at){
+    var t=new Date(AUTH.user.created_at).getTime();if(t>0)return t;}}catch(e){}
+  var a=J(LS_AN,null);
+  if(!a||!(a>0)){a=Date.now();W(LS_AN,a);}
+  return a;}
+function cycleInfo(){
+  var age=Date.now()-coachAnchor(),D=864e5;
+  var wkN=Math.floor(age/(7*D));
+  var fmN=age>=10*D?Math.floor((age-10*D)/(14*D))+1:0;
+  return {anchor:coachAnchor(),ageDays:Math.floor(age/D),
+    weekN:wkN,weekKey:wkN>=1?'A7-'+wkN:null,
+    firmN:fmN,firmKey:fmN>=1?'F14-'+fmN:null,
+    nextWeekIn:wkN>=1?7-Math.floor((age%(7*D))/D):7-Math.floor(age/D),
+    nextFirmIn:fmN>=1?14-Math.floor(((age-10*D)%(14*D))/D):10-Math.floor(age/D)};}
 
 /* ---------- persistent chat: local first, server when signed in ---------- */
 function cleanHist(h){return (h||[]).filter(function(m){return m&&(m.c||m.weekly)}).slice(-120).map(function(m){
@@ -4714,15 +4743,15 @@ function weeklyPayload(){
   var daily=[];for(var di=6;di>=0;di--){var dk=tk(new Date(now-di*864e5));
     daily.push({d:dk,r:+wk.filter(function(x){return x.dt===dk})
       .reduce(function(s2,x){return s2+(+x.r||0)},0).toFixed(1)});}
-  return {week:weekKey(),generatedAt:new Date().toISOString(),thin:a.n<3,daily:daily,
+  var ci=cycleInfo();return {week:'Account week '+Math.max(1,ci.weekN),cycle:ci.weekKey,generatedAt:new Date().toISOString(),thin:a.n<3,daily:daily,
     thisWeek:a,lastWeek:b,didWell:didWell,mistake:mistake,pattern:pattern,rule:rule,ruleId:ruleId,
     ruleSetup:setups.length?setups[0].name:null,followUp:ruleFollowUp(tr),
     pace:(typeof challengePace==='function'?challengePace():null),
-    firms:firmFit(tr),profileTrades:tr.length};}
+    firms:null,profileTrades:tr.length};}
 function ruleFollowUp(tr){
   var prev=J(LS_WK,null);if(!prev||!prev.payload||!prev.payload.ruleId)return null;
-  if(prev.wk===weekKey())return prev.payload.followUp||null;
-  var since=tk(new Date(Date.now()-7*864e5));
+  var ci=cycleInfo();if(prev.wk===ci.weekKey)return prev.payload.followUp||null;
+  var since=tk(new Date(coachAnchor()+Math.max(0,ci.weekN-1)*7*864e5));
   var wk=tr.filter(function(x){return (x.dt||'')>=since});
   if(!wk.length)return {kept:null,text:'Last week\'s rule could not be checked — no trades logged since.'};
   var id=prev.payload.ruleId,viol=0,detail='';
@@ -4784,28 +4813,41 @@ function weeklyHtml(p){
     ', buffer '+money2s(p.pace.buffer)+
     (p.pace.estTradingDays?', about '+p.pace.estTradingDays+' trading days at your recent pace':'')+
     '. '+(p.pace.payoutReady?'Payout profit so far '+money2s(p.pace.profit)+'.':'No payout profit yet.'));
-  if(p.firms&&p.firms.fit&&p.firms.fit.length){
-    h+='<div class="cwk-fh">Firms that fit your real trades<small>Your trades replayed against their rules at '+p.firms.riskPct+'% risk</small></div>';
-    p.firms.fit.forEach(function(f,i){
-      var fid=f.id||((typeof F!=='undefined'&&(F.find(function(x){return x.n===f.name})||{}).id)||'');
-      h+='<div class="cwk-firm"'+(fid?' data-cwkfirm="'+esc2(fid)+'" role="button" tabindex="0" aria-label="Open '+esc2(f.name)+' in Prop Firms"':'')+'><span class="rk">Fit #'+(i+1)+'</span>'+
-        (f.logo?'<img src="'+esc2(f.logo)+'" alt="" loading="lazy" onerror="this.remove()">':'')+
-        '<div><b>'+esc2(f.name)+'</b><small>'+esc2(f.steps||'')+
-        (f.size?' · start '+Number(f.size).toLocaleString('en-US')+(f.price!=null?' · $'+f.price:''):'')+
-        '</small><span class="fit">'+(f.result.passed?'Would have passed':'Survives its rules · '+f.result.eq+'% equity')+'</span>'+
-        '<small>Verify rules on the official page before buying.</small>'+(fid?'<span class="go">View firm \u203a</span>':'')+'</div></div>';});
-    if(p.firms.killedBy&&p.firms.killedBy.length)
-      h+='<div class="cwk-fh">Would have stopped you</div><div class="cwk-kill">'+
-        p.firms.killedBy.map(function(k){return '<span>'+esc2(k.name)+' · '+esc2(k.rule)+'</span>';}).join('')+'</div>';}
   h+='<div class="cwk-foot"><span>Built from '+p.profileTrades+' logged trades</span><span>pipvant.vercel.app</span></div>';
   return h+'</div>';}
-window.pvWeeklyHtml=function(m){if(m&&m.weekly)return weeklyHtml(m.weekly);
+function firmHtml(p){
+  if(!p)return '';
+  var h='<div class="cwk cfm'+cwkVariant(p.key)+'"><div class="cwk-h"><span class="lg"></span><div>'+
+    '<span class="ey">PIPVANT Coach</span><b>Firms that fit your trading</b><small>'+
+    esc2(p.reason||'Every 14 days from your signup')+' · your real trades replayed</small></div></div>';
+  if(!p.firms||!p.firms.fit||!p.firms.fit.length){
+    h+='<p class="cwk-p">Not enough logged trades yet to replay against firm rules honestly. Log at least 5 trades and the next firm message will rank real fits.</p>';}
+  else{
+    p.firms.fit.forEach(function(f,i){
+      var fid=f.id||((typeof F!=='undefined'&&(F.find(function(x){return x.n===f.name})||{}).id)||'');
+      var why=f.result.passed?'Would have passed at '+p.firms.riskPct+'% risk':'Survives its rules · '+f.result.eq+'% equity at '+p.firms.riskPct+'% risk';
+      var rule=(f.ddType?f.ddType+' drawdown':'')+(f.maxPct!=null?' '+f.maxPct+'%':'')+(f.dailyPct!=null?' · daily '+f.dailyPct+'%':'');
+      h+='<div class="cfm-row"'+(fid?' data-cwkfirm="'+esc2(fid)+'" role="button" tabindex="0" aria-label="Open '+esc2(f.name)+' in Prop Firms"':'')+'>'+
+        '<span class="rk">#'+(i+1)+'</span>'+
+        (f.logo?'<img src="'+esc2(f.logo)+'" alt="" loading="lazy" onerror="this.remove()">':'')+
+        '<div class="tx"><b>'+esc2(f.name)+(f.size?' · '+Number(f.size).toLocaleString('en-US')+(f.price!=null?' · $'+f.price:''):'')+'</b>'+
+        '<small class="why">'+esc2(why)+'</small>'+
+        (rule?'<small>'+esc2(rule)+' · verify on official page</small>':'')+'</div>'+
+        (fid?'<span class="go">\u203a</span>':'')+'</div>';});
+    if(p.firms.killedBy&&p.firms.killedBy.length)
+      h+='<p class="cfm-kill"><b>Would have stopped you:</b> '+
+        p.firms.killedBy.map(function(k){return esc2(k.name)+' ('+esc2(k.rule)+')'}).join(' · ')+'</p>';}
+  h+='<div class="cwk-foot"><span>Built from '+p.profileTrades+' logged trades</span><span>pipvant.vercel.app</span></div>';
+  return h+'</div>';}
+window.pvWeeklyHtml=function(m){if(m&&m.weekly&&m.weekly.kind==='firm')return firmHtml(m.weekly);
+  if(m&&m.weekly)return weeklyHtml(m.weekly);
   if(m&&m.card&&window.pvCardHtml)return window.pvCardHtml(m.card);return '';};
 
 var weeklyBusy=false;
 function weeklyCheck(){
   if(weeklyBusy)return Promise.resolve(false);weeklyBusy=true;
-  var wk=weekKey(),saved=J(LS_WK,null);
+  var ci=cycleInfo();if(!ci.weekKey){weeklyBusy=false;return Promise.resolve(false);}
+  var wk=ci.weekKey,saved=J(LS_WK,null);
   function deliver(payload,notifyUser){
     var hist=CH.coach||[];
     if(!hist.some(function(m){return m.wk===wk&&m.weekly}))
@@ -4814,23 +4856,57 @@ function weeklyCheck(){
     if(authed())sbRest('POST','coach_weekly',[{user_id:SBID,week_key:wk,payload:payload}],true,
       {'Prefer':'resolution=ignore-duplicates,return=minimal'}).catch(function(){});
     if(notifyUser){
-      try{mail('Your weekly coach message is ready','Open Coach to see what went well, your costliest mistake, and the firms that fit your trades.');}catch(e){}
+      try{mail('Your weekly coach message is ready','Open Coach to see what went well, your costliest mistake, and one rule for next week.');}catch(e){}
       try{notify({icon:'✦',title:'Weekly coach message',text:'Your week, scored from your real trades.',actionLabel:'Open Coach',action:function(){openCoach()}});}catch(e){}
       try{renderUser()}catch(e){}}
     if(typeof cpan!=='undefined'&&!cpan.hidden&&CTAB==='coach')cRender();
     weeklyBusy=false;return true;}
-  if(saved&&saved.wk===wk&&saved.payload){
-    /* refresh firm fit once catalogue arrives if it was missing */
-    if(!saved.payload.firms&&typeof F!=='undefined'&&F.length){
-      saved.payload.firms=firmFit(trades());}
-    return Promise.resolve(deliver(saved.payload,false));}
-  var payload=weeklyPayload();
-  if(!payload.firms&&typeof ensureCatalogue==='function'){
+  if(saved&&saved.wk===wk&&saved.payload)return Promise.resolve(deliver(saved.payload,false));
+  return Promise.resolve(deliver(weeklyPayload(),true));}
+
+/* ---------- firm-fit message: separate, every 14 days from signup
+   (offset +10 days so it never collides with the weekly message),
+   plus event-triggered on challenge pass / fail / payout-ready. --- */
+var firmBusy=false;
+function firmPayload(key,reason){
+  return {kind:'firm',key:key,reason:reason,generatedAt:new Date().toISOString(),
+    firms:firmFit(trades()),profileTrades:trades().length};}
+function firmDeliver(key,reason){
+  var hist=CH.coach||[];
+  if(hist.some(function(m){return m.wk===key&&m.weekly}))return false;
+  var payload=firmPayload(key,reason);
+  hist.push({r:'ai',c:'Prop firm fit message',wk:key,weekly:payload,cid:'fm-'+key,ts:Date.now()});
+  W(LS_FM,{wk:key,payload:payload,ts:Date.now()});saveLocal();
+  if(authed())sbRest('POST','coach_weekly',[{user_id:SBID,week_key:key,payload:payload}],true,
+    {'Prefer':'resolution=ignore-duplicates,return=minimal'}).catch(function(){});
+  try{mail('Firms that fit your trading','Your coach replayed your real trades against firm rules. Open Coach to see the ranking.');}catch(e){}
+  try{notify({icon:'✦',title:'Firms that fit your trading',text:'Ranked from your real trades, not ads.',actionLabel:'Open Coach',action:function(){openCoach()}});}catch(e){}
+  try{renderUser()}catch(e){}
+  if(typeof cpan!=='undefined'&&!cpan.hidden&&CTAB==='coach')cRender();
+  return true;}
+function firmCheck(){
+  if(firmBusy)return Promise.resolve(false);firmBusy=true;
+  function done(v){firmBusy=false;return v;}
+  var ci=cycleInfo(),saved=J(LS_FM,null);
+  var dueKey=(ci.firmKey&&(!saved||saved.wk!==ci.firmKey))?ci.firmKey:null;
+  /* event trigger from real account state */
+  var evKey=null,evReason=null;
+  try{var pace=(typeof challengePace==='function')?challengePace():null;
+    if(pace){var st=pace.passed?'passed':(pace.buffer<=0?'failed':(pace.payoutReady?'payout':null));
+      var seen=J(LS_FEV,{}),ak=pace.account;
+      if(st&&seen[ak]!==st){seen[ak]=st;W(LS_FEV,seen);
+        evKey='EV-'+ak.replace(/[^a-z0-9]+/gi,'-')+'-'+st+'-'+tk();
+        evReason=st==='passed'?'You passed the target on '+ak
+          :st==='failed'?'The buffer on '+ak+' is gone — firms that fit your next attempt'
+          :'Payout profit is showing on '+ak;}}}catch(e){}
+  var key=evKey||dueKey,reason=evReason||'Every 14 days from your signup';
+  if(!key)return Promise.resolve(done(false));
+  if(!firmFit(trades())&&typeof ensureCatalogue==='function'){
     try{ensureCatalogue()}catch(e){}
     return new Promise(function(res){var t=0,iv=setInterval(function(){t++;
       if((typeof F!=='undefined'&&F.length)||t>25){clearInterval(iv);
-        payload.firms=firmFit(trades());res(deliver(payload,true));}},200);});}
-  return Promise.resolve(deliver(payload,true));}
+        res(done(firmDeliver(key,reason)));}},200);});}
+  return Promise.resolve(done(firmDeliver(key,reason)));}
 
 /* ---------- guardrail alerts ---------- */
 function guardrails(){
@@ -4892,7 +4968,7 @@ function showData(){
   saveLocal();serverSave();cRender();}
 function deleteData(){
   CH.coach=[];CH.fund=[];
-  [LS_CH,LS_WK,LS_PF,LS_AL,LS_MO,'pv_wr'].forEach(function(k){try{localStorage.removeItem(k)}catch(e){}});
+  [LS_CH,LS_WK,LS_PF,LS_AL,LS_MO,LS_FM,LS_FEV,'pv_wr'].forEach(function(k){try{localStorage.removeItem(k)}catch(e){}});
   syncedIds={};
   var jobs=[serverDelete(null)];
   if(authed()){jobs.push(sbRest('DELETE','coach_profile?user_id=eq.'+SBID,null,true).catch(function(){}));
@@ -5054,7 +5130,7 @@ try{new MutationObserver(function(){decorateMenu()}).observe(document.body,{chil
 var _open=openCoach;
 openCoach=function(){_open();decorateMenu();
   serverLoad().then(function(changed){if(changed&&!cpan.hidden)cRender();
-    return saveProfile();}).then(function(){return weeklyCheck();})
+    return saveProfile();}).then(function(){return weeklyCheck();}).then(function(){return firmCheck();})
     .then(function(){guardrails();monthlyCheck();saveLocal();serverSave();});};
 var _send=cSend;
 cSend=function(text){return Promise.resolve(_send(text)).then(function(){
@@ -5077,8 +5153,8 @@ document.addEventListener('click',function(e){
   if(t.dataset.c==='pvplan'){var m6=document.getElementById('cmenu');if(m6)m6.hidden=true;showCard('plan',null,'Check a trade plan');}
   if(t.dataset.c==='clear'){var tab=(typeof CTAB!=='undefined')?CTAB:'coach';
     setTimeout(function(){saveLocal();serverDelete(tab);},0);}});
-if(authed()){serverLoad().then(function(){saveProfile();weeklyCheck();guardrails();});}
-window.PVCoachData={profile:buildProfile,weekly:weeklyCheck,guardrails:guardrails,
+if(authed()){serverLoad().then(function(){saveProfile();weeklyCheck();firmCheck();guardrails();});}
+window.PVCoachData={profile:buildProfile,weekly:weeklyCheck,firm:firmCheck,cycles:cycleInfo,guardrails:guardrails,
   pace:challengePace,showPace:showPace,
   save:serverSave,load:serverLoad,firmFit:function(){return firmFit(trades())}};
 })();
