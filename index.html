@@ -487,27 +487,59 @@ html[data-theme=snow] #offer.sx{background:linear-gradient(120deg,rgba(255,255,2
 .dnw-empty{padding:18px;text-align:center;color:var(--mute);font-size:13px}
 .dnw-f{margin-top:12px;font-size:12px;color:var(--mute)}
 @media(max-width:520px){.dnw-row{grid-template-columns:46px 10px 44px 1fr;gap:8px;padding:9px}}
-.cwk{margin:12px 0;padding:16px;border-radius:20px;color:#eaf6ff;background:linear-gradient(160deg,#0a1a33,#0c2a52 55%,#0a3a6e);border:1px solid rgba(125,211,252,.35);box-shadow:0 18px 40px -18px rgba(14,116,233,.55),inset 0 1px 0 rgba(255,255,255,.14)}
-.cwk-h{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-.cwk-h .lg{width:34px;height:34px;flex:0 0 34px}
-.cwk-h b{display:block;font-size:16px;letter-spacing:.2px}
+/* coach message cards only — founder polish 2026-12-29; coach UI untouched */
+.cwk{--ac:#38bdf8;--ac2:#7dd3fc;position:relative;overflow:hidden;margin:12px 0;padding:20px 18px 16px;border-radius:24px;color:#eaf6ff;background:radial-gradient(120% 90% at 100% 0%,rgba(56,189,248,.28),transparent 55%),linear-gradient(160deg,#081426,#0c2a52 58%,#0a3a6e);border:1px solid rgba(125,211,252,.38);box-shadow:0 24px 48px -20px rgba(14,116,233,.6),inset 0 1px 0 rgba(255,255,255,.16)}
+.cwk.v1{background:radial-gradient(120% 90% at 0% 0%,rgba(125,211,252,.3),transparent 55%),linear-gradient(200deg,#081426,#0a2c4f 55%,#0b4476)}
+.cwk.v2{background:radial-gradient(130% 80% at 50% -10%,rgba(59,130,246,.34),transparent 60%),linear-gradient(150deg,#071222,#0d2f57 60%,#083a63)}
+.cwk:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,transparent,var(--ac2),var(--ac),transparent)}
+.cwk-h{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.cwk-h .lg{width:38px;height:38px;flex:0 0 38px;filter:drop-shadow(0 4px 10px rgba(56,189,248,.45))}
+.cwk-h .ey{display:block;font-size:10.5px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--ac2)}
+.cwk-h b{display:block;font-size:19px;line-height:1.15;letter-spacing:.2px}
 .cwk-h small{color:#9fc6ee;font-size:12px}
+.cwk-verdict{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(190,215,255,.16);margin:0 0 12px}
+.cwk-verdict .big{font-size:34px;font-weight:900;line-height:1;letter-spacing:-.5px}
+.cwk-verdict .big.pos{color:#6ee7b7}.cwk-verdict .big.neg{color:#fda4af}
+.cwk-verdict small{display:block;color:#9fc6ee;font-size:11.5px;margin-top:4px}
+.cwk-spark{display:flex;align-items:flex-end;gap:4px;height:44px;flex:0 0 auto}
+.cwk-spark i{width:9px;border-radius:3px 3px 0 0;background:linear-gradient(180deg,var(--ac2),var(--ac));min-height:3px}
+.cwk-spark i.neg{background:linear-gradient(180deg,#fda4af,#f43f5e);border-radius:0 0 3px 3px;align-self:flex-start;margin-top:22px}
 .cwk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
-.cwk-grid>div{background:rgba(255,255,255,.07);border:1px solid rgba(190,215,255,.16);border-radius:14px;padding:10px}
-.cwk-grid span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:#9fc6ee}
-.cwk-grid b{display:block;font-size:20px;margin:2px 0}
+.cwk-grid>div{background:rgba(255,255,255,.07);border:1px solid rgba(190,215,255,.16);border-radius:16px;padding:11px 10px}
+.cwk-grid span{display:block;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.9px;color:#9fc6ee}
+.cwk-grid b{display:block;font-size:21px;margin:3px 0 1px;letter-spacing:-.3px}
 .cwk-grid small{color:#9fc6ee;font-size:11px}
+.cwk-delta{display:inline-block;margin-top:5px;padding:2px 7px;border-radius:999px;font-size:10.5px;font-weight:800;background:rgba(125,211,252,.16);color:#bae6fd}
+.cwk-delta.up{background:rgba(110,231,183,.16);color:#6ee7b7}.cwk-delta.dn{background:rgba(253,164,175,.16);color:#fda4af}
+.cwk-cmp{margin:12px 0 4px}
+.cwk-cmp .row{display:grid;grid-template-columns:74px 1fr 52px;align-items:center;gap:9px;margin:7px 0;font-size:11.5px;color:#9fc6ee}
+.cwk-cmp .tr{height:9px;border-radius:6px;background:rgba(255,255,255,.1);overflow:hidden}
+.cwk-cmp .tr i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--ac),var(--ac2))}
+.cwk-cmp .row.prev .tr i{background:rgba(159,198,238,.45)}
+.cwk-cmp .val{text-align:right;font-weight:800;color:#eaf6ff}
+.cwk-sec{display:flex;gap:11px;padding:11px 0;border-top:1px solid rgba(190,215,255,.12)}
+.cwk-sec .ic{flex:0 0 30px;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:rgba(125,211,252,.14);color:var(--ac2)}
+.cwk-sec .ic svg{width:16px;height:16px}
+.cwk-sec b{display:block;font-size:11px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase;color:#9fc6ee;margin-bottom:2px}
+.cwk-sec p{margin:0;font-size:14px;line-height:1.55;color:#e3f0ff}
 .cwk-p{font-size:14px;line-height:1.55;margin:10px 0;color:#dbeafe}
-.cwk-rule{margin:12px 0 4px;padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,rgba(125,211,252,.25),rgba(59,130,246,.18));border:1px solid rgba(125,211,252,.45);font-weight:700;font-size:14.5px;line-height:1.5}
-.cwk-fh{margin:16px 0 8px;font-weight:800;font-size:14px}
-.cwk-fh small{color:#9fc6ee;font-weight:600}
-.cwk-firm{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.92);color:#0a1628;border-radius:16px;padding:12px;margin:8px 0}
-.cwk-firm img{width:44px;height:44px;object-fit:contain;border-radius:12px;flex:0 0 44px;background:#eef6ff}
-.cwk-firm b{display:block;font-size:15px}
+.cwk-rule{margin:14px 0 6px;padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,rgba(125,211,252,.28),rgba(59,130,246,.16));border:1px solid rgba(125,211,252,.5);font-weight:800;font-size:15px;line-height:1.5}
+.cwk-rule small{display:block;font-size:10.5px;letter-spacing:1.4px;text-transform:uppercase;color:#bae6fd;margin-bottom:4px}
+.cwk-fh{margin:18px 0 9px;font-weight:800;font-size:14.5px}
+.cwk-fh small{display:block;color:#9fc6ee;font-weight:600;font-size:11.5px;margin-top:2px}
+.cwk-firm{cursor:pointer;position:relative;display:flex;gap:12px;align-items:flex-start;background:linear-gradient(180deg,#ffffff,#eef6ff);color:#0a1628;border-radius:18px;padding:13px 14px;margin:8px 0;box-shadow:0 10px 24px -14px rgba(2,12,27,.65)}
+.cwk-firm img{width:46px;height:46px;object-fit:contain;border-radius:13px;flex:0 0 46px;background:#eef6ff;border:1px solid #dbeafe}
+.cwk-firm .rk{position:absolute;top:-7px;right:12px;padding:2px 9px;border-radius:999px;background:linear-gradient(90deg,#0284c7,#38bdf8);color:#fff;font-size:10px;font-weight:900;letter-spacing:.8px;text-transform:uppercase}
+.cwk-firm b{display:block;font-size:15.5px}
 .cwk-firm small{display:block;color:#3d5a80;font-size:12.5px;line-height:1.45}
-@media(max-width:430px){.cwk{padding:14px}.cwk-grid b{font-size:17px}.cwk-firm img{width:38px;height:38px;flex-basis:38px}}
-.cwk .bar{height:10px;border-radius:8px;background:rgba(255,255,255,.12);overflow:hidden;margin:8px 0}
-.cwk .bar i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#38bdf8,#7dd3fc)}
+.cwk-firm .fit{display:inline-block;margin-top:5px;padding:2px 8px;border-radius:999px;background:#dcfce7;color:#166534;font-size:11px;font-weight:800}
+.cwk-firm .go{white-space:nowrap;display:inline-block;margin-top:6px;font-size:12px;font-weight:900;color:#0369a1}
+.cwk-kill{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 2px}
+.cwk-kill span{padding:5px 10px;border-radius:999px;background:rgba(244,63,94,.14);border:1px solid rgba(253,164,175,.35);color:#fecdd3;font-size:11.5px;font-weight:700}
+.cwk-foot{margin-top:14px;padding-top:11px;border-top:1px solid rgba(190,215,255,.14);font-size:11px;color:#8fb8e2;display:flex;justify-content:space-between;gap:10px}
+.cwk .bar{height:11px;border-radius:8px;background:rgba(255,255,255,.12);overflow:hidden;margin:8px 0}
+.cwk .bar i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,var(--ac),var(--ac2))}
+@media(max-width:430px){.cwk{padding:16px 14px 14px}.cwk-grid b{font-size:17px}.cwk-verdict .big{font-size:28px}.cwk-firm img{width:40px;height:40px;flex-basis:40px}.cwk-spark i{width:7px}}
 @media(prefers-reduced-motion:reduce){.cwk{animation:none}}
 </style>
 </head>
@@ -4638,7 +4670,7 @@ function firmFit(tr){
     var ps=(plans[f.n]||[]).filter(function(p){return p.account_size&&p.price!=null})
       .sort(function(a,b){return a.price-b.price});
     var size=ps.length?ps[0]:null;
-    return {name:f.n,logo:(typeof FIRM_LOGOS!=='undefined'&&FIRM_LOGOS[f.n])||'',
+    return {id:f.id,name:f.n,logo:(typeof FIRM_LOGOS!=='undefined'&&FIRM_LOGOS[f.n])||'',
       steps:f.steps||'',targetPct:g.tg,dailyPct:g.dl,maxPct:g.dm,ddType:g.dd,
       size:size?size.account_size:null,price:size?size.price:null,result:r};}).filter(Boolean);
   var fit=scored.filter(function(x){return x.result.ok})
@@ -4679,7 +4711,10 @@ function weeklyPayload(){
   var rule=ruleId==='stop-after-red'?'One rule next week: after the first red trade, stop for the day.'
     :ruleId==='proven-setup'?'One rule next week: only take your proven setup ('+setups[0].name+'), skip everything else.'
     :'One rule next week: tag setup and feeling on every trade so the pattern can show.';
-  return {week:weekKey(),generatedAt:new Date().toISOString(),thin:a.n<3,
+  var daily=[];for(var di=6;di>=0;di--){var dk=tk(new Date(now-di*864e5));
+    daily.push({d:dk,r:+wk.filter(function(x){return x.dt===dk})
+      .reduce(function(s2,x){return s2+(+x.r||0)},0).toFixed(1)});}
+  return {week:weekKey(),generatedAt:new Date().toISOString(),thin:a.n<3,daily:daily,
     thisWeek:a,lastWeek:b,didWell:didWell,mistake:mistake,pattern:pattern,rule:rule,ruleId:ruleId,
     ruleSetup:setups.length?setups[0].name:null,followUp:ruleFollowUp(tr),
     pace:(typeof challengePace==='function'?challengePace():null),
@@ -4704,37 +4739,65 @@ function ruleFollowUp(tr){
     viol=wk.length-tagged;
     detail=tagged+' of '+wk.length+' trades tagged with setup and feeling.';}
   return {kept:viol===0,text:(viol===0?'Rule kept. ':'Rule broken. ')+detail};}
+var CWK_ICONS={
+ check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>',
+ alert:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3L2 20h20L12 3z"/><path d="M12 10v4M12 17.5v.5"/></svg>',
+ wave:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 12c3-6 6-6 9 0s6 6 9 0"/></svg>',
+ flag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4h11l-2 4 2 4H5"/></svg>',
+ target:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg>'};
+function cwkSec(icon,label,text){
+  return '<div class="cwk-sec"><span class="ic">'+CWK_ICONS[icon]+'</span><div><b>'+label+'</b><p>'+esc2(text)+'</p></div></div>';}
+function cwkDelta(cur,prev,suffix){
+  if(cur==null||prev==null)return '';
+  var d=+(cur-prev).toFixed(1);
+  if(!d)return '<span class="cwk-delta">same as last week</span>';
+  return '<span class="cwk-delta '+(d>0?'up':'dn')+'">'+(d>0?'▲ +':'▼ ')+d+suffix+' vs last week</span>';}
+function cwkVariant(seed){var h=0;String(seed||'').split('').forEach(function(c){h=(h*31+c.charCodeAt(0))%997});return ' v'+(h%3);}
 function weeklyHtml(p){
   if(!p)return '';
-  var h='<div class="cwk"><div class="cwk-h"><span class="lg"></span><div><b>Weekly coach message</b><small>'+esc2(p.week)+'</small></div></div>';
+  var h='<div class="cwk'+cwkVariant(p.week)+'"><div class="cwk-h"><span class="lg"></span><div>'+
+    '<span class="ey">PIPVANT Coach</span><b>Your week, scored</b><small>'+esc2(p.week)+' · from your real trades</small></div></div>';
   if(p.thin){h+='<p class="cwk-p">Only '+p.thisWeek.n+' trade'+(p.thisWeek.n===1?'':'s')+
     ' logged this week — too thin to judge honestly. Log every trade this week and your next message will have real numbers.</p>';}
   else{
+    var spark='';
+    if(p.daily&&p.daily.length){var mx=Math.max.apply(0,p.daily.map(function(d){return Math.abs(d.r)}))||1;
+      spark='<div class="cwk-spark" aria-hidden="true">'+p.daily.map(function(d){
+        return '<i class="'+(d.r<0?'neg':'')+'" style="height:'+Math.max(3,Math.round(Math.abs(d.r)/mx*40))+'px" title="'+esc2(d.d)+' '+(d.r>=0?'+':'')+d.r+'R"></i>';}).join('')+'</div>';}
+    h+='<div class="cwk-verdict"><div><span class="big '+(p.thisWeek.r>=0?'pos':'neg')+'">'+
+      (p.thisWeek.r>=0?'+':'')+p.thisWeek.r+'R</span><small>this week · last week '+
+      (p.lastWeek.r>=0?'+':'')+p.lastWeek.r+'R</small></div>'+spark+'</div>';
     h+='<div class="cwk-grid">'+
-      '<div><span>Trades</span><b>'+p.thisWeek.n+'</b><small>last week '+p.lastWeek.n+'</small></div>'+
-      '<div><span>Win rate</span><b>'+p.thisWeek.winRate+'%</b><small>last week '+(p.lastWeek.winRate==null?'—':p.lastWeek.winRate+'%')+'</small></div>'+
-      '<div><span>Result</span><b>'+(p.thisWeek.r>=0?'+':'')+p.thisWeek.r+'R</b><small>last week '+(p.lastWeek.r>=0?'+':'')+p.lastWeek.r+'R</small></div></div>';
-    if(p.didWell)h+='<p class="cwk-p"><b>What went well.</b> '+esc2(p.didWell)+'</p>';
-    if(p.mistake)h+='<p class="cwk-p"><b>Costliest mistake.</b> '+esc2(p.mistake)+'</p>';
-    if(p.pattern)h+='<p class="cwk-p"><b>The pattern.</b> '+esc2(p.pattern)+'</p>';
-    if(p.followUp)h+='<p class="cwk-p"><b>Last week\'s rule.</b> '+esc2(p.followUp.text)+'</p>';
-    h+='<p class="cwk-rule">'+esc2(p.rule)+'</p>';}
-  if(p.pace)h+='<p class="cwk-p"><b>Challenge pace.</b> '+esc2(p.pace.account)+': '+
+      '<div><span>Trades</span><b>'+p.thisWeek.n+'</b><small>last week '+p.lastWeek.n+'</small>'+cwkDelta(p.thisWeek.n,p.lastWeek.n,'')+'</div>'+
+      '<div><span>Win rate</span><b>'+p.thisWeek.winRate+'%</b><small>last week '+(p.lastWeek.winRate==null?'—':p.lastWeek.winRate+'%')+'</small>'+cwkDelta(p.thisWeek.winRate,p.lastWeek.winRate,' pts')+'</div>'+
+      '<div><span>P&amp;L</span><b>'+(p.thisWeek.pnl<0?'-$':'$')+Math.abs(Math.round(p.thisWeek.pnl)).toLocaleString('en-US')+'</b><small>last week '+(p.lastWeek.pnl<0?'-$':'$')+Math.abs(Math.round(p.lastWeek.pnl)).toLocaleString('en-US')+'</small></div></div>';
+    if(p.thisWeek.winRate!=null&&p.lastWeek.winRate!=null)
+      h+='<div class="cwk-cmp"><div class="row"><span>This week</span><span class="tr"><i style="width:'+p.thisWeek.winRate+'%"></i></span><span class="val">'+p.thisWeek.winRate+'%</span></div>'+
+        '<div class="row prev"><span>Last week</span><span class="tr"><i style="width:'+p.lastWeek.winRate+'%"></i></span><span class="val">'+p.lastWeek.winRate+'%</span></div></div>';
+    if(p.didWell)h+=cwkSec('check','What went well',p.didWell);
+    if(p.mistake)h+=cwkSec('alert','Costliest mistake',p.mistake);
+    if(p.pattern)h+=cwkSec('wave','The pattern',p.pattern);
+    if(p.followUp)h+=cwkSec('flag','Last week\'s rule',p.followUp.text);
+    h+='<div class="cwk-rule"><small>Next week</small>'+esc2(p.rule)+'</div>';}
+  if(p.pace)h+=cwkSec('target','Challenge pace',p.pace.account+': '+
     (p.pace.passed?'target passed':money2s(p.pace.remaining)+' left of '+money2s(p.pace.target)+' target')+
     ', buffer '+money2s(p.pace.buffer)+
     (p.pace.estTradingDays?', about '+p.pace.estTradingDays+' trading days at your recent pace':'')+
-    '. '+(p.pace.payoutReady?'Payout profit so far '+money2s(p.pace.profit)+'.':'No payout profit yet.')+'</p>';
+    '. '+(p.pace.payoutReady?'Payout profit so far '+money2s(p.pace.profit)+'.':'No payout profit yet.'));
   if(p.firms&&p.firms.fit&&p.firms.fit.length){
-    h+='<div class="cwk-fh">Firms that fit your real trades <small>replayed at '+p.firms.riskPct+'% risk</small></div>';
-    p.firms.fit.forEach(function(f){
-      h+='<div class="cwk-firm">'+(f.logo?'<img src="'+esc2(f.logo)+'" alt="" loading="lazy" onerror="this.remove()">':'')+
+    h+='<div class="cwk-fh">Firms that fit your real trades<small>Your trades replayed against their rules at '+p.firms.riskPct+'% risk</small></div>';
+    p.firms.fit.forEach(function(f,i){
+      var fid=f.id||((typeof F!=='undefined'&&(F.find(function(x){return x.n===f.name})||{}).id)||'');
+      h+='<div class="cwk-firm"'+(fid?' data-cwkfirm="'+esc2(fid)+'" role="button" tabindex="0" aria-label="Open '+esc2(f.name)+' in Prop Firms"':'')+'><span class="rk">Fit #'+(i+1)+'</span>'+
+        (f.logo?'<img src="'+esc2(f.logo)+'" alt="" loading="lazy" onerror="this.remove()">':'')+
         '<div><b>'+esc2(f.name)+'</b><small>'+esc2(f.steps||'')+
         (f.size?' · start '+Number(f.size).toLocaleString('en-US')+(f.price!=null?' · $'+f.price:''):'')+
-        '</small><small>'+(f.result.passed?'Your trades would have passed the target.':'Your trades survive its rules so far ('+f.result.eq+'% equity).')+
-        ' Verify rules on the official page.</small></div></div>';});
+        '</small><span class="fit">'+(f.result.passed?'Would have passed':'Survives its rules · '+f.result.eq+'% equity')+'</span>'+
+        '<small>Verify rules on the official page before buying.</small>'+(fid?'<span class="go">View firm \u203a</span>':'')+'</div></div>';});
     if(p.firms.killedBy&&p.firms.killedBy.length)
-      h+='<p class="cwk-p"><b>Would have stopped you:</b> '+p.firms.killedBy.map(function(k){
-        return esc2(k.name)+' ('+esc2(k.rule)+')';}).join(' · ')+'.</p>';}
+      h+='<div class="cwk-fh">Would have stopped you</div><div class="cwk-kill">'+
+        p.firms.killedBy.map(function(k){return '<span>'+esc2(k.name)+' · '+esc2(k.rule)+'</span>';}).join('')+'</div>';}
+  h+='<div class="cwk-foot"><span>Built from '+p.profileTrades+' logged trades</span><span>pipvant.vercel.app</span></div>';
   return h+'</div>';}
 window.pvWeeklyHtml=function(m){if(m&&m.weekly)return weeklyHtml(m.weekly);
   if(m&&m.card&&window.pvCardHtml)return window.pvCardHtml(m.card);return '';};
@@ -4811,7 +4874,11 @@ function decorateMenu(){
   var b1=document.createElement('button');b1.textContent='My coach data';b1.dataset.c='pvdata';
   var b2=document.createElement('button');b2.textContent='Delete coach data';b2.dataset.c='pvdel';
   var b3=document.createElement('button');b3.textContent='Challenge pace';b3.dataset.c='pvpace';
-  m.appendChild(b3);m.appendChild(b1);m.appendChild(b2);}
+  var b4=document.createElement('button');b4.textContent='Session brief';b4.dataset.c='pvbrief';
+  var b5=document.createElement('button');b5.textContent='Check a trade plan';b5.dataset.c='pvplan';
+  var b6=document.createElement('button');b6.textContent='Cost of my mistakes';b6.dataset.c='pvcost';
+  m.appendChild(b3);m.appendChild(b4);m.appendChild(b5);m.appendChild(b6);
+  m.appendChild(b1);m.appendChild(b2);}
 function showData(){
   var p=buildProfile();
   var lines=['Coach data profile','Trades analysed: '+p.trades,
@@ -4866,7 +4933,7 @@ function challengePace(){
 function money2s(v){return (v<0?'-$':'$')+Math.abs(Math.round(v)).toLocaleString('en-US')}
 function paceHtml(p){
   if(!p)return '<div class="cwk"><p class="cwk-p">Add a challenge account first and the coach will track your pace and payout readiness from your real trades.</p></div>';
-  var h='<div class="cwk"><div class="cwk-h"><span class="lg"></span><div><b>Challenge pace</b><small>'+
+  var h='<div class="cwk'+cwkVariant(p.account)+'"><div class="cwk-h"><span class="lg"></span><div><span class="ey">PIPVANT Coach</span><b>Challenge pace</b><small>'+
     esc2(p.account)+(p.firm?' · '+esc2(p.firm):'')+' · '+money2s(p.size)+' account</small></div></div>';
   h+='<div class="cwk-grid"><div><span>Balance</span><b>'+money2s(p.balance)+'</b><small>'+
     (p.profit>=0?'+':'')+money2s(p.profit)+' profit</small></div>'+
@@ -4879,17 +4946,107 @@ function paceHtml(p){
       :p.pacePerDay!=null?'Your recent pace is '+money2s(p.pacePerDay)+' per trading day — at this pace the target does not arrive. Protect the buffer first.'
       :'Log trades on this account and your pace estimate will appear here.')+'</p>';
   h+='<p class="cwk-rule">Safe risk from your buffer: '+p.safeRiskPct+'% per trade keeps about 10 losses between you and the floor.</p>';
-  h+='<div class="cwk-fh">Payout readiness</div><p class="cwk-p">'+
+  h+='<div class="cwk-fh">Payout readiness<small>From your real balance and trading days</small></div><p class="cwk-p">'+
     (p.payoutReady?'Profit above starting balance: <b>'+money2s(p.profit)+'</b> over '+p.tradingDays+' trading days.'+
       (p.consistencyPct!=null?' Best day is '+p.consistencyPct+'% of that profit ('+money2s(p.bestDay)+') — check your firm\'s consistency cap before requesting.':'')+
       ' Split, minimum days and payout timing come from your firm — verify them on its official page before you request.'
      :'No profit above the starting balance yet, so there is nothing to pay out. First job: get green without touching the '+(p.trailing?'trailing':'static')+' floor.')+'</p>';
   return h+'</div>';}
-window.pvCardHtml=function(card){return card&&card.kind==='pace'?paceHtml(card.data):'';};
+window.pvCardHtml=function(card){if(!card)return '';
+  if(card.kind==='pace')return paceHtml(card.data);
+  if(card.kind==='brief')return briefHtml(card.data);
+  if(card.kind==='cost')return costHtml(card.data);
+  if(card.kind==='plan')return planHtml(card.data);
+  return '';};
 function showPace(){
   var p=challengePace();
   CH.coach.push({r:'ai',c:'Challenge pace and payout readiness',card:{kind:'pace',data:p},cid:uid2(),ts:Date.now()});
   saveLocal();serverSave();cRender();}
+
+
+/* ---------- phase 3 (founder lifted the cut 2026-12-29 01:15) ---------- */
+function showCard(kind,data,label){
+  CH.coach.push({r:'ai',c:label,card:{kind:kind,data:data},cid:uid2(),ts:Date.now()});
+  saveLocal();cRender();}
+function sessionBrief(){
+  var tr=trades(),p=buildProfile(),pace=challengePace();
+  var today=tk(),td=tr.filter(function(x){return x.dt===today});
+  return {trades:tr.length,today:td.length,
+    todayR:+td.reduce(function(s,x){return s+(+x.r||0)},0).toFixed(1),
+    bestSession:p.bySession.filter(function(x){return x.n>=2})[0]||null,
+    bestSetup:p.bySetup.filter(function(x){return x.n>=2})[0]||null,
+    worstSetup:p.bySetup.filter(function(x){return x.n>=2}).slice(-1)[0]||null,
+    avgPerDay:p.behaviour.avgTradesPerDay,afterLoss:p.behaviour.afterLoss,
+    safeRiskPct:pace?pace.safeRiskPct:null,discipline:p.discipline};}
+function briefHtml(d){
+  var h='<div class="cwk'+cwkVariant('brief'+tk())+'"><div class="cwk-h"><span class="lg"></span><div>'+
+    '<span class="ey">PIPVANT Coach</span><b>Session brief</b><small>Built from your '+d.trades+' logged trades</small></div></div>';
+  if(d.trades<5)return h+'<p class="cwk-p">Log at least 5 trades and your brief will name your best session, setup and risk cap from real data.</p></div>';
+  h+='<div class="cwk-grid"><div><span>Today</span><b>'+d.today+'</b><small>trades · '+(d.todayR>=0?'+':'')+d.todayR+'R</small></div>'+
+    '<div><span>Your pace</span><b>'+d.avgPerDay+'</b><small>trades per day average</small></div>'+
+    '<div><span>Risk cap</span><b>'+(d.safeRiskPct!=null?d.safeRiskPct+'%':'—')+'</b><small>'+(d.safeRiskPct!=null?'from your buffer':'add a challenge account')+'</small></div></div>';
+  if(d.bestSession)h+=cwkSec('target','Your best session',d.bestSession.name+' averages '+d.bestSession.avgR+'R over '+d.bestSession.n+' trades. Protect that window.');
+  if(d.bestSetup)h+=cwkSec('check','Trade this',d.bestSetup.name+' averages '+d.bestSetup.avgR+'R over '+d.bestSetup.n+' trades.');
+  if(d.worstSetup&&d.worstSetup.avgR<0&&(!d.bestSetup||d.worstSetup.name!==d.bestSetup.name))
+    h+=cwkSec('alert','Skip this',d.worstSetup.name+' averages '+d.worstSetup.avgR+'R over '+d.worstSetup.n+' trades.');
+  if(d.afterLoss&&d.afterLoss.n>=2&&d.afterLoss.avgR<0)
+    h+=cwkSec('flag','Your leak','After a loss your next trade averages '+d.afterLoss.avgR+'R. First red trade ends the day.');
+  h+='<div class="cwk-rule"><small>Today</small>Only your proven setup, at plan size, inside your best session.</div></div>';
+  return h;}
+function mistakeCost(){
+  var tr=trades().slice().sort(function(a,b){return (a.dt+a.tm)<(b.dt+b.tm)?-1:1});
+  var since=tk(new Date(Date.now()-30*864e5));
+  var m=tr.filter(function(x){return (x.dt||'')>=since});
+  var afterRed=[],seenRed={};
+  m.forEach(function(x){if(seenRed[x.dt])afterRed.push(x);if(x.p<0)seenRed[x.dt]=1;});
+  var setups=group(m,'su'),worst=setups.filter(function(x){return x.n>=2&&x.avgR<0}).slice(-1)[0]||null;
+  var worstTrades=worst?m.filter(function(x){return x.su===worst.name}):[];
+  function sumR(a){return +a.reduce(function(s,x){return s+(+x.r||0)},0).toFixed(1);}
+  return {days:30,trades:m.length,monthR:sumR(m),
+    afterRed:{n:afterRed.length,r:sumR(afterRed)},
+    worstSetup:worst?{name:worst.name,n:worstTrades.length,r:sumR(worstTrades)}:null};}
+function costHtml(d){
+  var h='<div class="cwk'+cwkVariant('cost')+'"><div class="cwk-h"><span class="lg"></span><div>'+
+    '<span class="ey">PIPVANT Coach</span><b>Cost of my mistakes</b><small>Last '+d.days+' days · '+d.trades+' trades · '+(d.monthR>=0?'+':'')+d.monthR+'R</small></div></div>';
+  if(d.trades<5)return h+'<p class="cwk-p">Log at least 5 trades this month and the coach will price your repeated mistakes in R.</p></div>';
+  var save=0;
+  if(d.afterRed.n){h+=cwkSec('flag','Trades after a red trade',d.afterRed.n+' trades taken after the first red trade of the day, worth '+(d.afterRed.r>=0?'+':'')+d.afterRed.r+'R combined.');
+    if(d.afterRed.r<0)save+=-d.afterRed.r;}
+  if(d.worstSetup){h+=cwkSec('alert','Your losing setup',d.worstSetup.name+': '+d.worstSetup.n+' trades, '+(d.worstSetup.r>=0?'+':'')+d.worstSetup.r+'R combined.');
+    if(d.worstSetup.r<0)save+=-d.worstSetup.r;}
+  if(!d.afterRed.n&&!d.worstSetup)h+=cwkSec('check','Clean month','No repeated mistake pattern found in your logged trades. Keep logging honestly.');
+  if(save>0)h+='<div class="cwk-rule"><small>The maths</small>Skipping only those trades would have saved about +'+save.toFixed(1)+'R this month. Same skill, fewer leaks.</div>';
+  return h+'</div>';}
+function planHtml(){
+  var p=buildProfile();
+  var opts=p.bySetup.map(function(s){return '<option value="'+esc2(s.name)+'">'+esc2(s.name)+' ('+s.avgR+'R avg, '+s.n+')</option>';}).join('');
+  return '<div class="cwk'+cwkVariant('plan')+'"><div class="cwk-h"><span class="lg"></span><div>'+
+    '<span class="ey">PIPVANT Coach</span><b>Check a trade plan</b><small>Scored against your own history, before you enter</small></div></div>'+
+    '<label class="cwk-p" style="display:block">Setup<select id="pvplan-su" style="display:block;width:100%;margin-top:6px;padding:11px;border-radius:12px;border:1px solid rgba(190,215,255,.35);background:rgba(255,255,255,.08);color:#eaf6ff">'+
+    (opts||'<option value="">No tagged setups yet</option>')+'</select></label>'+
+    '<label class="cwk-p" style="display:block">Risk %<input id="pvplan-rk" type="number" step="0.1" min="0" value="'+(p.defaultRiskPct||0.5)+'" style="display:block;width:100%;margin-top:6px;padding:11px;border-radius:12px;border:1px solid rgba(190,215,255,.35);background:rgba(255,255,255,.08);color:#eaf6ff"></label>'+
+    '<button type="button" data-pvplan-go style="width:100%;padding:13px;border:0;border-radius:14px;background:linear-gradient(90deg,#0284c7,#38bdf8);color:#fff;font-weight:900;font-size:15px">Score this plan</button>'+
+    '<div id="pvplan-out"></div></div>';}
+document.addEventListener('click',function(e){
+  if(!e.target.closest('[data-pvplan-go]'))return;
+  var su=(document.getElementById('pvplan-su')||{}).value||'';
+  var rk=parseFloat((document.getElementById('pvplan-rk')||{}).value)||0;
+  var out=document.getElementById('pvplan-out');if(!out)return;
+  var tr=trades(),p=buildProfile(),pace=challengePace();
+  var today=tk(),td=tr.filter(function(x){return x.dt===today});
+  var mine=tr.filter(function(x){return x.su===su});
+  var avg=mine.length?+(mine.reduce(function(s,x){return s+(+x.r||0)},0)/mine.length).toFixed(2):null;
+  var wr=mine.length?Math.round(mine.filter(function(x){return x.p>0}).length/mine.length*100):null;
+  var warns=[];
+  if(td.some(function(x){return x.p<0})&&p.behaviour.afterLoss.avgR<0)
+    warns.push('You already had a red trade today, and your next trade after a loss averages '+p.behaviour.afterLoss.avgR+'R.');
+  if(pace&&rk>pace.safeRiskPct)warns.push('Risk '+rk+'% is above your buffer-safe cap of '+pace.safeRiskPct+'%.');
+  if(avg!=null&&avg<0)warns.push(su+' is a losing setup in your history ('+avg+'R average).');
+  var verdict=!mine.length?'No history for this setup yet — size it like an experiment, not a conviction trade.'
+    :warns.length?'Coach says: think twice.':'Coach says: this matches your proven pattern.';
+  out.innerHTML='<div class="cwk-rule"><small>Verdict</small>'+esc2(verdict)+'</div>'+
+    (mine.length?cwkSec('target','Your history',su+': '+mine.length+' trades, '+wr+'% win rate, '+avg+'R average.'):'')+
+    warns.map(function(w){return cwkSec('alert','Warning',w);}).join('');});
 
 /* ---------- wiring ---------- */
 loadLocal();
@@ -4904,11 +5061,20 @@ cSend=function(text){return Promise.resolve(_send(text)).then(function(){
   saveLocal();serverSave();saveProfile();guardrails();});};
 window.weeklyReviewCheck=function(){return weeklyCheck();};
 document.addEventListener('click',function(e){
-  var t=e.target.closest('[data-c="pvdata"],[data-c="pvdel"],[data-c="pvpace"],[data-c="clear"]');
+  var fc=e.target.closest('[data-cwkfirm]');if(!fc)return;
+  e.stopPropagation();e.preventDefault();
+  try{cpan.hidden=true}catch(err){}
+  try{show(3)}catch(err){}
+  if(typeof firmSheet==='function')firmSheet(fc.dataset.cwkfirm);},true);
+document.addEventListener('click',function(e){
+  var t=e.target.closest('[data-c="pvdata"],[data-c="pvdel"],[data-c="pvpace"],[data-c="pvbrief"],[data-c="pvplan"],[data-c="pvcost"],[data-c="clear"]');
   if(!t)return;
   if(t.dataset.c==='pvdata'){var m=document.getElementById('cmenu');if(m)m.hidden=true;showData();}
   if(t.dataset.c==='pvdel'){var m2=document.getElementById('cmenu');if(m2)m2.hidden=true;deleteData();}
   if(t.dataset.c==='pvpace'){var m3=document.getElementById('cmenu');if(m3)m3.hidden=true;showPace();}
+  if(t.dataset.c==='pvbrief'){var m4=document.getElementById('cmenu');if(m4)m4.hidden=true;showCard('brief',sessionBrief(),'Session brief');}
+  if(t.dataset.c==='pvcost'){var m5=document.getElementById('cmenu');if(m5)m5.hidden=true;showCard('cost',mistakeCost(),'Cost of my mistakes');}
+  if(t.dataset.c==='pvplan'){var m6=document.getElementById('cmenu');if(m6)m6.hidden=true;showCard('plan',null,'Check a trade plan');}
   if(t.dataset.c==='clear'){var tab=(typeof CTAB!=='undefined')?CTAB:'coach';
     setTimeout(function(){saveLocal();serverDelete(tab);},0);}});
 if(authed()){serverLoad().then(function(){saveProfile();weeklyCheck();guardrails();});}
