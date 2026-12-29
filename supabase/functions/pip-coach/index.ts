@@ -6,9 +6,13 @@
 // Auth: the caller's Supabase JWT (Authorization: Bearer <jwt>).
 // Model: Groq free tier — gpt-oss-120b first, qwen3.8-27b then
 // gpt-oss-20b on 429 (each model has its own daily allowance).
-// Quotas: 10 questions/user/day, 180/day globally (the free tier's
-// token budget is the binding constraint, ~2.5k tokens per question
-// with the enriched journal context).
+// Credits (founder fix 2026-12-29): server-side per plan —
+// Free 30/month, Pro 300/month, Elite unlimited. Plan is derived
+// server-side from grants/trials/paid orders, never from the client.
+// A credit is counted only after Groq accepts the request, so an
+// AI error or rate-limit never costs the user a credit (refund).
+// Coach memory: coach_profile is read server-side and injected into
+// every answer; deleting coach data removes it (row gone).
 // Streams Groq's SSE straight through to the client.
 // Secrets needed: GROQ_API_KEY (Edge Function secret).
 // Requires the v13 migration (public.coach_usage table).
@@ -52,8 +56,7 @@ Hard rules: never give buy or sell signals; never promise profits; never invent 
 
 const MODELS = ["openai/gpt-oss-120b", "qwen/qwen3.8-27b", "openai/gpt-oss-20b"];
 const QUICK_MODEL = "openai/gpt-oss-20b";
-const USER_DAILY_CAP = 10;
-const GLOBAL_DAILY_CAP = 180;
+const PLAN_CREDITS = { free: 30, pro: 300, elite: Infinity };
 const MAX_TOKENS = 600;
 const QUICK_TOKENS = 250;
 
@@ -97,38 +100,53 @@ Deno.serve(async (req) => {
     Authorization: "Bearer " + sbService,
     "Content-Type": "application/json",
   };
-  // 2. quotas (service role bypasses RLS)
-  const mine = await fetch(
-    rest + "?user_id=eq." + uid + "&day=eq." + today + "&select=count",
-    { headers: svc },
-  );
-  const rows = mine.ok ? await mine.json() : [];
-  const myCount = rows.length ? rows[0].count || 0 : 0;
-  if (myCount >= USER_DAILY_CAP) {
-    return json(429, { error: "daily limit", code: "user_quota" });
+  // 2. plan + credits, server-side (service role bypasses RLS)
+  const month = today.slice(0, 7);
+  async function rowsOf(q) {
+    const r = await fetch(sbUrl + "/rest/v1/" + q, { headers: svc });
+    return r.ok ? await r.json() : [];
   }
-  const all = await fetch(rest + "?day=eq." + today + "&select=count", { headers: svc });
-  const allRows = all.ok ? await all.json() : [];
-  const total = allRows.reduce((s, r) => s + (r.count || 0), 0);
-  if (total >= GLOBAL_DAILY_CAP) {
-    return json(429, { error: "daily limit", code: "global_quota" });
+  let plan = "free";
+  const grants = await rowsOf("grants?select=plan,expires_at&user_id=eq." + uid + "&status=eq.active");
+  const trials = await rowsOf("trials?select=plan,ends_at&user_id=eq." + uid);
+  const orders = await rowsOf("crypto_orders?select=plan,status,expires_at&user_id=eq." + uid + "&status=eq.paid");
+  const nowMs = Date.now();
+  const live = (exp) => !exp || new Date(exp).getTime() > nowMs;
+  for (const g of grants) if (live(g.expires_at) && g.plan === "elite") plan = "elite";
+  if (plan !== "elite") for (const g of grants) if (live(g.expires_at) && g.plan === "pro") plan = "pro";
+  if (plan === "free") for (const t of trials) if (live(t.ends_at)) plan = t.plan === "elite" ? "elite" : "pro";
+  if (plan === "free") for (const o of orders) if (live(o.expires_at)) plan = o.plan === "elite" ? "elite" : "pro";
+  const allowance = PLAN_CREDITS[plan];
+  const usage = await rowsOf("coach_usage?select=count&user_id=eq." + uid + "&day=gte." + month + "-01");
+  const used = usage.reduce((s2, r) => s2 + (r.count || 0), 0);
+  const creditsLeft = allowance === Infinity ? null : Math.max(0, allowance - used);
+  let body;
+  try { body = await req.json(); } catch { return json(400, { error: "bad json" }); }
+  if (body.mode === "credits") {
+    return json(200, { plan, allowance: allowance === Infinity ? null : allowance, used, creditsLeft });
+  }
+  if (creditsLeft !== null && creditsLeft <= 0) {
+    return json(429, { error: "out of credits", code: "no_credits", plan, creditsLeft: 0 });
   }
   // 3. build the prompt: system + first message (journal context)
   //    + last 6 turns (history truncation protects the token budget)
-  let body;
-  try {
-    body = await req.json();
-  } catch {
-    return json(400, { error: "bad json" });
-  }
   const incoming = Array.isArray(body.messages) ? body.messages : [];
   if (!incoming.length) return json(400, { error: "no messages" });
   const quick = body.modelTier === "quick";
   const weekly = body.mode === "weekly";
   const first = incoming[0];
-  const tail = incoming.slice(1).slice(-6);
+  const tail = incoming.slice(1).slice(-12);
+  // coach memory: profile the client saved, read back server-side
+  let memory = "";
+  try {
+    const prof = await rowsOf("coach_profile?select=profile&user_id=eq." + uid);
+    if (prof.length && prof[0].profile) {
+      memory = "\n\nCOACH MEMORY (this user's saved data profile — use it so every answer knows them; never invent beyond it): " +
+        JSON.stringify(prof[0].profile).slice(0, 3000);
+    }
+  } catch { /* memory is best-effort, chat still works */ }
   const messages = [
-    { role: "system", content: weekly ? WEEKLY_SYSTEM : SYSTEM },
+    { role: "system", content: (weekly ? WEEKLY_SYSTEM : SYSTEM) + memory },
     first,
     ...tail,
   ];
@@ -154,7 +172,10 @@ Deno.serve(async (req) => {
     res = null;
   }
   if (!res) return json(502, { error: "coach unavailable", detail: lastErr });
-  // 5. count this question (upsert on the (user_id, day) key)
+  // 5. count this credit only now that Groq accepted (error = no charge)
+  const mine = await fetch(rest + "?user_id=eq." + uid + "&day=eq." + today + "&select=count", { headers: svc });
+  const mrows = mine.ok ? await mine.json() : [];
+  const myCount = mrows.length ? mrows[0].count || 0 : 0;
   await fetch(rest, {
     method: "POST",
     headers: { ...svc, Prefer: "resolution=merge-duplicates" },
@@ -162,6 +183,8 @@ Deno.serve(async (req) => {
   });
   // 6. stream Groq's SSE straight through
   return new Response(res.body, {
-    headers: { ...CORS, "Content-Type": "text/event-stream", "Cache-Control": "no-cache" },
+    headers: { ...CORS, "Content-Type": "text/event-stream", "Cache-Control": "no-cache",
+      "X-Coach-Plan": plan,
+      "X-Credits-Left": creditsLeft === null ? "unlimited" : String(Math.max(0, creditsLeft - 1)) },
   });
 });
