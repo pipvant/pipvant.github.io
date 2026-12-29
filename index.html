@@ -4576,7 +4576,7 @@ setTimeout(function(){try{sbgLoad()}catch(e){}},2500);
    real trades, guardrail alerts, monthly layer. Real data only. */
 (function(){
 'use strict';
-var LS_CH='pv_ch',LS_WK='pv_cwk',LS_PF='pv_cprof',LS_AL='pv_calert',LS_MO='pv_cmo',LS_FM='pv_cfirm',LS_AN='pv_canchor',LS_FEV='pv_cfev';
+var LS_CH='pv_ch',LS_WK='pv_cwk',LS_PF='pv_cprof',LS_AL='pv_calert',LS_MO='pv_cmo',LS_FM='pv_cfirm',LS_AN='pv_canchor',LS_FEV='pv_cfev',LS_DELIV='pv_cdeliv',LS_NOTI='pv_cnoti',LS_CLEAR='pv_cclear';
 function J(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}}
 function W(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 function uid2(){return 'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,9)}
@@ -4602,30 +4602,105 @@ function cycleInfo(){
     nextWeekIn:wkN>=1?7-Math.floor((age%(7*D))/D):7-Math.floor(age/D),
     nextFirmIn:fmN>=1?14-Math.floor(((age-10*D)%(14*D))/D):10-Math.floor(age/D)};}
 
-/* ---------- persistent chat: local first, server when signed in ---------- */
-function cleanHist(h){return (h||[]).filter(function(m){return m&&(m.c||m.weekly)}).slice(-120).map(function(m){
+/* ---------- persistent chat: local first, server when signed in ----------
+   Order/dedupe fix (founder 2026-12-29): every message gets ONE stable
+   cid + ts assigned in place the first time it is seen — never re-minted
+   on save (that duplicated rows server-side and collapsed ordering).
+   Dedupe by cid and by scheduled key (wk), chronological stable sort. */
+function cidTs(cid){var m=/^c([0-9a-z]{8,})/.exec(String(cid||''));
+  if(!m)return 0;var t=parseInt(m[1].slice(0,9),36);
+  return t>1e12&&t<Date.now()+864e5?t:0;}
+function keySet(k){var v=J(k,{});return v&&typeof v==='object'?v:{};}
+function markKey(k,key){var s=keySet(k);if(s[key])return false;s[key]=Date.now();W(k,s);return true;}
+function hasKey(k,key){return !!keySet(k)[key];}
+function notifyOnce(key,mailTitle,mailText,note){
+  if(!markKey(LS_NOTI,key))return false;
+  try{var mb=J('pv_mb',[]),dup=Array.isArray(mb)&&mb.some(function(m){
+    return m.t===mailTitle&&m.x===mailText&&Date.now()-(m.ts||0)<7*864e5;});
+    if(!dup)mail(mailTitle,mailText);}catch(e){}
+  try{notify(note);}catch(e){}
+  try{renderUser()}catch(e){}
+  return true;}
+function normalizeHist(tab){
+  var h=CH[tab]||[],seenCid={},seenWk={},out=[];
+  var known=h.map(function(m){return m?(m.ts||cidTs(m.cid)||
+    (m.weekly&&m.weekly.generatedAt?new Date(m.weekly.generatedAt).getTime():0)):0;});
+  h.forEach(function(m,i){
+    if(!m||(!m.c&&!m.weekly&&!m.card&&!m.trade))return;
+    if(!m.cid)m.cid=m.wk?('wk-'+m.wk):uid2();
+    if(seenCid[m.cid])return;
+    if(m.wk&&m.weekly){if(seenWk[m.wk])return;seenWk[m.wk]=1;}
+    seenCid[m.cid]=1;
+    if(!m.ts){m.ts=known[i];
+      if(!m.ts){var prev=0,next=0,j;
+        for(j=i-1;j>=0;j--)if(known[j]){prev=known[j];break;}
+        for(j=i+1;j<h.length;j++)if(known[j]){next=known[j];break;}
+        m.ts=prev&&next?Math.floor((prev+next)/2):prev?prev+1:next?next-1:Date.now()-(h.length-i);}}
+    m._seq=i;
+    out.push(m);});
+  out.sort(function(a,b){return (a.ts-b.ts)||((a._seq||0)-(b._seq||0));});
+  out.forEach(function(m){delete m._seq;});
+  CH[tab]=out.slice(-160);return CH[tab];}
+function normalizeAll(){normalizeHist('coach');normalizeHist('fund');}
+function scrollLatest(){
+  function go(){try{var bd=document.getElementById('cbody');
+    if(bd&&typeof cpan!=='undefined'&&!cpan.hidden)bd.scrollTop=bd.scrollHeight;}catch(e){}}
+  try{requestAnimationFrame(go);}catch(e){go();}
+  setTimeout(go,120);setTimeout(go,450);}
+function cleanHist(h){return (h||[]).filter(function(m){return m&&(m.c||m.weekly||m.card||m.trade)}).slice(-160).map(function(m){
   return {r:m.r==='user'?'user':'ai',c:String(m.c||'').slice(0,4000),wk:m.wk||null,weekly:m.weekly||null,
-          card:m.card||null,cid:m.cid||uid2(),ts:m.ts||Date.now(),err:m.err?1:0};});}
-function saveLocal(){try{W(LS_CH,{coach:cleanHist(CH.coach),fund:cleanHist(CH.fund)})}catch(e){}}
+          card:m.card||null,trade:m.trade||null,cid:m.cid||null,ts:m.ts||0,err:m.err?1:0};});}
+function saveLocal(){try{normalizeAll();
+  W(LS_CH,{coach:cleanHist(CH.coach),fund:cleanHist(CH.fund)})}catch(e){}}
 function loadLocal(){var s=J(LS_CH,null);if(!s)return;
-  ['coach','fund'].forEach(function(t){if(Array.isArray(s[t])&&s[t].length&&!(CH[t]&&CH[t].length))CH[t]=cleanHist(s[t]);});}
+  ['coach','fund'].forEach(function(t){if(Array.isArray(s[t])&&s[t].length&&!(CH[t]&&CH[t].length))CH[t]=cleanHist(s[t]);});
+  normalizeAll();}
 var syncing=false,syncedIds={};
 function serverLoad(){
-  if(!authed()||syncing)return Promise.resolve(false);syncing=true;
-  return sbRest('GET','coach_messages?select=tab,role,content,kind,week_key,client_id,created_at&user_id=eq.'+SBID+'&order=created_at.asc&limit=200',null,true)
-  .then(function(res){syncing=false;if(!res.ok)return false;
-    (res.j||[]).forEach(function(row){syncedIds[row.client_id]=1;
+  if(!authed())return Promise.resolve(false);
+  if(syncing)return syncing;
+  syncing=sbRest('GET','coach_messages?select=tab,role,content,kind,week_key,client_id,created_at&user_id=eq.'+SBID+'&order=created_at.desc&limit=200',null,true)
+  .then(function(res){if(!res.ok)return false;
+    var cleared=J(LS_CLEAR,{});
+    (res.j||[]).slice().reverse().forEach(function(row){syncedIds[row.client_id]=1;
       var tab=row.tab==='fund'?'fund':'coach';
-      if(!CH[tab].some(function(m){return m.cid===row.client_id}))
-        CH[tab].push({r:row.role,c:row.content,wk:row.week_key||null,cid:row.client_id,ts:new Date(row.created_at).getTime()});});
-    ['coach','fund'].forEach(function(t){CH[t].sort(function(a,b){return (a.ts||0)-(b.ts||0)});CH[t]=cleanHist(CH[t]);});
-    saveLocal();return true;}).catch(function(){syncing=false;return false});}
+      var rts=cidTs(row.client_id)||new Date(row.created_at).getTime();
+      if(cleared[tab]&&rts<=cleared[tab])return;
+      if(CH[tab].some(function(m){return m.cid===row.client_id}))return;
+      var msg={r:row.role,c:row.content,wk:row.week_key||null,cid:row.client_id,
+        ts:cidTs(row.client_id)||new Date(row.created_at).getTime()};
+      if(row.kind==='card'){try{var cj=JSON.parse(row.content);
+        msg.c=cj.label||'';msg.card=cj.card||null;}catch(e){}}
+      CH[tab].push(msg);});
+    return sbRest('GET','coach_weekly?select=week_key,payload,created_at&user_id=eq.'+SBID+'&order=created_at.asc&limit=60',null,true)
+    .then(function(wres){
+      if(wres.ok)(wres.j||[]).forEach(function(row){
+        var p=row.payload||{},key=row.week_key;
+        markKey(LS_DELIV,key);
+        var gts=p.generatedAt?new Date(p.generatedAt).getTime():new Date(row.created_at).getTime();
+        if(cleared.coach&&gts<=cleared.coach)return;
+        if(p.kind==='monthly'){
+          if(!CH.coach.some(function(m){return m.cid==='mo-'+key.slice(3)}))
+            CH.coach.push({r:'ai',c:p.text||'',cid:'mo-'+key.slice(3),
+              ts:p.generatedAt?new Date(p.generatedAt).getTime():new Date(row.created_at).getTime()});
+          return;}
+        if(!CH.coach.some(function(m){return m.wk===key&&m.weekly}))
+          CH.coach.push({r:'ai',c:p.kind==='firm'?'Prop firm fit message':'Weekly coach message',
+            wk:key,weekly:p,cid:(p.kind==='firm'?'fm-':'wk-')+key,
+            ts:p.generatedAt?new Date(p.generatedAt).getTime():new Date(row.created_at).getTime()});});
+      normalizeAll();saveLocal();return true;});})
+  .catch(function(){return false})
+  .then(function(v){syncing=false;return v;});
+  return syncing;}
 function serverSave(){
   saveLocal();if(!authed())return Promise.resolve(false);
   var rows=[];
-  ['coach','fund'].forEach(function(tab){cleanHist(CH[tab]).forEach(function(m){
-    if(!m.cid)m.cid=uid2();if(syncedIds[m.cid]||m.weekly)return;
-    rows.push({user_id:SBID,tab:tab,role:m.r,content:m.c,kind:m.wk?'weekly':'chat',
+  ['coach','fund'].forEach(function(tab){CH[tab].forEach(function(m){
+    if(!m.cid||syncedIds[m.cid]||m.weekly)return;
+    if(m.card)rows.push({user_id:SBID,tab:tab,role:m.r,
+      content:JSON.stringify({label:m.c||'',card:m.card}).slice(0,8000),
+      kind:'card',week_key:null,client_id:m.cid});
+    else if(m.c)rows.push({user_id:SBID,tab:tab,role:m.r,content:m.c,kind:'chat',
                week_key:m.wk||null,client_id:m.cid});});});
   if(!rows.length)return Promise.resolve(true);
   return sbRest('POST','coach_messages',rows,true,{'Prefer':'resolution=ignore-duplicates,return=minimal'})
@@ -4845,23 +4920,35 @@ window.pvWeeklyHtml=function(m){if(m&&m.weekly&&m.weekly.kind==='firm')return fi
 
 var weeklyBusy=false;
 function weeklyCheck(){
-  if(weeklyBusy)return Promise.resolve(false);weeklyBusy=true;
-  var ci=cycleInfo();if(!ci.weekKey){weeklyBusy=false;return Promise.resolve(false);}
+  if(weeklyBusy)return weeklyBusy;
+  weeklyBusy=Promise.resolve(authed()?serverLoad():false).then(function(){return weeklyCheckInner();})
+    .then(function(v){weeklyBusy=false;return v;},function(){weeklyBusy=false;return false;});
+  return weeklyBusy;}
+function weeklyCheckInner(){
+  var ci=cycleInfo();if(!ci.weekKey)return Promise.resolve(false);
   var wk=ci.weekKey,saved=J(LS_WK,null);
   function deliver(payload,notifyUser){
-    var hist=CH.coach||[];
-    if(!hist.some(function(m){return m.wk===wk&&m.weekly}))
-      hist.push({r:'ai',c:'Weekly coach message',wk:wk,weekly:payload,cid:'wk-'+wk,ts:Date.now()});
+    var hist=CH.coach||[],already=hasKey(LS_DELIV,wk);
+    if(!hist.some(function(m){return m.wk===wk&&m.weekly})&&!already)
+      hist.push({r:'ai',c:'Weekly coach message',wk:wk,weekly:payload,cid:'wk-'+wk,
+        ts:payload.generatedAt?new Date(payload.generatedAt).getTime():Date.now()});
+    markKey(LS_DELIV,wk);
     W(LS_WK,{wk:wk,payload:payload,ts:Date.now()});saveLocal();
     if(authed())sbRest('POST','coach_weekly',[{user_id:SBID,week_key:wk,payload:payload}],true,
       {'Prefer':'resolution=ignore-duplicates,return=minimal'}).catch(function(){});
-    if(notifyUser){
-      try{mail('Your weekly coach message is ready','Open Coach to see what went well, your costliest mistake, and one rule for next week.');}catch(e){}
-      try{notify({icon:'✦',title:'Weekly coach message',text:'Your week, scored from your real trades.',actionLabel:'Open Coach',action:function(){openCoach()}});}catch(e){}
-      try{renderUser()}catch(e){}}
-    if(typeof cpan!=='undefined'&&!cpan.hidden&&CTAB==='coach')cRender();
-    weeklyBusy=false;return true;}
+    if(notifyUser)notifyOnce('wk-'+wk,'Your weekly coach message is ready',
+      'Open Coach to see what went well, your costliest mistake, and one rule for next week.',
+      {icon:'✦',title:'Weekly coach message',text:'Your week, scored from your real trades.',actionLabel:'Open Coach',action:function(){openCoach()}});
+    if(typeof cpan!=='undefined'&&!cpan.hidden&&CTAB==='coach'){cRender();scrollLatest();}
+    return true;}
+  var inHist=(CH.coach||[]).filter(function(m){return m.wk===wk&&m.weekly})[0];
+  if(inHist)return Promise.resolve(deliver(inHist.weekly,false));
   if(saved&&saved.wk===wk&&saved.payload)return Promise.resolve(deliver(saved.payload,false));
+  if(authed())return sbRest('GET','coach_weekly?select=payload&user_id=eq.'+SBID+'&week_key=eq.'+wk,null,true)
+    .then(function(res){
+      if(res.ok&&res.j&&res.j.length&&res.j[0].payload)return deliver(res.j[0].payload,false);
+      return deliver(weeklyPayload(),true);})
+    .catch(function(){return false;});
   return Promise.resolve(deliver(weeklyPayload(),true));}
 
 /* ---------- firm-fit message: separate, every 14 days from signup
@@ -4871,24 +4958,34 @@ var firmBusy=false;
 function firmPayload(key,reason){
   return {kind:'firm',key:key,reason:reason,generatedAt:new Date().toISOString(),
     firms:firmFit(trades()),profileTrades:trades().length};}
-function firmDeliver(key,reason){
+function firmDeliver(key,reason,existing){
   var hist=CH.coach||[];
-  if(hist.some(function(m){return m.wk===key&&m.weekly}))return false;
-  var payload=firmPayload(key,reason);
-  hist.push({r:'ai',c:'Prop firm fit message',wk:key,weekly:payload,cid:'fm-'+key,ts:Date.now()});
+  if(hist.some(function(m){return m.wk===key&&m.weekly})){markKey(LS_DELIV,key);return false;}
+  if(hasKey(LS_DELIV,key)&&!existing)return false;
+  var payload=existing||firmPayload(key,reason);
+  hist.push({r:'ai',c:'Prop firm fit message',wk:key,weekly:payload,cid:'fm-'+key,
+    ts:payload.generatedAt?new Date(payload.generatedAt).getTime():Date.now()});
+  markKey(LS_DELIV,key);
   W(LS_FM,{wk:key,payload:payload,ts:Date.now()});saveLocal();
-  if(authed())sbRest('POST','coach_weekly',[{user_id:SBID,week_key:key,payload:payload}],true,
+  if(authed()&&!existing)sbRest('POST','coach_weekly',[{user_id:SBID,week_key:key,payload:payload}],true,
     {'Prefer':'resolution=ignore-duplicates,return=minimal'}).catch(function(){});
-  try{mail('Firms that fit your trading','Your coach replayed your real trades against firm rules. Open Coach to see the ranking.');}catch(e){}
-  try{notify({icon:'✦',title:'Firms that fit your trading',text:'Ranked from your real trades, not ads.',actionLabel:'Open Coach',action:function(){openCoach()}});}catch(e){}
-  try{renderUser()}catch(e){}
-  if(typeof cpan!=='undefined'&&!cpan.hidden&&CTAB==='coach')cRender();
+  if(!existing)notifyOnce('fm-'+key,'Firms that fit your trading',
+    'Your coach replayed your real trades against firm rules. Open Coach to see the ranking.',
+    {icon:'✦',title:'Firms that fit your trading',text:'Ranked from your real trades, not ads.',actionLabel:'Open Coach',action:function(){openCoach()}});
+  if(typeof cpan!=='undefined'&&!cpan.hidden&&CTAB==='coach'){cRender();scrollLatest();}
   return true;}
 function firmCheck(){
-  if(firmBusy)return Promise.resolve(false);firmBusy=true;
-  function done(v){firmBusy=false;return v;}
+  if(firmBusy)return firmBusy;
+  firmBusy=Promise.resolve(authed()?serverLoad():false).then(function(){return firmCheckInner();})
+    .then(function(v){firmBusy=false;return v;},function(){firmBusy=false;return false;});
+  return firmBusy;}
+function firmCheckInner(){
+  function done(v){return v;}
   var ci=cycleInfo(),saved=J(LS_FM,null);
-  var dueKey=(ci.firmKey&&(!saved||saved.wk!==ci.firmKey))?ci.firmKey:null;
+  var inHist=ci.firmKey&&(CH.coach||[]).filter(function(m){return m.wk===ci.firmKey&&m.weekly})[0];
+  if(inHist){markKey(LS_DELIV,ci.firmKey);
+    W(LS_FM,{wk:ci.firmKey,payload:inHist.weekly,ts:Date.now()});saved=J(LS_FM,null);}
+  var dueKey=(ci.firmKey&&(!saved||saved.wk!==ci.firmKey)&&!hasKey(LS_DELIV,ci.firmKey))?ci.firmKey:null;
   /* event trigger from real account state */
   var evKey=null,evReason=null;
   try{var pace=(typeof challengePace==='function')?challengePace():null;
@@ -4901,12 +4998,19 @@ function firmCheck(){
           :'Payout profit is showing on '+ak;}}}catch(e){}
   var key=evKey||dueKey,reason=evReason||'Every 14 days from your signup';
   if(!key)return Promise.resolve(done(false));
-  if(!firmFit(trades())&&typeof ensureCatalogue==='function'){
-    try{ensureCatalogue()}catch(e){}
-    return new Promise(function(res){var t=0,iv=setInterval(function(){t++;
-      if((typeof F!=='undefined'&&F.length)||t>25){clearInterval(iv);
-        res(done(firmDeliver(key,reason)));}},200);});}
-  return Promise.resolve(done(firmDeliver(key,reason)));}
+  function go(){
+    if(!firmFit(trades())&&typeof ensureCatalogue==='function'){
+      try{ensureCatalogue()}catch(e){}
+      return new Promise(function(res){var t=0,iv=setInterval(function(){t++;
+        if((typeof F!=='undefined'&&F.length)||t>25){clearInterval(iv);
+          res(done(firmDeliver(key,reason)));}},200);});}
+    return Promise.resolve(done(firmDeliver(key,reason)));}
+  if(authed())return sbRest('GET','coach_weekly?select=payload&user_id=eq.'+SBID+'&week_key=eq.'+encodeURIComponent(key),null,true)
+    .then(function(res){
+      if(res.ok&&res.j&&res.j.length&&res.j[0].payload)
+        return done(firmDeliver(key,reason,res.j[0].payload));
+      return go();}).catch(function(){return false;});
+  return go();}
 
 /* ---------- guardrail alerts ---------- */
 function guardrails(){
@@ -4923,26 +5027,34 @@ function guardrails(){
     out.push({id:'revenge-'+today,title:'Coach guardrail',
       text:'After a loss you have sized up '+beh.revengeTrades+' times recently. Keep the next size at plan, or walk away.'});
   out.forEach(function(a){if(alerts[a.id])return;alerts[a.id]=Date.now();
-    try{mail(a.title,a.text)}catch(e){}
-    try{notify({icon:'◆',title:a.title,text:a.text,actionLabel:'Open Coach',action:function(){openCoach()}})}catch(e){}});
+    notifyOnce('gr-'+a.id,a.title,a.text,
+      {icon:'◆',title:a.title,text:a.text,actionLabel:'Open Coach',action:function(){openCoach()}});});
   W(LS_AL,alerts);try{renderUser()}catch(e){}
   return out;}
 
 /* ---------- monthly layer ---------- */
 function monthlyCheck(){
-  var mk=tk().slice(0,7),saved=J(LS_MO,null);
-  if(saved&&saved.mk===mk)return;
+  var mk=tk().slice(0,7),saved=J(LS_MO,null),key='MO-'+mk;
+  if(CH.coach.some(function(m){return m.cid==='mo-'+mk})){markKey(LS_DELIV,key);return;}
+  if(hasKey(LS_DELIV,key))return;
+  if(saved&&saved.mk===mk&&saved.text){
+    CH.coach.push({r:'ai',c:saved.text,cid:'mo-'+mk,ts:saved.ts||Date.now()});
+    markKey(LS_DELIV,key);saveLocal();return;}
   var tr=trades().filter(function(x){return (x.dt||'').slice(0,7)===mk});
   if(tr.length<10)return;
   var p=buildProfile(),a=sumTr(tr);
   var text='Monthly coach review: '+a.n+' trades, '+a.winRate+'% win rate, '+(a.r>=0?'+':'')+a.r+'R.'+
     (p.bySetup.length?' Strongest setup: '+p.bySetup[0].name+' ('+p.bySetup[0].avgR+'R avg).':'')+
     (p.discipline!=null?' Discipline score '+p.discipline+'.':'');
+  var payload={kind:'monthly',key:key,text:text,generatedAt:new Date().toISOString()};
   W(LS_MO,{mk:mk,text:text,ts:Date.now()});
-  CH.coach.push({r:'ai',c:text,cid:'mo-'+mk,ts:Date.now()});saveLocal();serverSave();
-  try{mail('Your monthly coach review is ready','Open Coach for your month in numbers.')}catch(e){}
-  try{notify({icon:'✦',title:'Monthly coach review',text:'Your month, scored from your real trades.',actionLabel:'Open Coach',action:function(){openCoach()}})}catch(e){}
-  try{renderUser()}catch(e){}}
+  CH.coach.push({r:'ai',c:text,cid:'mo-'+mk,ts:Date.now()});
+  markKey(LS_DELIV,key);saveLocal();
+  if(authed())sbRest('POST','coach_weekly',[{user_id:SBID,week_key:key,payload:payload}],true,
+    {'Prefer':'resolution=ignore-duplicates,return=minimal'}).catch(function(){});
+  notifyOnce('mo-'+mk,'Your monthly coach review is ready','Open Coach for your month in numbers.',
+    {icon:'✦',title:'Monthly coach review',text:'Your month, scored from your real trades.',actionLabel:'Open Coach',action:function(){openCoach()}});
+  if(typeof cpan!=='undefined'&&!cpan.hidden&&CTAB==='coach'){cRender();scrollLatest();}}
 
 /* ---------- coach data view / delete (menu) ---------- */
 function decorateMenu(){
@@ -4968,7 +5080,7 @@ function showData(){
   saveLocal();serverSave();cRender();}
 function deleteData(){
   CH.coach=[];CH.fund=[];
-  [LS_CH,LS_WK,LS_PF,LS_AL,LS_MO,LS_FM,LS_FEV,'pv_wr'].forEach(function(k){try{localStorage.removeItem(k)}catch(e){}});
+  [LS_CH,LS_WK,LS_PF,LS_AL,LS_MO,LS_FM,LS_FEV,LS_DELIV,LS_NOTI,LS_CLEAR,'pv_wr'].forEach(function(k){try{localStorage.removeItem(k)}catch(e){}});
   syncedIds={};
   var jobs=[serverDelete(null)];
   if(authed()){jobs.push(sbRest('DELETE','coach_profile?user_id=eq.'+SBID,null,true).catch(function(){}));
@@ -5043,7 +5155,7 @@ function showPace(){
 /* ---------- phase 3 (founder lifted the cut 2026-12-29 01:15) ---------- */
 function showCard(kind,data,label){
   CH.coach.push({r:'ai',c:label,card:{kind:kind,data:data},cid:uid2(),ts:Date.now()});
-  saveLocal();cRender();}
+  saveLocal();serverSave();cRender();scrollLatest();}
 function sessionBrief(){
   var tr=trades(),p=buildProfile(),pace=challengePace();
   var today=tk(),td=tr.filter(function(x){return x.dt===today});
@@ -5128,10 +5240,11 @@ document.addEventListener('click',function(e){
 loadLocal();
 try{new MutationObserver(function(){decorateMenu()}).observe(document.body,{childList:true,subtree:true})}catch(e){}
 var _open=openCoach;
-openCoach=function(){_open();decorateMenu();
-  serverLoad().then(function(changed){if(changed&&!cpan.hidden)cRender();
+openCoach=function(){normalizeAll();_open();decorateMenu();scrollLatest();
+  serverLoad().then(function(changed){if(changed&&!cpan.hidden){cRender();scrollLatest();}
     return saveProfile();}).then(function(){return weeklyCheck();}).then(function(){return firmCheck();})
-    .then(function(){guardrails();monthlyCheck();saveLocal();serverSave();});};
+    .then(function(){guardrails();monthlyCheck();saveLocal();serverSave();
+      if(!cpan.hidden)scrollLatest();});};
 var _send=cSend;
 cSend=function(text){return Promise.resolve(_send(text)).then(function(){
   saveLocal();serverSave();saveProfile();guardrails();});};
@@ -5152,11 +5265,12 @@ document.addEventListener('click',function(e){
   if(t.dataset.c==='pvcost'){var m5=document.getElementById('cmenu');if(m5)m5.hidden=true;showCard('cost',mistakeCost(),'Cost of my mistakes');}
   if(t.dataset.c==='pvplan'){var m6=document.getElementById('cmenu');if(m6)m6.hidden=true;showCard('plan',null,'Check a trade plan');}
   if(t.dataset.c==='clear'){var tab=(typeof CTAB!=='undefined')?CTAB:'coach';
-    setTimeout(function(){saveLocal();serverDelete(tab);},0);}});
+    var cl=J(LS_CLEAR,{});cl[tab]=Date.now();W(LS_CLEAR,cl);
+    setTimeout(function(){CH[tab]=[];saveLocal();serverDelete(tab);},0);}});
 if(authed()){serverLoad().then(function(){saveProfile();weeklyCheck();firmCheck();guardrails();});}
 window.PVCoachData={profile:buildProfile,weekly:weeklyCheck,firm:firmCheck,cycles:cycleInfo,guardrails:guardrails,
   pace:challengePace,showPace:showPace,
-  save:serverSave,load:serverLoad,firmFit:function(){return firmFit(trades())}};
+  save:serverSave,load:serverLoad,normalize:normalizeAll,scrollLatest:scrollLatest,firmFit:function(){return firmFit(trades())}};
 })();
 
 </script>
