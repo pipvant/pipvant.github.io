@@ -1,6 +1,15 @@
 {
-  "updated": "2026-12-31T06:25:39.387227+00:00",
+  "updated": "2026-12-31T07:11:36.362905+00:00",
   "changes": [
+    {
+      "date": "2026-12-31",
+      "firm": "The5ers",
+      "field": "price (100000 (High Stakes Classic))",
+      "old": "455.0",
+      "new": "495.0",
+      "source": "https://the5ers.com/high-stakes/",
+      "kind": "price"
+    },
     {
       "date": "2026-12-28",
       "firm": "BrightFunded",
@@ -2691,15 +2700,6 @@
       "new": "90",
       "source": "https://toponefutures.com/",
       "kind": "rule"
-    },
-    {
-      "date": "2026-10-31",
-      "firm": "Top One Futures",
-      "field": "plan added (150000 (Elite Daily))",
-      "old": "",
-      "new": "549.0",
-      "source": "https://toponefutures.com/",
-      "kind": "other"
     }
   ]
 }
