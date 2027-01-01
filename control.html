@@ -704,7 +704,30 @@ aside .sbuser{justify-content:flex-start!important;text-align:left!important}
 aside .nb button{flex-direction:row!important;align-items:center!important;justify-content:flex-start!important}
 aside .logo{flex-direction:row!important;align-items:center!important}
 aside .sbuser{flex-direction:row!important;align-items:center!important}
-aside .nb{width:100%}aside .nb button{width:100%!important}aside .logo{width:100%}.orb{background-image:url(assets/logo.webp)!important;background-size:cover!important;background-position:center!important}aside{direction:ltr!important}aside .nb button{direction:ltr!important;justify-content:flex-start!important;padding:7px 10px!important;gap:9px!important}aside .nb svg{margin:0!important;flex:none!important}aside .logo{direction:ltr!important;justify-content:flex-start!important;padding:2px 8px 16px!important}aside .logo{gap:10px!important}aside .logo .orb{margin:0!important;flex:none!important}aside .logo>span:last-child{margin:0!important}</style>
+aside .nb{width:100%}aside .nb button{width:100%!important}aside .logo{width:100%}.orb{background-image:url(assets/logo.webp)!important;background-size:cover!important;background-position:center!important}aside{direction:ltr!important}aside .nb button{direction:ltr!important;justify-content:flex-start!important;padding:7px 10px!important;gap:9px!important}aside .nb svg{margin:0!important;flex:none!important}aside .logo{direction:ltr!important;justify-content:flex-start!important;padding:2px 8px 16px!important}aside .logo{gap:10px!important}aside .logo .orb{margin:0!important;flex:none!important}aside .logo>span:last-child{margin:0!important}
+/* Control v6 phone-first premium (Gemini traits, real data/assets) */
+@media(max-width:900px){
+ main{padding:0 14px 96px}
+ .top{gap:8px;padding:10px 14px}
+ .top h1{font-size:16px}
+ .note{font-size:12px;padding:7px 10px;margin-bottom:12px}
+ .phero{padding-bottom:14px!important;margin-bottom:14px!important}
+ .phero h2{font-size:24px!important}
+ .pstats{display:grid;grid-template-columns:1fr 1fr;border-radius:12px}
+ .pstat{padding:12px 14px;border-right:1px solid var(--ln)}
+ .pstat:nth-child(2n){border-right:0}
+ .pstat b{font-size:21px}
+ .card,.v4card{border-radius:12px;padding:14px}
+ .v4grid{gap:10px}
+ .k b,.big{font-size:23px}
+ .chart{height:150px}
+ .btn{min-height:36px}
+ input,select,textarea{min-height:40px;font-size:14px}
+ .tabs{padding:5px 6px calc(5px + env(safe-area-inset-bottom))}
+ .tabs button{min-height:52px;font-size:10.5px;font-weight:650}
+ table{font-size:12.5px}
+}
+</style>
 </head>
 <body class="locked">
 <div id="gate"><div class="gc"><div class="logo"><span class="orb"></span>Pipvant Control</div>
@@ -1674,7 +1697,7 @@ function sbgWire(){
 
 
 /* Control v3 page heroes — real data, every section */
-var PGVER="CONTROL v5 · 2027-01-01";
+var PGVER="CONTROL v6 · 2027-01-01";
 function pgStats(id){
  var u=S.users||[],g=S.grants||[],m=S.msgs||[],p=S.promos||[],f=S.firms||[],a=S.audit||[],t=S.team||[],bg=S.sharebg||[],rn=S.renders||[],nt=S.notifs||[];
  var act=g.filter(function(x){return x.st==="active"}).length,paid=(S.crypto||[]).filter(function(o){return o.status==="paid"});
@@ -1691,7 +1714,7 @@ function pgStats(id){
  firms:[["Firms",f.length],["Visible",f.filter(function(x){return x.on}).length],["Featured",f.filter(function(x){return x.ft}).length],["Firm codes",(S.fcodes||[]).filter(function(x){return x.on}).length]],
  flags:[["Features on",Object.keys(S.flags||{}).filter(function(k){return S.flags[k]}).length],["Features",Object.keys(S.flags||{}).length],["Banner",S.bn&&S.bn.on?"On":"Off"],["Health",S.health?S.health.ok+"/"+S.health.total:"—"]],
  audit:[["Actions logged",a.length],["Team members",t.length],["Active grants",act],["2FA",mfaTxt()[1]]],
- settings:[["2FA",mfaTxt()[1]],["Team",t.length],["Health",S.health?S.health.ok+"/"+S.health.total:"—"],["Version","v5"]],
+ settings:[["2FA",mfaTxt()[1]],["Team",t.length],["Health",S.health?S.health.ok+"/"+S.health.total:"—"],["Version","v6"]],
  team:[["Members",t.length],["Active",t.filter(function(x){return x.is_active!==false}).length],["Registered users",u.length],["Actions logged",a.length]],
  sharebg:[["Backgrounds",bg.length],["Published",bg.filter(function(x){return x.status==="published"}).length],["Render jobs",rn.length],["Failed renders",rn.filter(function(x){return x.status==="failed"}).length]]
  };
@@ -1757,7 +1780,7 @@ function v4panel(id){
   return v4card("Security timeline","severity-filtered audit log",'<div class="v4chips">'+["All","High","Medium","Info"].map(function(x){return '<button class="v4chip'+(V4.af===x?" on":"")+'" data-v4af="'+x+'">'+x+'</button>'}).join("")+'</div>'+v4rows(fa.slice(0,8).map(function(x){return '<div class="v4row"><span><b>'+es(x.action||"action")+'</b><small>'+es(x.target_type||"")+' · '+v4age(x.created_at)+' ago</small></span>'+v4pill(sev(x),sev(x)==="High"?"red":sev(x)==="Medium"?"amber":"blue")+'</div>'})))
   +v4card("Export","download the loaded audit log",'<button class="v4row" data-v4export="audit"><span>Audit log JSON</span><b>'+a.length+' rows</b></button>')}
  if(id==="settings"){var mf=mfaTxt();
-  return v4card("Security posture","session & verification",'<div class="v4row"><span>Two-step verification</span>'+v4pill(mf[1],mf[0]==="ok"?"green":"amber")+'</div><div class="v4row"><span>Role</span><b>'+(ISF?"Founder":"Team")+'</b></div><div class="v4row"><span>Data health</span><b>'+(S.health?S.health.ok+"/"+S.health.total:"—")+'</b></div><div class="v4row"><span>Missing sources</span><b>'+((S.health.missing||[]).join(", ")||"None")+'</b></div><div class="v4row"><span>Dashboard</span>'+v4pill("CONTROL v5","blue")+'</div>')
+  return v4card("Security posture","session & verification",'<div class="v4row"><span>Two-step verification</span>'+v4pill(mf[1],mf[0]==="ok"?"green":"amber")+'</div><div class="v4row"><span>Role</span><b>'+(ISF?"Founder":"Team")+'</b></div><div class="v4row"><span>Data health</span><b>'+(S.health?S.health.ok+"/"+S.health.total:"—")+'</b></div><div class="v4row"><span>Missing sources</span><b>'+((S.health.missing||[]).join(", ")||"None")+'</b></div><div class="v4row"><span>Dashboard</span>'+v4pill("CONTROL v6","blue")+'</div>')
   +v4card("Workspace export","real snapshot, no secrets",'<button class="v4row" data-v4export="workspace"><span>Export workspace JSON</span><small>Users, promos, firms, audit counts</small></button>')}
  if(id==="team"){var caps=["view","inbox","users","promos","notifs","plans","firms","flags","audit","settings","sharebg"];
   return v4card("Permissions matrix","capabilities per member, real records",t.length?'<div class="v4mx"><table><thead><tr><th>Member</th>'+caps.map(function(c){return '<th>'+c+'</th>'}).join("")+'</tr></thead><tbody>'+t.map(function(x){var pr=x.permissions||x.perms||{};return '<tr><td><b>'+es(x.email||x.name||"Member")+'</b></td>'+caps.map(function(c){return '<td>'+(pr[c]?"●":"—")+'</td>'}).join("")+'</tr>'}).join("")+'</tbody></table></div>':'<div class="em">No team members yet — add one below and the matrix fills in.</div>')
