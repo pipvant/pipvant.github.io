@@ -557,6 +557,30 @@ input,select,textarea{max-width:100%;box-sizing:border-box}
 .card .top{position:static;margin:0;padding:0;background:none;backdrop-filter:none;border:0;box-shadow:none;border-radius:0}
 html,body{overflow-x:clip}
 @media(max-width:640px){.top{gap:8px}.top h1{flex:1 1 55%}#cp{order:5;flex:1 1 100%;justify-content:center}.bell{flex:none}}
+
+/* Control v4 Gemini panels */
+.v4grid{width:100%;grid-column:1/-1;box-sizing:border-box;display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px;margin:14px 0}
+.v4card{background:var(--card,#fff);border:1px solid var(--hair,#dbe4f2);border-radius:16px;padding:16px;box-shadow:0 10px 28px rgba(10,20,45,.07);min-width:0}
+.v4hd{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-bottom:10px}
+.v4hd b{font-size:15px;letter-spacing:-.01em}.v4hd small{color:var(--mut,#5a6b89);font-size:11px;text-align:right}
+.v4row{display:flex;width:100%;justify-content:space-between;align-items:center;gap:12px;padding:9px 10px;border:1px solid var(--hair,#e2e8f0);border-radius:11px;background:transparent;color:inherit;font:inherit;text-align:left;margin:6px 0;box-sizing:border-box}
+button.v4row{cursor:pointer}button.v4row:hover{border-color:#93c5fd;background:rgba(59,130,246,.06)}
+.v4row small{display:block;color:var(--mut,#5a6b89);font-size:11px;margin-top:2px}
+.v4pill{font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:99px;background:#eef2f7;color:#475569;white-space:nowrap;text-transform:capitalize}
+.v4pill.green{background:#ecfdf5;color:#047857}.v4pill.amber{background:#fffbeb;color:#b45309}.v4pill.red{background:#fef2f2;color:#b91c1c}.v4pill.blue{background:#eff6ff;color:#1d4ed8}.v4pill.purple{background:#f5f3ff;color:#6d28d9}
+.v4chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:8px}
+.v4chip{border:1px solid var(--hair,#dbe4f2);background:transparent;color:inherit;border-radius:99px;padding:6px 12px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.v4chip.on{background:#2563eb;border-color:#2563eb;color:#fff}
+.v4bar{height:9px;border-radius:99px;background:rgba(100,116,139,.16);overflow:hidden;flex:1}
+.v4bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#2563eb,#38bdf8)}
+.v4fn{display:grid;grid-template-columns:92px 1fr 42px 74px;gap:9px;align-items:center;padding:7px 0;font-size:12.5px}
+.v4fn small{color:var(--mut,#5a6b89);text-align:right}
+.v4promo{padding:8px 0;border-bottom:1px solid var(--hair,#eef2f7)}.v4promo .v4row{border:0;padding:4px 0;margin:0}
+.v4mono{font-family:ui-monospace,monospace;color:#2563eb;letter-spacing:.04em}
+.v4phone{margin-top:12px;border:1px solid #bfdbfe;background:linear-gradient(160deg,rgba(219,234,254,.65),rgba(255,255,255,.4));border-radius:18px;padding:16px;display:grid;gap:5px}
+.v4phone small{color:#2563eb;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:10px}
+.v4mx{overflow-x:auto}.v4mx table{border-collapse:collapse;font-size:11.5px;min-width:560px}.v4mx th,.v4mx td{padding:7px 8px;border-bottom:1px solid var(--hair,#eef2f7);text-align:center}.v4mx th:first-child,.v4mx td:first-child{text-align:left}
+@media(max-width:640px){.v4grid{grid-template-columns:1fr}.v4fn{grid-template-columns:78px 1fr 36px 62px}}
 </style>
 </head>
 <body class="locked">
@@ -1276,7 +1300,7 @@ if(e.target.id==="mfa-verify"){var code=$("#mfacode").value.trim();if(!/^\d{6}$/
 mfaChallengeVerify(MFAST.id,code).then(function(j){AUTH={access_token:j.access_token,refresh_token:j.refresh_token,expires_at:Date.now()+j.expires_in*1000,login_at:AUTH.login_at||Date.now(),user:j.user||AUTH.user};saveAuth();MFAST={id:null,secret:null,qr:null};MFASTATE=null;audit("mfa_enroll","control",null,{});to("Two-step verification enabled");mfaUi()}).catch(function(err){to(/mismatch/i.test(err.message)?"Try again.":(/invalid|code/i.test(err.message)?"Wrong code.":err.message))});return}
 if(e.target.id==="mfa-cancel"){var fid=MFAST.id;MFAST={id:null,secret:null,qr:null};MFASTATE=null;fetch(SB_AUTH+"/factors/"+fid,{method:"DELETE",headers:{apikey:SB_KEY,Authorization:"Bearer "+AUTH.access_token}}).then(function(){mfaUi()}).catch(function(){mfaUi()});return}
 if(e.target.id==="mfa-off"){if(!confirm("Turn off two-step verification?"))return;mfaList().then(function(list){var f=list.filter(function(x){return x.factor_type==="totp"})[0];if(!f)return;return fetch(SB_AUTH+"/factors/"+f.id,{method:"DELETE",headers:{apikey:SB_KEY,Authorization:"Bearer "+AUTH.access_token}})}).then(function(){MFASTATE=null;audit("mfa_disable","control",null,{});to("Disabled");mfaUi()}).catch(function(err){to("Failed to turn off: "+err.message)})}});
-function all(){if(!sectOK(cur)){var f0=Object.keys(N).filter(sectOK)[0];if(f0){cur=f0;document.querySelectorAll(".view").forEach(function(e){e.classList.toggle("show",e.id===cur)});$("#ti").textContent=N[cur]}}ov();br();pr();fc();nt();mk();ib();pl();fm();fg();us();fn();gr();au();ss();tm();sbg();sbgWire();renders();rendersWire();mfaUi();nav();pgHeroes()}
+function all(){if(!sectOK(cur)){var f0=Object.keys(N).filter(sectOK)[0];if(f0){cur=f0;document.querySelectorAll(".view").forEach(function(e){e.classList.toggle("show",e.id===cur)});$("#ti").textContent=N[cur]}}ov();br();pr();fc();nt();mk();ib();pl();fm();fg();us();fn();gr();au();ss();tm();sbg();sbgWire();renders();rendersWire();mfaUi();nav();pgHeroes();v4()}
 $("#ti").textContent=N.overview;applyTheme();setLang(S.set.lang,true);
 (function(){var a=lg("pv_ctrl_auth",null);if(!a||!a.user){gateShow("login");return}AUTH=a;if(AUTH.login_at&&Date.now()-AUTH.login_at>43200000){clearAuth();gateShow("login");return}if(AUTH.expires_at&&Date.now()>AUTH.expires_at-60000){doRefresh().then(afterLogin).catch(function(){clearAuth();gateShow("login")})}else afterLogin()})();
 function sbgEsc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
@@ -1527,7 +1551,7 @@ function sbgWire(){
 
 
 /* Control v3 page heroes — real data, every section */
-var PGVER="CONTROL v3 · 2027-01-01";
+var PGVER="CONTROL v4 · 2027-01-01";
 function pgStats(id){
  var u=S.users||[],g=S.grants||[],m=S.msgs||[],p=S.promos||[],f=S.firms||[],a=S.audit||[],t=S.team||[],bg=S.sharebg||[],rn=S.renders||[],nt=S.notifs||[];
  var act=g.filter(function(x){return x.st==="active"}).length,paid=(S.crypto||[]).filter(function(o){return o.status==="paid"});
@@ -1544,7 +1568,7 @@ function pgStats(id){
  firms:[["Firms",f.length],["Visible",f.filter(function(x){return x.on}).length],["Featured",f.filter(function(x){return x.ft}).length],["Firm codes",(S.fcodes||[]).filter(function(x){return x.on}).length]],
  flags:[["Features on",Object.keys(S.flags||{}).filter(function(k){return S.flags[k]}).length],["Features",Object.keys(S.flags||{}).length],["Banner",S.bn&&S.bn.on?"On":"Off"],["Health",S.health?S.health.ok+"/"+S.health.total:"—"]],
  audit:[["Actions logged",a.length],["Team members",t.length],["Active grants",act],["2FA",mfaTxt()[1]]],
- settings:[["2FA",mfaTxt()[1]],["Team",t.length],["Health",S.health?S.health.ok+"/"+S.health.total:"—"],["Version","v3"]],
+ settings:[["2FA",mfaTxt()[1]],["Team",t.length],["Health",S.health?S.health.ok+"/"+S.health.total:"—"],["Version","v4"]],
  team:[["Members",t.length],["Active",t.filter(function(x){return x.is_active!==false}).length],["Registered users",u.length],["Actions logged",a.length]],
  sharebg:[["Backgrounds",bg.length],["Published",bg.filter(function(x){return x.status==="published"}).length],["Render jobs",rn.length],["Failed renders",rn.filter(function(x){return x.status==="failed"}).length]]
  };
@@ -1559,7 +1583,85 @@ function pgHeroes(){
   h.innerHTML='<span class="ver">'+PGVER+'</span><div class="pk">Pipvant Control</div><h2>'+es(N[id])+'</h2><p>'+es(PGSUB[id]||"")+'</p><div class="pstats">'+pgStats(id).map(function(s){return '<div class="pstat"><small>'+es(s[0])+'</small><b>'+es(s[1]==null?"—":s[1])+'</b></div>'}).join("")+'</div>';
  });
 }
-pgHeroes();
+/* ===== Control v4 — Gemini 13-page command center, real data only ===== */
+var V4={uf:"All",af:"All",rules:lg("pv_v4_rules",{urgent:true,render:true,expiry:true,health:true})};
+function v4age(d){if(!d)return"—";var h=(Date.now()-new Date(d))/36e5;if(h<1)return Math.max(1,Math.round(h*60))+"m";if(h<48)return Math.round(h)+"h";return Math.round(h/24)+"d"}
+function v4pill(t,c){return '<span class="v4pill '+(c||"")+'">'+es(t)+'</span>'}
+function v4card(t,sub,body){return '<div class="v4card"><div class="v4hd"><b>'+es(t)+'</b><small>'+es(sub||"")+'</small></div>'+body+'</div>'}
+function v4rows(a){return a.length?a.join(""):'<div class="em">Nothing here yet — real data will appear automatically.</div>'}
+function v4alerts(){var a=[],m=S.msgs||[],rn=S.renders||[],p=S.promos||[],g=S.grants||[];
+ if(V4.rules.urgent)m.filter(function(x){return x.st!=="done"&&(x.pri==="urgent"||x.pri==="high")}).slice(0,3).forEach(function(x){a.push(["High",x.t||"Urgent support","inbox",v4age(x.c)+" waiting"])});
+ if(V4.rules.render)rn.filter(function(x){return x.status==="failed"}).slice(0,2).forEach(function(x){a.push(["High","Render failed","sharebg",v4age(x.created_at)+" ago"])});
+ if(V4.rules.expiry){p.filter(function(x){return ps(x)==="on"&&x.exp&&x.exp<=ad(7)}).slice(0,2).forEach(function(x){a.push(["Medium","Promo "+x.code+" expires soon","promos",String(x.exp).slice(0,10)])});
+ g.filter(function(x){return x.st==="active"&&x.exp&&String(x.exp).slice(0,10)<=ad(7)&&String(x.exp).slice(0,10)>=ad(0)}).slice(0,2).forEach(function(x){a.push(["Medium","Grant expiring: "+x.who,"users",String(x.exp).slice(0,10)])})}
+ if(V4.rules.health&&(S.health.missing||[]).length)a.push(["Medium","Data sources missing: "+S.health.missing.join(", "),"settings",S.health.ok+"/"+S.health.total+" healthy"]);
+ return a}
+function v4panel(id){
+ var u=S.users||[],g=S.grants||[],m=S.msgs||[],p=S.promos||[],f=S.firms||[],a=S.audit||[],t=S.team||[],bg=S.sharebg||[],rn=S.renders||[],nt=S.notifs||[],fc=S.fcodes||[];
+ var paid=(S.crypto||[]).filter(function(o){return o.status==="paid"}),pend=(S.crypto||[]).filter(function(o){return o.status==="pending"});
+ var mix=function(pl){return u.filter(function(x){return x.plan===pl}).length};
+ if(id==="overview"){var al=v4alerts();
+  return v4card("Severity alert feed","rules below · real queues",v4rows(al.map(function(x){return '<button class="v4row" data-v4go="'+x[2]+'"><span>'+v4pill(x[0],x[0]==="High"?"red":"amber")+' <b>'+es(x[1])+'</b></span><small>'+es(x[3])+'</small></button>'})))
+  +v4card("Alert rules","saved on this device",[["urgent","Urgent / high support"],["render","Failed renders"],["expiry","Promo & grant expiry ≤ 7d"],["health","Missing data sources"]].map(function(r){return '<label class="v4row"><span>'+r[1]+'</span><input type="checkbox" data-v4rule="'+r[0]+'"'+(V4.rules[r[0]]?" checked":"")+'></label>'}).join(""))
+  +v4card("Operations queue","one tap to the work",[["Support open",m.filter(function(x){return x.st!=="done"}).length,"inbox"],["Pending crypto",pend.length,"plans"],["Failed renders",rn.filter(function(x){return x.status==="failed"}).length,"sharebg"],["Active promos",p.filter(function(x){return ps(x)==="on"}).length,"promos"]].map(function(r){return '<button class="v4row" data-v4go="'+r[2]+'"><span>'+r[0]+'</span><b>'+r[1]+'</b></button>'}).join(""))}
+ if(id==="inbox"){var open=m.filter(function(x){return x.st!=="done"}).slice().sort(function(x,y){return new Date(x.c)-new Date(y.c)});
+  return v4card("SLA queue — oldest first","target: first reply < 2h",v4rows(open.slice(0,6).map(function(x){var age=(Date.now()-new Date(x.c))/36e5;return '<div class="v4row"><span><b>'+es(x.from)+'</b><small>'+es(x.t||"")+'</small></span>'+v4pill(v4age(x.c),age>2?"red":age>1?"amber":"green")+'</div>'})))
+  +v4card("Reply templates","tap to copy, paste in thread",[["Welcome","Welcome to PIPVANT — tell me what you are trying to do and I will walk you through it."],["Payment help","Your payment is being verified. Send me the order time and asset and I will check it now."],["Coach credits","Coach credits reset monthly on your plan cycle. Your current balance is shown inside the Coach."],["Firm rules","Firm rules were refreshed from the official source — check the firm page for the latest version."]].map(function(x){return '<button class="v4row" data-v4copy="'+es(x[1])+'"><span><b>'+x[0]+'</b><small>'+es(x[1])+'</small></span><small>Copy</small></button>'}).join(""))}
+ if(id==="users"){var fu=u.filter(function(x){return V4.uf==="All"||x.plan===V4.uf.toLowerCase()});
+  return v4card("Traders directory filters","plan segments · real counts",'<div class="v4chips">'+["All","Free","Pro","Elite"].map(function(x){return '<button class="v4chip'+(V4.uf===x?" on":"")+'" data-v4uf="'+x+'">'+x+' '+(x==="All"?u.length:mix(x.toLowerCase()))+'</button>'}).join("")+'</div>'+v4rows(fu.slice(0,6).map(function(x){return '<div class="v4row"><span><b>'+es(x.name||"Trader")+'</b><small>'+x.tr+' trades · joined '+v4age(x.created)+' ago'+(x.ban?" · banned":"")+(x.test?" · test":"")+'</small></span>'+v4pill(x.plan,x.plan==="elite"?"purple":x.plan==="pro"?"blue":"")+'</div>'})))
+  +v4card("Grant expiry queue","active grants ending ≤ 30d",v4rows(g.filter(function(x){return x.st==="active"&&x.exp&&String(x.exp).slice(0,10)<=ad(30)}).slice(0,6).map(function(x){return '<div class="v4row"><span><b>'+es(x.who)+'</b><small>'+es(x.why||"")+'</small></span>'+v4pill(String(x.exp).slice(0,10),"amber")+'</div>'})))
+  +v4card("Access operations","lifetime vs timed",'<div class="v4row"><span>Active grants</span><b>'+g.filter(function(x){return x.st==="active"}).length+'</b></div><div class="v4row"><span>Lifetime</span><b>'+g.filter(function(x){return x.st==="active"&&!x.exp}).length+'</b></div><div class="v4row"><span>Gift codes unused</span><b>'+(S.gcodes||[]).filter(function(x){return !x.used}).length+'</b></div>')}
+ if(id==="funnel"){var F=S.fun||[],top=F[0]&&F[0][1];
+  return v4card("Conversion diagnostics","stage-to-stage, real funnel",v4rows(F.map(function(x,i){var pv=i&&x[1]!=null&&F[i-1][1]?Math.round(x[1]/F[i-1][1]*100)+"% of prev":"start";var w=x[1]!=null&&top?Math.max(2,Math.round(x[1]/top*100)):0;return '<div class="v4fn"><span>'+es(x[0])+'</span><span class="v4bar"><i style="width:'+w+'%"></i></span><b>'+(x[1]==null?"—":x[1])+'</b><small>'+pv+'</small></div>'})))
+  +v4card("What to fix next","derived from the drop",'<div class="v4row"><span>Visitors tracked</span><b>'+(top==null?"—":top)+'</b></div><div class="v4row"><span>Paid subscribers</span><b>'+(mix("pro")+mix("elite"))+'</b></div><button class="v4row" data-v4go="promos"><span>Open campaign studio</span><small>Promo →</small></button>')}
+ if(id==="promos"){
+  return v4card("Campaign performance","redemption progress, real codes",v4rows(p.slice(0,6).map(function(x){var pct=x.limit?Math.min(100,Math.round((x.used||0)/x.limit*100)):0;return '<div class="v4promo"><div class="v4row"><span><b class="v4mono">'+es(x.code)+'</b><small>'+es(x.plan||"")+(x.exp?" · expires "+String(x.exp).slice(0,10):"")+'</small></span>'+v4pill(ps(x),ps(x)==="on"?"green":"")+'</div><div class="v4bar"><i style="width:'+pct+'%"></i></div><small>'+(x.used||0)+(x.limit?" / "+x.limit+" used":" used")+'</small></div>'})))
+  +v4card("Firm-code freshness","official offers shown to users",'<div class="v4row"><span>Active firm codes</span><b>'+fc.filter(function(x){return x.on}).length+'</b></div><div class="v4row"><span>Expiring ≤ 7d</span><b>'+fc.filter(function(x){return x.on&&x.exp&&String(x.exp).slice(0,10)<=ad(7)}).length+'</b></div>')}
+ if(id==="notifs"){
+  return v4card("Audience preview","who receives the next broadcast",[["All users",u.length],["Free",mix("free")],["Pro + Elite",mix("pro")+mix("elite")]].map(function(r){return '<div class="v4row"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>'}).join("")+'<div class="v4phone"><small>PIPVANT</small><b id="v4pvT">Broadcast title</b><span id="v4pvM">Your message preview updates as you type below.</span></div>')
+  +v4card("Broadcast history","latest sent",v4rows(nt.slice(0,5).map(function(x){return '<div class="v4row"><span><b>'+es(x.t||"")+'</b><small>'+es(x.a||"")+' · '+es(x.d||"")+'</small></span></div>'})))}
+ if(id==="plans"){var rev=paid.reduce(function(s,o){return s+(+o.price_usd||0)},0);
+  return v4card("Revenue operations","crypto orders, real totals",'<div class="v4row"><span>Paid revenue</span><b>$'+rev.toFixed(2)+'</b></div><div class="v4row"><span>Paid orders</span><b>'+paid.length+'</b></div><div class="v4row"><span>Pending orders</span><b>'+pend.length+'</b></div><div class="v4row"><span>Pending value</span><b>$'+pend.reduce(function(s,o){return s+(+o.price_usd||0)},0).toFixed(2)+'</b></div>')
+  +v4card("Plan mix","registered users by plan",[["Free","free"],["Pro","pro"],["Elite","elite"]].map(function(r){var n=mix(r[1]),pct=u.length?Math.round(n/u.length*100):0;return '<div class="v4fn"><span>'+r[0]+'</span><span class="v4bar"><i style="width:'+pct+'%"></i></span><b>'+n+'</b><small>'+pct+'%</small></div>'}).join(""))}
+ if(id==="firms"){
+  return v4card("Data trust center","directory visibility & freshness",'<div class="v4row"><span>Firms in directory</span><b>'+f.length+'</b></div><div class="v4row"><span>Visible to users</span><b>'+f.filter(function(x){return x.on}).length+'</b></div><div class="v4row"><span>Featured</span><b>'+f.filter(function(x){return x.ft}).length+'</b></div><div class="v4row"><span>Hidden</span><b>'+f.filter(function(x){return !x.on}).length+'</b></div><div class="v4row"><span>Active firm codes</span><b>'+fc.filter(function(x){return x.on}).length+'</b></div>')
+  +v4card("Featured firms","shown first to users",v4rows(f.filter(function(x){return x.ft}).slice(0,8).map(function(x){return '<div class="v4row"><span><b>'+es(x.n)+'</b></span>'+v4pill(x.on?"Visible":"Hidden",x.on?"green":"amber")+'</div>'})))}
+ if(id==="flags"){var fl=S.flags||{};
+  return v4card("Kill-switch posture","live feature state",Object.keys(fl).map(function(k){return '<div class="v4row"><span>'+es(k)+'</span>'+v4pill(fl[k]?"On":"Off",fl[k]?"green":"red")+'</div>'}).join(""))
+  +v4card("Announcement preview","exactly what the banner says",'<div class="v4phone"><small>Announcement bar</small><b>'+es(S.bn&&S.bn.on?(S.bn.t||"On"):"Banner is off")+'</b></div><div class="v4row"><span>Data health</span><b>'+(S.health?S.health.ok+"/"+S.health.total:"—")+'</b></div>')}
+ if(id==="audit"){var sev=function(x){return /delete|ban|revoke|mfa|disable/i.test(x.action||"")?"High":/grant|promo|team|flag/i.test(x.action||"")?"Medium":"Info"};
+  var fa=a.filter(function(x){return V4.af==="All"||sev(x)===V4.af});
+  return v4card("Security timeline","severity-filtered audit log",'<div class="v4chips">'+["All","High","Medium","Info"].map(function(x){return '<button class="v4chip'+(V4.af===x?" on":"")+'" data-v4af="'+x+'">'+x+'</button>'}).join("")+'</div>'+v4rows(fa.slice(0,8).map(function(x){return '<div class="v4row"><span><b>'+es(x.action||"action")+'</b><small>'+es(x.target_type||"")+' · '+v4age(x.created_at)+' ago</small></span>'+v4pill(sev(x),sev(x)==="High"?"red":sev(x)==="Medium"?"amber":"blue")+'</div>'})))
+  +v4card("Export","download the loaded audit log",'<button class="v4row" data-v4export="audit"><span>Audit log JSON</span><b>'+a.length+' rows</b></button>')}
+ if(id==="settings"){var mf=mfaTxt();
+  return v4card("Security posture","session & verification",'<div class="v4row"><span>Two-step verification</span>'+v4pill(mf[1],mf[0]==="ok"?"green":"amber")+'</div><div class="v4row"><span>Role</span><b>'+(ISF?"Founder":"Team")+'</b></div><div class="v4row"><span>Data health</span><b>'+(S.health?S.health.ok+"/"+S.health.total:"—")+'</b></div><div class="v4row"><span>Missing sources</span><b>'+((S.health.missing||[]).join(", ")||"None")+'</b></div><div class="v4row"><span>Dashboard</span>'+v4pill("CONTROL v4","blue")+'</div>')
+  +v4card("Workspace export","real snapshot, no secrets",'<button class="v4row" data-v4export="workspace"><span>Export workspace JSON</span><small>Users, promos, firms, audit counts</small></button>')}
+ if(id==="team"){var caps=["view","inbox","users","promos","notifs","plans","firms","flags","audit","settings","sharebg"];
+  return v4card("Permissions matrix","capabilities per member, real records",t.length?'<div class="v4mx"><table><thead><tr><th>Member</th>'+caps.map(function(c){return '<th>'+c+'</th>'}).join("")+'</tr></thead><tbody>'+t.map(function(x){var pr=x.permissions||x.perms||{};return '<tr><td><b>'+es(x.email||x.name||"Member")+'</b></td>'+caps.map(function(c){return '<td>'+(pr[c]?"●":"—")+'</td>'}).join("")+'</tr>'}).join("")+'</tbody></table></div>':'<div class="em">No team members yet — add one below and the matrix fills in.</div>')
+  +v4card("Team posture","access at a glance",'<div class="v4row"><span>Members</span><b>'+t.length+'</b></div><div class="v4row"><span>Active</span><b>'+t.filter(function(x){return x.is_active!==false}).length+'</b></div>')}
+ if(id==="sharebg"){var rc={pending:0,rendering:0,done:0,failed:0};rn.forEach(function(x){if(rc[x.status]!=null)rc[x.status]++});
+  return v4card("Render queue operations","Share Studio jobs, real status",Object.keys(rc).map(function(k){return '<div class="v4row"><span>'+k+'</span>'+v4pill(String(rc[k]),k==="failed"&&rc[k]?"red":k==="done"?"green":"blue")+'</div>'}).join(""))
+  +v4card("Library posture","backgrounds by status",'<div class="v4row"><span>Total backgrounds</span><b>'+bg.length+'</b></div><div class="v4row"><span>Published</span><b>'+bg.filter(function(x){return x.status==="published"}).length+'</b></div><div class="v4row"><span>Pro-only</span><b>'+bg.filter(function(x){return x.is_pro||x.pro}).length+'</b></div>')}
+ return ""}
+function v4(){
+ Object.keys(N).forEach(function(id){var sec=document.getElementById(id);if(!sec)return;
+  var old=sec.querySelector(":scope > .v4grid");if(old)old.remove();
+  var d=document.createElement("div");d.className="v4grid";d.innerHTML=v4panel(id);
+  var hero=sec.querySelector(":scope > .phero");if(hero&&hero.nextSibling)sec.insertBefore(d,hero.nextSibling);else sec.appendChild(d)});
+ document.querySelectorAll("[data-v4go]").forEach(function(b){b.onclick=function(){go(b.dataset.v4go)}});
+ document.querySelectorAll("[data-v4rule]").forEach(function(c){c.onchange=function(){V4.rules[c.dataset.v4rule]=c.checked;ls("pv_v4_rules",V4.rules);v4()}});
+ document.querySelectorAll("[data-v4uf]").forEach(function(b){b.onclick=function(){V4.uf=b.dataset.v4uf;v4()}});
+ document.querySelectorAll("[data-v4af]").forEach(function(b){b.onclick=function(){V4.af=b.dataset.v4af;v4()}});
+ document.querySelectorAll("[data-v4copy]").forEach(function(b){b.onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(b.dataset.v4copy);to("Template copied")}});
+ document.querySelectorAll("[data-v4export]").forEach(function(b){b.onclick=function(){
+  var data=b.dataset.v4export==="audit"?S.audit:{exported_at:new Date().toISOString(),users:S.users.length,promos:S.promos.length,firms:S.firms.length,grants:S.grants.length,audit_rows:S.audit.length,health:S.health};
+  var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));a.download="pipvant-control-"+b.dataset.v4export+".json";a.click();to("Export downloaded")}});
+ var nt2=$("#nt"),nm2=$("#nm");
+ if(nt2)nt2.oninput=function(){var e=$("#v4pvT");if(e)e.textContent=nt2.value||"Broadcast title"};
+ if(nm2)nm2.oninput=function(){var e=$("#v4pvM");if(e)e.textContent=nm2.value||"Your message preview updates as you type below."};
+}
+
+pgHeroes();v4();
 })();
 </script>
 </body>
