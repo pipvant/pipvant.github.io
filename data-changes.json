@@ -1,6 +1,15 @@
 {
-  "updated": "2027-01-01T06:25:38.929123+00:00",
+  "updated": "2027-01-01T06:55:44.912757+00:00",
   "changes": [
+    {
+      "date": "2027-01-01",
+      "firm": "Alpha Capital Group",
+      "field": "promotion",
+      "old": "{\"code\": \"FUNDED40\", \"discount\": \"20% off\", \"expiry\": \"2026-12-31\"}",
+      "new": "",
+      "source": "https://alphacapitalgroup.uk/product",
+      "kind": "promo"
+    },
     {
       "date": "2026-12-31",
       "firm": "The5ers",
@@ -2689,15 +2698,6 @@
       "field": "drawdown_type (100000 (Elite Daily))",
       "old": "",
       "new": "eod",
-      "source": "https://toponefutures.com/",
-      "kind": "rule"
-    },
-    {
-      "date": "2026-10-31",
-      "firm": "Top One Futures",
-      "field": "profit_split (100000 (Elite Daily))",
-      "old": "",
-      "new": "90",
       "source": "https://toponefutures.com/",
       "kind": "rule"
     }
