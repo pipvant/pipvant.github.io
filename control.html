@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pipvant Control</title>
 <meta name="robots" content="noindex, nofollow">
-<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#eef2fb;--sf:#fff;--sf2:#f5f7fd;--ink:#0d1b45;--mu:#6573a0;--ln:#dfe5f5;--br:#2f5bea;--br2:#6f93ff;--bs:#e6edff;--ok:#0f8a62;--oks:#d9f4e9;--wn:#a35d00;--wns:#ffedcc;--bd:#bb2a3c;--bds:#fde3e7;--glow:rgba(47,91,234,.18);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#060d26;--sf:#0e1738;--sf2:#121d45;--ink:#e9eeff;--mu:#93a1cf;--ln:#1f2c5c;--br:#6f93ff;--br2:#9db6ff;--bs:#18265a;--ok:#4fd8a6;--oks:#0f3a30;--wn:#f4b551;--wns:#3a2c10;--bd:#ff8d9b;--bds:#3c1823;--glow:rgba(111,147,255,.22)}}
@@ -205,6 +206,149 @@ body.locked .app,body.locked .tabs{display:none}
 .sbg-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .sbg-chk{display:flex;gap:8px;align-items:center}
 .sbg-repl{cursor:pointer}
+/* ================= Control v1 redesign — PIPVANT icy/navy glass ================= */
+:root{--fh:"Sora","Readex Pro",system-ui,sans-serif;--ice:#6ea8ff;--ice2:#a8c8ff;--deep:#2457e8;--r:18px;--sh:0 1px 2px rgba(13,27,69,.05),0 10px 30px -14px rgba(13,27,69,.20);--sh2:0 2px 4px rgba(13,27,69,.06),0 22px 44px -18px rgba(13,27,69,.30);--glass:rgba(255,255,255,.72);--hair:rgba(90,125,220,.16)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sh:0 1px 2px rgba(0,0,0,.35),0 14px 34px -16px rgba(0,0,0,.65);--sh2:0 2px 6px rgba(0,0,0,.4),0 26px 50px -20px rgba(0,0,0,.75);--glass:rgba(14,23,56,.68);--hair:rgba(140,175,255,.15)}}
+:root[data-theme="dark"]{--sh:0 1px 2px rgba(0,0,0,.35),0 14px 34px -16px rgba(0,0,0,.65);--sh2:0 2px 6px rgba(0,0,0,.4),0 26px 50px -20px rgba(0,0,0,.75);--glass:rgba(14,23,56,.68);--hair:rgba(140,175,255,.15)}
+body{letter-spacing:-.006em;background-image:radial-gradient(1000px 480px at 88% -12%,var(--glow),transparent 62%),radial-gradient(760px 420px at -12% 108%,var(--glow),transparent 60%)}
+h1,h2,.logo,.hero b,.k b,.us b,.tm-stat b{font-family:var(--fh);letter-spacing:-.02em}
+::selection{background:var(--br);color:#fff}
+*{scrollbar-width:thin;scrollbar-color:var(--ln) transparent}
+::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-thumb{background:var(--ln);border-radius:99px;border:2px solid var(--bg)}
+:focus-visible{outline:2px solid var(--ice);outline-offset:2px;border-radius:8px}
+/* sidebar */
+aside{background:linear-gradient(180deg,var(--glass),transparent 55%),var(--sf);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border-inline-end:1px solid var(--hair);padding:24px 14px 16px}
+.logo{font-size:20px;font-weight:800;padding:2px 10px 22px}
+.logo .orb{width:38px;height:38px;box-shadow:0 8px 24px -6px var(--glow),0 0 0 1px var(--hair)}
+.gl{font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--mu);opacity:.75;padding:16px 13px 5px}
+.nb button{border-radius:11px;padding:9.5px 12px;font-size:14px;transition:background .16s,color .16s,transform .16s}
+.nb button:hover{background:var(--sf2);color:var(--ink)}
+.nb button:active{transform:scale(.985)}
+.nb button[aria-current="page"]{background:linear-gradient(120deg,var(--bs),transparent 130%);color:var(--br);box-shadow:inset 0 0 0 1px var(--hair)}
+.nb svg{width:19px;height:19px;stroke-width:1.9}
+aside .nb button[aria-current="page"]::before{inset-inline-start:-14px;top:8px;bottom:8px;width:3.5px;background:linear-gradient(180deg,var(--ice),var(--deep));box-shadow:0 0 12px var(--glow)}
+.bdg{background:linear-gradient(135deg,#e0455a,#bb2a3c);font-weight:700;box-shadow:0 4px 10px -3px rgba(187,42,60,.55)}
+.foot{border-top:1px solid var(--hair);margin:14px 4px 0;padding:12px 8px 2px;font-size:11.5px;letter-spacing:.02em}
+/* topbar */
+main{max-width:1360px;padding:24px clamp(14px,3vw,42px) 64px}
+.top{position:sticky;top:0;z-index:15;margin:-24px calc(clamp(14px,3vw,42px)*-1) 18px;padding:16px clamp(14px,3vw,42px) 13px;background:var(--glass);backdrop-filter:blur(18px) saturate(170%);-webkit-backdrop-filter:blur(18px) saturate(170%);border-bottom:1px solid var(--hair)}
+.top h1{font-size:clamp(21px,3vw,29px);font-weight:800}
+.note{border:1px solid var(--hair);background:linear-gradient(120deg,var(--bs),transparent 75%),var(--sf);color:var(--mu);border-radius:13px;padding:9px 15px;font-size:12.5px;box-shadow:var(--sh)}
+.live{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--mu);white-space:nowrap}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(15,138,98,.45);animation:pulse 2.4s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 7px rgba(15,138,98,0)}100%{box-shadow:0 0 0 0 rgba(15,138,98,0)}}
+/* buttons + inputs */
+.btn{border:1px solid var(--hair);background:var(--sf);border-radius:11px;padding:8px 15px;font-weight:600;font-size:13.5px;box-shadow:var(--sh);transition:border-color .16s,transform .16s,box-shadow .16s,filter .16s}
+.btn:hover{border-color:var(--ice);transform:translateY(-1px);box-shadow:var(--sh2)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn.p{background:linear-gradient(135deg,var(--deep),var(--ice));border-color:transparent;color:#fff;box-shadow:0 10px 22px -10px rgba(36,87,232,.75)}
+.btn.p:hover{filter:brightness(1.07)}
+.btn.dg:hover{border-color:var(--bd)}
+.btn.sm{padding:4px 12px;font-size:12.5px;border-radius:9px}
+input,select,textarea{border:1px solid var(--hair);background:var(--sf2);border-radius:11px;padding:10px 13px;transition:border-color .16s,box-shadow .16s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ice);box-shadow:0 0 0 3.5px var(--glow)}
+label{font-weight:500}
+/* cards */
+.card{background:linear-gradient(165deg,var(--glass),transparent 46%),var(--sf);border:1px solid var(--hair);border-radius:var(--r);padding:20px;box-shadow:var(--sh);transition:box-shadow .2s,transform .2s}
+.card:hover{box-shadow:var(--sh2)}
+h2{font-size:15px;font-weight:700;margin:0 0 13px}
+.bento{gap:16px}
+.brf{position:relative;overflow:hidden}
+.brf::before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:3.5px;background:linear-gradient(180deg,var(--ice),var(--deep))}
+.hero{background:radial-gradient(420px 260px at 108% -30%,rgba(168,200,255,.5),transparent 62%),linear-gradient(135deg,#0a1a52,#2457e8 68%,#4d83ff);box-shadow:0 24px 48px -20px rgba(36,87,232,.65);border-radius:22px}
+.hero b{font-size:38px;font-weight:800}
+.hero small{letter-spacing:.04em;text-transform:uppercase;font-size:11px;font-weight:600}
+.hero small:last-child{text-transform:none;letter-spacing:0;font-size:13px}
+.kp{gap:16px}
+.k{position:relative;overflow:hidden;padding:17px 18px 13px}
+.k::after{content:"";position:absolute;top:0;inset-inline:18px;height:2.5px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,var(--ice),transparent)}
+.k small{font-size:11px;font-weight:700;letter-spacing:.11em;text-transform:uppercase}
+.k b{font-size:28px;font-weight:800;line-height:1.25}
+.k .up,.k .dn{font-weight:600}
+.spark{display:block;width:100%;height:30px;margin-top:7px}
+.chart{height:196px}
+.c3{grid-column:span 4}.cHalf{grid-column:span 6}
+.donutwrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.donut{width:138px;height:138px;flex:none;transform:rotate(-90deg)}
+.donut circle{fill:none;stroke-width:17}
+.lgd{display:grid;gap:8px;font-size:13.5px;min-width:130px;flex:1}
+.lgd div{display:flex;align-items:center;gap:9px}
+.lgd i{width:10px;height:10px;border-radius:3.5px;flex:none}
+.lgd b{margin-inline-start:auto;font-variant-numeric:tabular-nums;font-family:var(--fh)}
+.lgd small{color:var(--mu)}
+.statrow{display:flex;align-items:baseline;gap:10px;padding:8.5px 0;border-bottom:1px solid var(--hair);font-size:13.5px}
+.statrow:last-child{border:0}
+.statrow small{color:var(--mu)}
+.statrow b{margin-inline-start:auto;font-family:var(--fh);font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.big{font-family:var(--fh);font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.15;font-variant-numeric:tabular-nums}
+.sub{color:var(--mu);font-size:12.5px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:2.5px 11px;border-radius:99px;font-size:11.5px;font-weight:700}
+.pill.ok{background:var(--oks);color:var(--ok)}.pill.warn{background:var(--wns);color:var(--wn)}.pill.bad{background:var(--bds);color:var(--bd)}.pill.info{background:var(--bs);color:var(--br)}.pill.mut{background:var(--sf2);color:var(--mu)}
+.mbar{height:7px;background:var(--sf2);border:1px solid var(--hair);border-radius:99px;overflow:hidden;margin:9px 0 3px}
+.mbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--deep),var(--ice));transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.mbar i.bad{background:linear-gradient(90deg,#bb2a3c,#ff8d9b)}
+.skel{border-radius:10px;background:linear-gradient(100deg,var(--sf2) 40%,var(--bs) 50%,var(--sf2) 60%);background-size:220% 100%;animation:sk 1.3s infinite;min-height:15px}
+@keyframes sk{to{background-position:-120% 0}}
+.em{color:var(--mu);text-align:center;padding:28px 12px;font-size:13.5px}
+.ls li{border-bottom:1px solid var(--hair);padding:10.5px 0}
+.dot{background:linear-gradient(135deg,var(--ice),var(--deep));box-shadow:0 0 8px var(--glow)}
+/* tables */
+.tw{border:1px solid var(--hair);border-radius:14px;overflow-x:auto}
+table{min-width:700px}
+th{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:11px 13px;background:var(--sf2);border-bottom:1px solid var(--hair)}
+td{padding:12.5px 13px;border-bottom:1px solid var(--hair);font-size:14px}
+tbody tr{transition:background .14s}
+tbody tr:hover{background:var(--sf2)}
+code.pc{background:var(--bs);border:1px solid var(--hair);border-radius:8px;padding:3px 10px}
+.bar{background:var(--sf2);border:1px solid var(--hair)}
+.pl{font-weight:700}
+.fl button{border:1px solid var(--hair);background:var(--sf);font-weight:600;transition:all .15s}
+.fl button:hover{border-color:var(--ice)}
+.fl button.on{background:linear-gradient(135deg,var(--deep),var(--ice));border-color:transparent;box-shadow:0 8px 18px -9px rgba(36,87,232,.8)}
+.seg{background:var(--sf2);border:1px solid var(--hair);border-radius:13px}
+.seg button{font-weight:600;border-radius:9px;transition:all .15s}
+.seg button.on{background:var(--sf);box-shadow:var(--sh)}
+.mi{border:1px solid var(--hair);border-radius:15px;box-shadow:var(--sh);transition:border-color .15s,transform .15s}
+.mi:hover{border-color:var(--ice);transform:translateY(-1px)}
+.mi.sel{border-color:var(--ice);background:linear-gradient(140deg,var(--bs),transparent 80%),var(--sf)}
+.bub{border:1px solid var(--hair);border-radius:16px}
+.bub.me{background:linear-gradient(140deg,var(--bs),transparent 85%),var(--sf2)}
+dialog{border:1px solid var(--hair);border-radius:22px;box-shadow:var(--sh2);background:linear-gradient(165deg,var(--glass),transparent 50%),var(--sf)}
+dialog::backdrop{background:rgba(4,10,34,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.toast{background:linear-gradient(135deg,#0d1f6b,#2457e8);color:#fff;border-radius:13px;box-shadow:var(--sh2);font-weight:600}
+.fnr{border-bottom:1px solid var(--hair)}
+.fb{background:linear-gradient(90deg,var(--deep),var(--ice));box-shadow:0 6px 16px -8px rgba(36,87,232,.8)}
+.us .card{padding:16px 18px}
+.us b{font-size:25px;font-weight:800}
+.us small{font-size:11px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--mu)}
+.sw span{background:var(--ln)}
+.sw input:checked+span{background:linear-gradient(135deg,var(--deep),var(--ice))}
+.sec{margin-bottom:16px}
+.view.show{animation:vin .32s cubic-bezier(.2,.8,.2,1) both}
+@keyframes vin{from{opacity:0;transform:translateY(7px)}}
+/* gate */
+#gate{background:radial-gradient(900px 520px at 85% -10%,var(--glow),transparent 62%),radial-gradient(700px 460px at -10% 110%,var(--glow),transparent 60%),var(--bg)}
+#gate .gc{width:min(440px,100%)}
+#gate .logo{font-size:24px;padding-bottom:18px}
+#gate .logo .orb{width:46px;height:46px}
+#gate .card{padding:28px 26px;border-radius:24px;box-shadow:var(--sh2);text-align:start}
+#gate .card h2{font-size:19px;text-align:center}
+#gate .nt{text-align:center}
+#gate .btn.p{width:100%;padding:12px;font-size:15px;border-radius:13px}
+#gate input{padding:12px 14px;border-radius:13px}
+/* phone */
+@media (max-width:900px){
+ .top{margin:-24px calc(clamp(14px,3vw,42px)*-1) 16px}
+ .c3,.cHalf{grid-column:span 12}
+ .tabs{background:var(--glass);backdrop-filter:blur(20px) saturate(170%);-webkit-backdrop-filter:blur(20px) saturate(170%);border-top:1px solid var(--hair);box-shadow:0 -12px 34px -18px rgba(5,10,40,.45)}
+ .tabs button{font-weight:600}
+ .live{display:none}
+}
+.hero .hchips{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}
+.hero .hchips span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:3.5px 12px;font-size:12px;font-weight:600;backdrop-filter:blur(6px)}
+@media (max-width:640px){.top{flex-wrap:wrap;row-gap:9px}.top h1{flex:1 1 auto}.top .btn{white-space:nowrap;padding:7px 12px;font-size:12.5px}}
+@media (max-width:480px){.kp{grid-template-columns:1fr 1fr;gap:11px}.k{padding:14px 14px 10px}.k b{font-size:22px}.card{padding:16px}.hero b{font-size:31px}.big{font-size:25px}.donut{width:116px;height:116px}}
+@media (prefers-reduced-motion:reduce){.view.show{animation:none}.live i{animation:none}.skel{animation:none}}
 </style>
 </head>
 <body class="locked">
@@ -217,16 +361,23 @@ body.locked .app,body.locked .tabs{display:none}
 <div class="app">
 <aside><div class="logo"><span class="orb"></span>Pipvant</div><nav class="nb" id="nav" aria-label="Menu"></nav><div class="foot">pipvant.vercel.app</div></aside>
 <main>
-<div class="top"><h1 id="ti"></h1><button class="btn" id="cp">Quick search</button><button class="btn" id="th">Theme</button></div>
+<div class="top"><h1 id="ti"></h1><span class="live" id="liveAt"><i></i><span>Live data</span></span><button class="btn" id="rfTop" title="Reload all dashboard data">Refresh</button><button class="btn" id="cp">Quick search</button><button class="btn" id="th">Theme</button></div>
 <div class="note" id="dbnote">Connected to the database — all numbers are real.</div>
 
 <section class="view show" id="overview">
  <div class="bento"><div class="card brf"><h2>Today’s summary</h2><p class="nt">Built from dashboard data (simple rules), not AI yet.</p><ul class="ls" id="brl"></ul></div>
-  <div class="card hero"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="10"/><circle class="ring" id="rg" cx="60" cy="60" r="52" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" transform="rotate(-90 60 60)"/></svg><div><small>Messages resolved rate</small><b id="hv"></b><small id="hs"></small></div></div>
+  <div class="card hero"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="10"/><circle class="ring" id="rg" cx="60" cy="60" r="52" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" transform="rotate(-90 60 60)"/></svg><div><small>Messages resolved rate</small><b id="hv"></b><small id="hs"></small><div class="hchips" id="hchips"></div></div></div>
   <div class="kp" id="kp"></div>
-  <div class="card c1"><h2>New sign-ups, last 30 days</h2><svg class="chart" id="ch" viewBox="0 0 600 190" preserveAspectRatio="none" role="img" aria-label="Sign-ups chart"></svg></div>
+  <div class="card c1"><h2>New sign-ups, last 30 days</h2><svg class="chart" id="ch" viewBox="0 0 600 190" preserveAspectRatio="none" role="img" aria-label="Sign-ups chart"></svg><div class="sub" id="chSub"></div></div>
+  <div class="card c2"><h2>Plan mix</h2><div id="donut"></div></div>
+  <div class="card c1"><h2>Trades logged, last 30 days</h2><svg class="chart" id="chTr" viewBox="0 0 600 190" preserveAspectRatio="none" role="img" aria-label="Trades chart"></svg><div class="sub" id="chTrSub"></div></div>
   <div class="card c2"><h2>Messages awaiting reply</h2><ul class="ls" id="pm"></ul></div>
-  <div class="card c1"><h2>Recent activity</h2><ul class="ls" id="ac"></ul></div>
+  <div class="card c3"><h2>Crypto orders</h2><div id="ovCrypto"><div class="skel" style="height:64px"></div></div></div>
+  <div class="card c3"><h2>Render queue</h2><div id="ovRender"><div class="skel" style="height:64px"></div></div></div>
+  <div class="card c3"><h2>Support SLA</h2><div id="ovSla"><div class="skel" style="height:64px"></div></div></div>
+  <div class="card cHalf"><h2>Security posture</h2><div id="ovSec"><div class="skel" style="height:64px"></div></div></div>
+  <div class="card cHalf"><h2>System health</h2><div id="ovHealth"><div class="skel" style="height:64px"></div></div></div>
+  <div class="card" style="grid-column:span 12"><h2>Recent activity</h2><ul class="ls" id="ac"></ul></div>
  </div>
 </section>
 
@@ -265,7 +416,7 @@ body.locked .app,body.locked .tabs{display:none}
 <div class="card sec"><div class="top" style="margin-bottom:6px"><h2 style="margin:0;flex:1">Codes</h2><button class="btn sm" id="kball" style="display:none">Show all</button><button class="btn sm" id="kcp">Copy unused</button></div><div class="tw"><table style="min-width:620px"><thead><tr><th>Code</th><th>Plan</th><th>Duration</th><th>Campaign</th><th>Status</th><th></th></tr></thead><tbody id="kb"></tbody></table></div><p class="nt" id="kbn" style="margin:10px 0 0"></p></div>
 <div class="card"><h2>Grant history</h2><div class="tw"><table style="min-width:620px"><thead><tr><th>User</th><th>Plan</th><th>Duration</th><th>Reason</th><th>Date</th><th>Status</th><th></th></tr></thead><tbody id="gb"></tbody></table></div></div></div></section>
 <section class="view" id="funnel"><div class="card sec"><h2>User journey</h2><div id="fnl"></div></div><div class="us" id="ret"></div></section>
-<section class="view" id="settings"><div class="card sec"><h2>Two-step verification (2FA)</h2><p class="nt">Extra protection for your account: even if your password leaks, signing in requires a code from the authenticator app on your phone (Google Authenticator or similar).</p><div id="mfabody"></div></div><div class="card sec"><h2>Appearance</h2><div class="seg"><button data-st="auto">Auto</button><button data-st="light">Light</button><button data-st="dark">Dark</button></div></div>
+<section class="view" id="settings"><div class="card sec"><h2>Security &amp; session</h2><div id="secBody"><div class="skel" style="height:56px"></div></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="btn" id="sec2fa">Two-step verification</button><button class="btn" id="secTeam">Team &amp; permissions</button><button class="btn" id="secAudit">Audit log</button><button class="btn dg" id="sout2" style="margin-inline-start:auto">Sign out</button></div><p class="nt" style="margin:12px 0 0">Dangerous actions — granting a subscription, banning a user, deleting codes, members or backgrounds — always ask for confirmation first and are written to the audit log.</p></div><div class="card sec" id="mfaCard"><h2>Two-step verification (2FA)</h2><p class="nt">Extra protection for your account: even if your password leaks, signing in requires a code from the authenticator app on your phone (Google Authenticator or similar).</p><div id="mfabody"></div></div><div class="card sec"><h2>Appearance</h2><div class="seg"><button data-st="auto">Auto</button><button data-st="light">Light</button><button data-st="dark">Dark</button></div></div>
 <div class="card sec"><h2>Display density</h2><div class="seg"><button data-sd="cozy">Comfortable</button><button data-sd="compact">Compact</button></div></div>
 <div class="card sec"><h2>Data</h2><p class="nt">All data is real and stored in the database.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-ex>Copy settings JSON</button><button class="btn dg" id="sout">Sign out</button></div></div>
 <div class="card"><h2>About this dashboard</h2><p class="nt" style="margin:0">Pipvant Control · pipvant.vercel.app</p></div></section>
@@ -351,7 +502,7 @@ function sbDo(path,opt,retried){var o={method:opt.method||"GET",headers:ah({"Con
 function sbMiss(e){return e&&e.status===404}
 function audit(action,tt,tid,details){if(!AUTH||!AUTH.user)return Promise.resolve();return sb("audit_log",{method:"POST",prefer:"return=minimal",body:{actor_id:AUTH.user.id,action:action,target_type:tt,target_id:tid||null,details:details||{}}}).catch(function(e){console.warn("audit failed",e);to("Saved, but the audit log failed")})}
 var d0=new Date();function ad(n){var x=new Date(d0);x.setDate(x.getDate()+n);return x.toISOString().slice(0,10)}
-function emptyState(){return{promos:[],fcodes:[],msgs:[],notifs:[],act:[],set:{lang:"en",theme:"auto",dens:"cozy"},grants:[],gcodes:[],audit:[],draws:[],redem:{},users:[],fun:[["Site visitors",null],["Sign-ups",null],["First trade",null],["Trial started",null],["Subscribed",null]],plans:[{k:"free",n:"Free",p:0,c:0},{k:"pro",n:"Pro",p:9,c:50},{k:"elite",n:"Elite",p:19,c:500}],trial:7,yfree:2,firms:[],flags:{tilt:1,odds:1,coach:1,share:1,bg:1,recaps:1,points:1},bn:{on:false,t:""},stats:{reg:0,today:0,week:0,chart:[],trades:0}}}
+function emptyState(){return{promos:[],fcodes:[],msgs:[],notifs:[],act:[],set:{lang:"en",theme:"auto",dens:"cozy"},grants:[],gcodes:[],audit:[],draws:[],redem:{},users:[],fun:[["Site visitors",null],["Sign-ups",null],["First trade",null],["Trial started",null],["Subscribed",null]],plans:[{k:"free",n:"Free",p:0,c:0},{k:"pro",n:"Pro",p:9,c:50},{k:"elite",n:"Elite",p:19,c:500}],trial:7,yfree:2,firms:[],flags:{tilt:1,odds:1,coach:1,share:1,bg:1,recaps:1,points:1},bn:{on:false,t:""},stats:{reg:0,today:0,week:0,chart:[],trades:0},crypto:null,series:{trades:[],msgs:[],orders:[]},loadedAt:null,health:{ok:0,total:0,missing:[]},team:[],renders:[],sharebg:[]}}
 S=emptyState();var _st=lg(KEY+"-set",null);if(_st&&_st.lang)S.set=_st;
 function sv(){ls(KEY+"-set",S.set)}
 function to(t){var e=$("#to");e.textContent=t;e.classList.add("show");clearTimeout(to.x);to.x=setTimeout(function(){e.classList.remove("show")},2200)}
@@ -368,12 +519,91 @@ document.addEventListener("click",function(e){var b=e.target.closest("nav button
 function unread(){return S.msgs.filter(function(m){return m.st==="new"&&!m.seen}).length}
 function ps(p){return p.exp&&p.exp<ad(0)?"exp":p.on?"on":"off"}
 
+/* ---- v1 dashboard widgets: pure SVG from real S data ---- */
+function sum30(a){return (a||[]).reduce(function(x,y){return x+y},0)}
+function spark(a){var mx=Math.max.apply(null,a.concat([1])),p=a.map(function(v,i){return (i*100/29).toFixed(1)+","+(27-v/mx*24).toFixed(1)}).join(" ");return '<svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,30 '+p+' 100,30" fill="var(--br)" opacity=".12"/><polyline points="'+p+'" fill="none" stroke="var(--br)" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg>'}
+function grid(){var g="";for(var i=1;i<4;i++){var y=190*i/4;g+='<line x1="0" y1="'+y+'" x2="600" y2="'+y+'" stroke="var(--hair)" stroke-width="1" vector-effect="non-scaling-stroke"/>'}return g}
+function areaChart(sel,pts){var el=$(sel);if(!el)return;pts=pts&&pts.length?pts:[0];var mx=Math.max.apply(null,pts.concat([1])),w=600,h=190,p=pts.map(function(v,i){return[i*w/29,h-12-v/mx*(h-38)]}),l=p.map(function(a,i){return(i?"L":"M")+a[0].toFixed(1)+" "+a[1].toFixed(1)}).join(" "),last=p[p.length-1];
+el.innerHTML='<defs><linearGradient id="ag'+sel.slice(1)+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--br)" stop-opacity=".32"/><stop offset="1" stop-color="var(--br)" stop-opacity="0"/></linearGradient></defs>'+grid()+'<path d="'+l+' L600 190 L0 190Z" fill="url(#ag'+sel.slice(1)+')"/><path d="'+l+'" fill="none" stroke="var(--br)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/><circle cx="'+last[0]+'" cy="'+last[1]+'" r="4.5" fill="var(--sf)" stroke="var(--br)" stroke-width="2.6"/>'}
+function barChart(sel,pts){var el=$(sel);if(!el)return;pts=pts&&pts.length?pts:[0];var mx=Math.max.apply(null,pts.concat([1])),bw=600/30,bars=pts.map(function(v,i){var bh=Math.max(v?5:2,v/mx*152);return '<rect x="'+(i*bw+2.5).toFixed(1)+'" y="'+(178-bh).toFixed(1)+'" width="'+(bw-5).toFixed(1)+'" height="'+bh.toFixed(1)+'" rx="3.5" fill="'+(i===29?"var(--deep)":"var(--ice)")+'" opacity="'+(v?".92":".28")+'"><title>'+v+' trades</title></rect>'}).join("");
+el.innerHTML=grid()+bars+'<line x1="0" y1="178" x2="600" y2="178" stroke="var(--hair)"/>'}
+function ageTxt(iso){if(!iso)return"—";var ms=Date.now()-new Date(iso).getTime();if(ms<0)ms=0;var h=Math.floor(ms/36e5);if(h<1)return Math.max(1,Math.floor(ms/6e4))+"m";if(h<48)return h+"h";return Math.floor(h/24)+"d"}
+function clockTxt(d){return d?new Date(d).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"}):"—"}
+function mfaTxt(){if(!AUTH)return["mut","Not signed in"];if(MFASTATE===null)return["mut","Checking…"];var f=(MFASTATE||[]).filter(function(x){return x.factor_type==="totp"&&x.status==="verified"})[0];return f?["ok","2FA on"]:["warn","2FA off"]}
+function ov2(){
+ /* plan donut */
+ var mix={free:0,pro:0,elite:0};S.users.forEach(function(u){mix[u.plan]=(mix[u.plan]||0)+1});
+ var tot=Math.max(1,S.users.length),C=2*Math.PI*54,cols={free:"#5b74b8",pro:"var(--ice)",elite:"var(--deep)"},off=0,segs=["elite","pro","free"].map(function(pl){var frac=mix[pl]/tot,len=frac*C,s='<circle cx="70" cy="70" r="54" stroke="'+cols[pl]+'" stroke-dasharray="'+Math.max(0,len-2.5).toFixed(1)+" "+C.toFixed(1)+'" stroke-dashoffset="'+(-off).toFixed(1)+'" stroke-linecap="round"/>';off+=len;return s}).join("");
+ $("#donut").innerHTML='<div class="donutwrap"><svg class="donut" viewBox="0 0 140 140" role="img" aria-label="Plan mix">'+segs+'</svg><div class="lgd">'+[["Free","free"],["Pro","pro"],["Elite","elite"]].map(function(x){return '<div><i style="background:'+cols[x[1]]+'"></i>'+x[0]+'<b>'+mix[x[1]]+'</b><small>'+Math.round(mix[x[1]]/tot*100)+'%</small></div>'}).join("")+'<div class="sub">'+S.users.length+' registered users · '+S.grants.filter(function(g){return g.st==="active"}).length+' active grants</div></div></div>';
+ /* crypto */
+ var oc=$("#ovCrypto");
+ if(!S.crypto)oc.innerHTML='<div class="em">Crypto orders unavailable for this account.</div>';
+ else{var pd=S.crypto.filter(function(o){return o.status==="paid"}),pn=S.crypto.filter(function(o){return o.status==="pending"}),fl=S.crypto.filter(function(o){return o.status!=="paid"&&o.status!=="pending"});
+ oc.innerHTML='<div class="big">$'+pd.reduce(function(a,o){return a+(+o.price_usd||0)},0).toFixed(2)+'</div><div class="sub">paid via crypto · '+pd.length+' order'+(pd.length===1?"":"s")+'</div>'
+ +'<div class="statrow"><small>Pending</small><b>'+pn.length+'</b></div><div class="statrow"><small>Pending value</small><b>$'+pn.reduce(function(a,o){return a+(+o.price_usd||0)},0).toFixed(2)+'</b></div><div class="statrow"><small>Failed / other</small><b>'+fl.length+'</b></div>'
+ +(S.crypto[0]?'<div class="statrow"><small>Latest order</small><b>'+es(S.crypto[0].plan)+' · '+es(S.crypto[0].status)+' · '+ageTxt(S.crypto[0].created_at)+' ago</b></div>':"")}
+ /* render queue */
+ var R=S.renders||[],rc={pending:0,rendering:0,done:0,failed:0};R.forEach(function(j){if(rc[j.status]!=null)rc[j.status]++});
+ var rtot=Math.max(1,R.length);
+ $("#ovRender").innerHTML='<div class="big">'+(rc.pending+rc.rendering)+'</div><div class="sub">in queue now · '+R.length+' jobs loaded</div>'
+ +'<div class="mbar"><i class="'+(rc.failed?"bad":"")+'" style="width:'+Math.round(rc.done/rtot*100)+'%"></i></div><div class="sub">'+rc.done+' done ('+Math.round(rc.done/rtot*100)+'%)</div>'
+ +'<div class="statrow"><small>Pending</small><b>'+rc.pending+'</b></div><div class="statrow"><small>Rendering</small><b>'+rc.rendering+'</b></div><div class="statrow"><small>Failed</small><b>'+rc.failed+'</b></div>'
+ +(R[0]?'<div class="statrow"><small>Latest job</small><b>'+es(R[0].status||"—")+' · '+ageTxt(R[0].created_at)+' ago</b></div>':"")
+ +'<button class="btn sm" data-goto="sharebg" style="margin-top:10px">Open video requests</button>';
+ /* support SLA */
+ var nw=S.msgs.filter(function(m){return m.st==="new"}),urg=nw.filter(function(m){return m.pri==="urgent"||m.pri==="high"}),oldest=nw.slice().sort(function(a,b){return new Date(a.c||a.d)-new Date(b.c||b.d)})[0];
+ var dn2=S.msgs.filter(function(m){return m.st==="done"}).length;
+ $("#ovSla").innerHTML='<div class="big">'+nw.length+'</div><div class="sub">awaiting first reply</div>'
+ +'<div class="statrow"><small>High / urgent</small><b>'+urg.length+'</b></div><div class="statrow"><small>Oldest waiting</small><b>'+(oldest?ageTxt(oldest.c||oldest.d):"—")+'</b></div><div class="statrow"><small>Resolved</small><b>'+dn2+" / "+S.msgs.length+'</b></div>'
+ +'<button class="btn sm" data-goto="inbox" style="margin-top:10px">Open inbox</button>';
+ /* security posture */
+ var mf=mfaTxt(),teamAct=(S.team||[]).filter(function(t){return t.is_active&&(!t.expires_at||new Date(t.expires_at)>new Date())}).length;
+ var lastA=(S.audit||[])[0];
+ $("#ovSec").innerHTML='<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px"><span class="pill '+mf[0]+'">'+mf[1]+'</span><span class="pill info">'+(ISF?"Founder access":"Team access")+'</span>'+(AUTH?'<span class="pill mut">Session to '+clockTxt(AUTH.expires_at)+'</span>':"")+'</div>'
+ +'<div class="statrow"><small>Founders</small><b>'+FOUNDER_UIDS.length+'</b></div><div class="statrow"><small>Active team members</small><b>'+teamAct+'</b></div>'
+ +'<div class="statrow"><small>Last audit action</small><b>'+(lastA?es(lastA.action)+" · "+ageTxt(lastA.created_at)+" ago":"—")+'</b></div>'
+ +'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn sm" data-goto="settings">Security settings</button><button class="btn sm" data-goto="audit">Audit log</button>'+(ISF?'<button class="btn sm" data-goto="team">Team</button>':"")+'</div>';
+ /* system health */
+ var H=S.health||{ok:0,total:0,missing:[]},actP=S.promos.filter(function(p){return ps(p)==="on"}),expSoon=actP.filter(function(p){return p.exp&&p.exp<=ad(7)});
+ $("#ovHealth").innerHTML='<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px"><span class="pill '+(H.missing.length?"warn":"ok")+'">'+H.ok+"/"+H.total+' data sources</span><span class="pill mut">Loaded '+clockTxt(S.loadedAt)+'</span></div>'
+ +(H.missing.length?'<div class="sub" style="margin-bottom:4px">Unavailable: '+es(H.missing.join(", "))+'</div>':"")
+ +'<div class="statrow"><small>Render queue</small><b>'+rc.pending+' pending · '+rc.failed+' failed</b></div>'
+ +'<div class="statrow"><small>Firms visible</small><b>'+S.firms.filter(function(f){return f.on}).length+" / "+S.firms.length+'</b></div>'
+ +'<div class="statrow"><small>Active promo codes</small><b>'+actP.length+(expSoon.length?' · '+expSoon.length+' expiring ≤7d':"")+'</b></div>'
+ +'<button class="btn sm p" data-refresh style="margin-top:10px">Refresh data</button>';
+ var la=$("#liveAt");if(la)la.querySelector("span").textContent=S.loadedAt?("Live · updated "+clockTxt(S.loadedAt)):"Live data";
+ secRender();
+}
+function secRender(){var B=$("#secBody");if(!B)return;var mf=mfaTxt();
+ if(!AUTH){B.innerHTML='<p class="nt" style="margin:0">Not signed in.</p>';return}
+ var cap=AUTH.login_at?AUTH.login_at+43200000:null;
+ B.innerHTML='<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px"><span class="pill '+mf[0]+'">'+mf[1]+'</span><span class="pill info">'+(ISF?"Founder":"Team member")+'</span></div>'
+ +'<div class="statrow"><small>Signed in as</small><b>'+es((AUTH.user&&AUTH.user.email)||"—")+'</b></div>'
+ +'<div class="statrow"><small>Signed in at</small><b>'+(AUTH.login_at?new Date(AUTH.login_at).toLocaleString():"This session")+'</b></div>'
+ +'<div class="statrow"><small>Access token expires</small><b>'+(AUTH.expires_at?new Date(AUTH.expires_at).toLocaleTimeString():"—")+'</b></div>'
+ +'<div class="statrow"><small>Hard session limit (12h)</small><b>'+(cap?new Date(cap).toLocaleString():"—")+'</b></div>'
+ +'<div class="statrow"><small>Active team members</small><b>'+(S.team||[]).filter(function(t){return t.is_active}).length+'</b></div>';
+ var tb=$("#secTeam");if(tb)tb.style.display=ISF?"":"none";
+}
+function doRefreshData(btn){if(btn){btn.disabled=true;btn.textContent="Refreshing…"}loadAll().then(function(){all();to("Data refreshed")}).catch(function(e){to("Refresh failed: "+e.message)}).then(function(){if(btn){btn.disabled=false;btn.textContent=btn.id==="rfTop"?"Refresh":"Refresh data"}})}
+document.addEventListener("click",function(e){
+ var g=e.target.closest&&e.target.closest("[data-goto]");if(g){go(g.dataset.goto);return}
+ if(e.target.closest&&e.target.closest("[data-refresh]")){doRefreshData(e.target.closest("[data-refresh]"));return}
+ if(e.target.id==="rfTop")doRefreshData(e.target);
+ if(e.target.id==="sout2")doLogout();
+ if(e.target.id==="secTeam")go("team");
+ if(e.target.id==="secAudit")go("audit");
+ if(e.target.id==="sec2fa"){var c=$("#mfaCard");if(c)c.scrollIntoView({behavior:"smooth",block:"center"});mfaUi()}
+});
 function ov(){var u=S.msgs.length,dn=S.msgs.filter(function(m){return m.st==="done"}).length,pc=u?Math.round(dn/u*100):0,used=S.promos.reduce(function(a,p){return a+p.used},0);
-$("#hv").textContent=pc+"%";$("#hs").textContent=dn+" of "+u+" messages resolved";$("#rg").style.setProperty("--o",326-326*pc/100);$("#rg").style.strokeDashoffset=326-326*pc/100;
-var k=[["Registered",S.stats.reg,"+"+S.stats.today+" today",1],["Trades",S.stats.trades,"logged in the app",1],["Code usage",used,"Active codes: "+S.promos.filter(function(p){return ps(p)==="on"}).length,1],["New messages",unread(),"Needs reply",0],["Monthly revenue","—","No payments yet",1],["Active now","—","Not available",1]];
-$("#kp").innerHTML=k.map(function(x){return'<div class="card k"><small>'+x[0]+'</small><b>'+x[1]+'</b><span class="'+(x[3]?"up":"dn")+'">'+x[2]+'</span></div>'}).join("");
-var pts=S.stats.chart.length?S.stats.chart:[],mx=Math.max.apply(null,pts.concat([1])),w=600,h=190,p=pts.map(function(v,i){return[i*w/29,h-10-v/mx*(h-30)]}),l=p.map(function(a,i){return(i?"L":"M")+a[0].toFixed(1)+" "+a[1].toFixed(1)}).join(" ");
-$("#ch").innerHTML='<path d="'+l+' L600 190 L0 190Z" fill="var(--br)" opacity=".13"/><path d="'+l+'" fill="none" stroke="var(--br)" stroke-width="2.5" vector-effect="non-scaling-stroke"/>';
+$("#hv").textContent=pc+"%";$("#hs").textContent=dn+" of "+u+" messages resolved";
+$("#hchips").innerHTML="<span>"+unread()+" awaiting reply</span><span>"+S.stats.reg+" users</span><span>"+S.stats.trades+" trades</span>";$("#rg").style.setProperty("--o",326-326*pc/100);$("#rg").style.strokeDashoffset=326-326*pc/100;
+var paid=(S.crypto||[]).filter(function(o){return o.status==="paid"}),pend=(S.crypto||[]).filter(function(o){return o.status==="pending"});
+var k=[["Registered",S.stats.reg,"+"+S.stats.today+" today · +"+S.stats.week+" this week",1,S.stats.chart],["Trades",S.stats.trades,"logged in the app",1,S.series.trades],["Code usage",used,"Active codes: "+S.promos.filter(function(p){return ps(p)==="on"}).length,1,null],["New messages",unread(),"Needs reply",unread()?0:1,S.series.msgs],["Crypto paid",S.crypto?("$"+paid.reduce(function(a,o){return a+(+o.price_usd||0)},0).toFixed(2)):"—",S.crypto?(paid.length+" paid · "+pend.length+" pending"):"Orders unavailable",1,S.series.orders],["Firms",S.firms.length,S.firms.filter(function(f){return f.on}).length+" visible · "+S.firms.filter(function(f){return f.ft}).length+" featured",1,null]];
+$("#kp").innerHTML=k.map(function(x){return'<div class="card k"><small>'+x[0]+'</small><b>'+x[1]+'</b><span class="'+(x[3]?"up":"dn")+'">'+x[2]+'</span>'+(x[4]&&x[4].length?spark(x[4]):'<div style="height:37px"></div>')+'</div>'}).join("");
+areaChart("#ch",S.stats.chart);$("#chSub").textContent=sum30(S.stats.chart)+" sign-ups in the last 30 days";
+barChart("#chTr",S.series.trades);$("#chTrSub").textContent=sum30(S.series.trades)+" trades in the last 30 days";
+ov2();
 var nw=S.msgs.filter(function(m){return m.st==="new"});$("#pm").innerHTML=nw.length?nw.map(function(m){return'<li><span class="dot"></span><a href="#" data-o="'+m.id+'" style="color:inherit;text-decoration:none">'+es(m.t)+'</a></li>'}).join(""):'<li class="em" style="display:block">Everything has been answered.</li>';
 $("#ac").innerHTML=S.act.slice(0,6).map(function(t){return'<li><span class="dot"></span>'+es(t)+'</li>'}).join("")}
 $("#pm").onclick=function(e){var o=e.target.dataset.o;if(o){e.preventDefault();go("inbox");sel=o;mk();ib()}};
@@ -662,7 +892,8 @@ function loadAll(){
     sb("control_team?select=*&order=created_at.asc").catch(function(e){return null}),
      sb("trials?select=user_id").catch(function(e){return null}),
      sb("share_backgrounds?select=*&order=sort.asc,created_at.desc").catch(function(e){return null}),
-     sb("render_jobs?select=*&order=created_at.desc&limit=200").catch(function(e){return null})
+     sb("render_jobs?select=*&order=created_at.desc&limit=200").catch(function(e){return null}),
+     sb("crypto_orders?select=id,plan,billing,price_usd,status,created_at,paid_at&order=created_at.desc&limit=500").catch(function(e){return null})
   ]).then(function(r){
     var prof=r[0]||[],trs=r[1]||[],firms=r[2]||[],pvs=r[3]||[];
     MISSING={};["messages","promo_codes","notifications","grants","gift_codes","app_settings","firm_overrides","audit_log","draws","promo_redemptions","firm_codes"].forEach(function(t,i){if(r[4+i]===null)MISSING[t]=1});
@@ -671,7 +902,7 @@ function loadAll(){
     S.grants=(r[7]||[]).map(function(g){var p=byUid[g.user_id];return{id:g.id,_uid:g.user_id,who:nmOf(p)||("User #"+uShort(g.user_id)),plan:g.plan,days:g.days,why:g.reason,nt:g.note||"",d:dstr(g.created_at),st:g.status,exp:g.expires_at}});
     S.users=prof.map(function(p){var j=daysAgo(p.created_at);return{id:p.user_id,name:nmOf(p),plan:planOf(p.user_id),j:j===null?0:j,ls:null,tr:tc[p.user_id]||0,pts:null,ban:!!p.is_banned,test:!!p.is_test,created:p.created_at}});
     S.team=(r[15]||[]);
-    S.msgs=(r[4]||[]).map(function(m){var p=byUid[m.user_id];return{id:m.id,_uid:m.user_id,ty:m.type,from:nmOf(p)||("User #"+uShort(m.user_id)),plan:planOf(m.user_id),t:m.title,x:m.body,st:m.status,pri:m.priority||"normal",rp:m.reply?[m.reply]:[],d:dstr(m.created_at)}});
+    S.msgs=(r[4]||[]).map(function(m){var p=byUid[m.user_id];return{id:m.id,_uid:m.user_id,ty:m.type,from:nmOf(p)||("User #"+uShort(m.user_id)),plan:planOf(m.user_id),t:m.title,x:m.body,st:m.status,pri:m.priority||"normal",rp:m.reply?[m.reply]:[],d:dstr(m.created_at),c:m.created_at,seen:m.status!=="new"?1:0}});
     S.promos=(r[5]||[]).map(function(p){return{id:p.id,code:p.code,kind:p.kind,val:Number(p.value),plan:{all:"All plans",monthly:"Monthly",yearly:"Yearly"}[p.plan]||p.plan,limit:p.usage_limit,pul:p.per_user_limit==null?1:p.per_user_limit,used:p.used_count,exp:p.expires_at||"",on:!!p.is_active}});
      var fnm={};firms.forEach(function(f){fnm[f.id]=f.name});
      S.fcodes=(r[14]||[]).map(function(x){return{id:x.id,firm_id:x.firm_id,firm:fnm[x.firm_id]||"Firm",code:x.code,offer:x.offer||"",exp:x.expires_at||"",on:!!x.is_active}});
@@ -696,6 +927,17 @@ function loadAll(){
     (r[7]||[]).slice(0,2).forEach(function(g){ev.push({d:g.created_at,t:"Granted "+(g.plan==="elite"?"Elite":"Pro")+" to a user"})});
     ev.sort(function(a,b){return new Date(b.d)-new Date(a.d)});
     S.act=ev.slice(0,6).map(function(e){return e.t});
+    /* v1: real series + crypto + health (no invented numbers) */
+    S.crypto=r[19]||null;
+    var tch={},mch={},och={};
+    trs.forEach(function(t){var d=dstr(t.created_at);tch[d]=(tch[d]||0)+1});
+    (r[4]||[]).forEach(function(m){var d=dstr(m.created_at);mch[d]=(mch[d]||0)+1});
+    (r[19]||[]).forEach(function(o){var d=dstr(o.created_at);och[d]=(och[d]||0)+1});
+    S.series={trades:chart30(tch),msgs:chart30(mch),orders:chart30(och)};
+    var hnames=["profiles","trades","firms","page_views","messages","promo_codes","notifications","grants","gift_codes","app_settings","firm_overrides","audit_log","draws","promo_redemptions","firm_codes","control_team","trials","share_backgrounds","render_jobs","crypto_orders"];
+    var hmiss=hnames.filter(function(n,i){return r[i]===null});
+    S.health={ok:hnames.length-hmiss.length,total:hnames.length,missing:hmiss};
+    S.loadedAt=new Date();
     var miss=Object.keys(MISSING);
     $("#dbnote").textContent=miss.length?"Connected to the database — some tables do not exist yet: "+miss.join(", "):"Connected to the database — all numbers are real.";
     var caps=[];if(prof.length>=1000)caps.push("Users (1000)");if(trs.length>=5000)caps.push("Trades (5000)");if(pvs.length>=5000)caps.push("Page views (5000)");if((r[4]||[]).length>=500)caps.push("Messages (500)");if((r[7]||[]).length>=500)caps.push("Grants (500)");if((r[8]||[]).length>=500)caps.push("Gift codes (500)");if((r[6]||[]).length>=200)caps.push("Notifications (200)");if((r[11]||[]).length>=200)caps.push("Audit log (200)");
@@ -773,7 +1015,7 @@ else B.innerHTML='<button class="btn p" id="mfa-enroll">Turn on two-step verific
 function mfaUi(){var B=$("#mfabody");if(!B||!AUTH)return;
 if(MFASTATE!==null||MFAST.secret){mfaRender();return}
 B.innerHTML='<p class="nt">Checking status…</p>';
-mfaList().then(function(list){MFASTATE=list;mfaRender()}).catch(function(){B.innerHTML='<p class="nt">Could not check status.</p>'})}
+mfaList().then(function(list){MFASTATE=list;mfaRender();try{ov2()}catch(e){}}).catch(function(){B.innerHTML='<p class="nt">Could not check status.</p>'})}
 document.addEventListener("click",function(e){if(!AUTH)return;
 if(e.target.id==="mfa-enroll"){fetch(SB_AUTH+"/factors",{method:"POST",headers:{apikey:SB_KEY,Authorization:"Bearer "+AUTH.access_token,"Content-Type":"application/json"},body:JSON.stringify({factor_type:"totp",friendly_name:"Pipvant Control"})}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.msg||"Error");return j})}).then(function(j){MFAST={id:j.id,secret:j.totp&&j.totp.secret,qr:j.totp&&j.totp.qr_code};mfaRender()}).catch(function(err){to("Failed to enable: "+err.message)});return}
 if(e.target.id==="mfa-verify"){var code=$("#mfacode").value.trim();if(!/^\d{6}$/.test(code)){to("Enter the 6-digit code");return}
