@@ -795,7 +795,7 @@ return row(name,`${tmRoleOf(t)} · ${st} · Joined ${dstr(t.created_at)} · Last
 B('Edit',()=>teamDlg(t))+
 B('Activity',()=>ask(name+' — activity',[],'Close',()=>{},
 acts.slice(0,10).map(x=>row(x.action,dstr(x.created_at))).join('')||'<p class=m>No actions recorded.</p>'))+
-copyBtn('Copy invite','You have been added to the PIPVANT Control team.\nSign in at: https://pipvant.app/control.html\nUse the same email and password as your app account.\nYour permissions: '+(perms||'None yet'))+
+copyBtn('Copy invite','You have been added to the PIPVANT Control team.\nSign in at: https://pipvant.vercel.app/control.html\nUse the same email and password as your app account.\nYour permissions: '+(perms||'None yet'))+
 B(t.is_active?'Suspend':'Enable',sure((t.is_active?'Deactivate ':'Activate ')+name,()=>
 act(sb('control_team?id=eq.'+t.id,{method:'PATCH',prefer:'return=minimal',body:{is_active:!t.is_active,updated_at:new Date().toISOString()}})
 .then(()=>audit('team_toggle','control_team',t.user_id,{active:!t.is_active})),'Updated')))+
