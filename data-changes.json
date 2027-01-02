@@ -1,6 +1,204 @@
 {
-  "updated": "2027-01-01T06:55:44.912757+00:00",
+  "updated": "2027-01-02T07:51:11.023074+00:00",
   "changes": [
+    {
+      "date": "2027-01-02",
+      "firm": "FundedNext",
+      "field": "promotion (6000 (Stellar 1-Step))",
+      "old": "[{\"code\": null, \"discount\": \"20% OFF\", \"source_note\": \"FundedNext official site sale price 2026-12-24\"}, {\"code\": \"DSTR\", \"discount\": \"up to 41%\", \"expiry\": null}, {\"code\": \"NOVSTR\", \"discount\": \"up to 41%\", \"expiry\": null}]",
+      "new": "[{\"code\": null, \"discount\": \"27% OFF\", \"source_note\": \"FundedNext official site sale price 2027-01-02\"}]",
+      "source": "https://fundednext.com/cfds",
+      "kind": "promo"
+    },
+    {
+      "date": "2027-01-02",
+      "firm": "FundedNext",
+      "field": "promotion (15000 (Stellar 1-Step))",
+      "old": "[{\"code\": null, \"discount\": \"20% OFF\", \"source_note\": \"FundedNext official site sale price 2026-12-24\"}, {\"code\": \"DSTR\", \"discount\": \"up to 41%\", \"expiry\": null}, {\"code\": \"NOVSTR\", \"discount\": \"up to 41%\", \"expiry\": null}]",
+      "new": "[{\"code\": null, \"discount\": \"27% OFF\", \"source_note\": \"FundedNext official site sale price 2027-01-02\"}]",
+      "source": "https://fundednext.com/cfds",
+      "kind": "promo"
+    },
+    {
+      "date": "2027-01-02",
+      "firm": "FundedNext",
+      "field": "promotion (25000 (Stellar 1-Step))",
+      "old": "[{\"code\": null, \"discount\": \"20% OFF\", \"source_note\": \"FundedNext official site sale price 2026-12-24\"}, {\"code\": \"DSTR\", \"discount\": \"up to 41%\", \"expiry\": null}, {\"code\": \"NOVSTR\", \"discount\": \"up to 41%\", \"expiry\": null}]",
+      "new": "[{\"code\": null, \"discount\": \"27% OFF\", \"source_note\": \"FundedNext official site sale price 2027-01-02\"}]",
+      "source": "https://fundednext.com/cfds",
+      "kind": "promo"
+    },
+    {
+      "date": "2027-01-02",
+      "firm": "FundedNext",
+      "field": "promotion (50000 (Stellar 1-Step))",
+      "old": "[{\"code\": null, \"discount\": \"20% OFF\", \"source_note\": \"FundedNext official site sale price 2026-12-24\"}, {\"code\": \"DSTR\", \"discount\": \"up to 41%\", \"expiry\": null}, {\"code\": \"NOVSTR\", \"discount\": \"up to 41%\", \"expiry\": null}]",
+      "new": "[{\"code\": null, \"discount\": \"27% OFF\", \"source_note\": \"FundedNext official site sale price 2027-01-02\"}]",
+      "source": "https://fundednext.com/cfds",
+      "kind": "promo"
+    },
+    {
+      "date": "2027-01-02",
+      "firm": "FundedNext",
+      "field": "promotion (100000 (Stellar 1-Step))",
+      "old": "[{\"code\": null, \"discount\": \"20% OFF\", \"source_note\": \"FundedNext official site sale price 2026-12-24\"}, {\"code\": \"DSTR\", \"discount\": \"up to 41%\", \"expiry\": null}, {\"code\": \"NOVSTR\", \"discount\": \"up to 41%\", \"expiry\": null}]",
+      "new": "[{\"code\": null, \"discount\": \"27% OFF\", \"source_note\": \"FundedNext official site sale price 2027-01-02\"}]",
+      "source": "https://fundednext.com/cfds",
+      "kind": "promo"
+    },
+    {
+      "date": "2027-01-02",
+      "firm": "FundedNext",
+      "field": "promotion (200000 (Stellar 1-Step))",
+      "old": "[{\"code\": null, \"discount\": \"20% OFF\", \"source_note\": \"FundedNext official site sale price 2026-12-24\"}, {\"code\": \"DSTR\", \"discount\": \"up to 41%\", \"expiry\": null}, {\"code\": \"NOVSTR\", \"discount\": \"up to 41%\", \"expiry\": null}]",
+      "new": "[{\"code\": null, \"discount\": \"27% OFF\", \"source_note\": \"FundedNext official site sale price 2027-01-02\"}]",
+      "source": "https://fundednext.com/cfds",
+      "kind": "promo"
+    },
+    {
+      "date": "2027-01-02",
+      "firm": "FundedNext",
+      "field": "promotion (6000 (Stellar 2-Step))",
+      "old": "[{\"code\": null, \"discount\": \"20% OFF\", \"source_note\": \"FundedNext official site sale price 2026-12-24\"}, {\"code\": \"DSTR\", \"discount\": \"up to 41%\", \"expiry\": null}, {\"code\": \"NOVSTR\", \"discount\": \"up to 41%\", \"expiry\": null}]",
+      "new": "[{\"code\": null, \"discount\": \"27% OFF\", \"source_note\": \"FundedNext official site sale price 2027-01-02\"}]",
+      "source": "https://fundednext.com/cfds",
+      "kind": "promo"
+    },
+    {
+      "date": "2027-01-02",
+      "firm": "FundedNext",
+      "field": "promotion (15000 (Stellar 2-Step))",
+      "old": "[{\"code\": null, \"discount\": \"20% OFF\", \"source_note\": \"FundedNext official site sale price 2026-12-24\"}, {\"code\": \"DSTR\", \"discount\": \"up to 41%\", \"expiry\": null}, {\"code\": \"NOVSTR\", \"discount\": \"up to 41%\", \"expiry\": null}]",
+      "new": "[{\"code\": null, \"discount\": \"27% OFF\", \"source_note\": \"FundedNext official site sale price 2027-01-02\"}]",
+      "source": "https://fundednext.com/cfds",
+      "kind": "promo"
+    },
+    {
+      "date": "2027-01-02",
+      "firm": "FundedNext",
+      "field": "promotion (25000 (Stellar 2-Step))",
+      "old": "[{\"code\": null, \"discount\": \"20% OFF\", \"source_note\": \"FundedNext official site sale price 2026-12-24\"}, {\"code\": \"DSTR\", \"discount\": \"up to 41%\", \"expiry\": null}, {\"code\": \"NOVSTR\", \"discount\": \"up to 41%\", \"expiry\": null}]",
+      "new": "[{\"code\": null, \"discount\": \"27% OFF\", \"source_note\": \"FundedNext official site sale price 2027-01-02\"}]",
+      "source": "https://fundednext.com/cfds",
+      "kind": "promo"
+    },
+    {
+      "date": "2027-01-02",
+      "firm": "FundedNext",
+      "field": "promotion (50000 (Stellar 2-Step))",
+      "old": "[{\"code\": null, \"discount\": \"20% OFF\", \"source_note\": \"FundedNext official site sale price 2026-12-24\"}, {\"code\": \"DSTR\", \"discount\": \"up to 41%\", \"expiry\": null}, {\"code\": \"NOVSTR\", \"discount\": \"up to 41%\", \"expiry\": null}]",
+      "new": "[{\"code\": null, \"discount\": \"27% OFF\", \"source_note\": \"FundedNext official site sale price 2027-01-02\"}]",
+      "source": "https://fundednext.com/cfds",
+      "kind": "promo"
+    },
+    {
+      "date": "2027-01-02",
+      "firm": "FundedNext",
+      "field": "promotion (100000 (Stellar 2-Step))",
+      "old": "[{\"code\": null, \"discount\": \"20% OFF\", \"source_note\": \"FundedNext official site sale price 2026-12-24\"}, {\"code\": \"DSTR\", \"discount\": \"up to 41%\", \"expiry\": null}, {\"code\": \"NOVSTR\", \"discount\": \"up to 41%\", \"expiry\": null}]",
+      "new": "[{\"code\": null, \"discount\": \"27% OFF\", \"source_note\": \"FundedNext official site sale price 2027-01-02\"}]",
+      "source": "https://fundednext.com/cfds",
+      "kind": "promo"
+    },
+    {
+      "date": "2027-01-02",
+      "firm": "FundedNext",
+      "field": "promotion (200000 (Stellar 2-Step))",
+      "old": "[{\"code\": null, \"discount\": \"20% OFF\", \"source_note\": \"FundedNext official site sale price 2026-12-24\"}, {\"code\": \"DSTR\", \"discount\": \"up to 41%\", \"expiry\": null}, {\"code\": \"NOVSTR\", \"discount\": \"up to 41%\", \"expiry\": null}]",
+      "new": "[{\"code\": null, \"discount\": \"27% OFF\", \"source_note\": \"FundedNext official site sale price 2027-01-02\"}]",
+      "source": "https://fundednext.com/cfds",
+      "kind": "promo"
+    },
+    {
+      "date": "2027-01-02",
+      "firm": "FundedNext",
+      "field": "promotion (2000 (Stellar Instant))",
+      "old": "[{\"code\": null, \"discount\": \"20% OFF\", \"source_note\": \"FundedNext official site sale price 2026-12-24\"}, {\"code\": \"DSTR\", \"discount\": \"up to 41%\", \"expiry\": null}, {\"code\": \"NOVSTR\", \"discount\": \"up to 41%\", \"expiry\": null}, {\"code\": \"NOVINS\", \"discount\": \"FLAT 30% OFF All Stellar Instant Accounts\", \"expiry\": \"2026-11-22\"}]",
+      "new": "[{\"code\": null, \"discount\": \"27% OFF\", \"source_note\": \"FundedNext official site sale price 2027-01-02\"}]",
+      "source": "https://fundednext.com/cfds",
+      "kind": "promo"
+    },
+    {
+      "date": "2027-01-02",
+      "firm": "FundedNext",
+      "field": "promotion (5000 (Stellar Instant))",
+      "old": "[{\"code\": null, \"discount\": \"20% OFF\", \"source_note\": \"FundedNext official site sale price 2026-12-24\"}, {\"code\": \"DSTR\", \"discount\": \"up to 41%\", \"expiry\": null}, {\"code\": \"NOVSTR\", \"discount\": \"up to 41%\", \"expiry\": null}, {\"code\": \"NOVINS\", \"discount\": \"FLAT 30% OFF All Stellar Instant Accounts\", \"expiry\": \"2026-11-22\"}]",
+      "new": "[{\"code\": null, \"discount\": \"27% OFF\", \"source_note\": \"FundedNext official site sale price 2027-01-02\"}]",
+      "source": "https://fundednext.com/cfds",
+      "kind": "promo"
+    },
+    {
+      "date": "2027-01-02",
+      "firm": "FundedNext",
+      "field": "promotion (10000 (Stellar Instant))",
+      "old": "[{\"code\": null, \"discount\": \"20% OFF\", \"source_note\": \"FundedNext official site sale price 2026-12-24\"}, {\"code\": \"DSTR\", \"discount\": \"up to 41%\", \"expiry\": null}, {\"code\": \"NOVSTR\", \"discount\": \"up to 41%\", \"expiry\": null}, {\"code\": \"NOVINS\", \"discount\": \"FLAT 30% OFF All Stellar Instant Accounts\", \"expiry\": \"2026-11-22\"}]",
+      "new": "[{\"code\": null, \"discount\": \"27% OFF\", \"source_note\": \"FundedNext official site sale price 2027-01-02\"}]",
+      "source": "https://fundednext.com/cfds",
+      "kind": "promo"
+    },
+    {
+      "date": "2027-01-02",
+      "firm": "FundedNext",
+      "field": "promotion (20000 (Stellar Instant))",
+      "old": "[{\"code\": null, \"discount\": \"20% OFF\", \"source_note\": \"FundedNext official site sale price 2026-12-24\"}, {\"code\": \"DSTR\", \"discount\": \"up to 41%\", \"expiry\": null}, {\"code\": \"NOVSTR\", \"discount\": \"up to 41%\", \"expiry\": null}, {\"code\": \"NOVINS\", \"discount\": \"FLAT 30% OFF All Stellar Instant Accounts\", \"expiry\": \"2026-11-22\"}]",
+      "new": "[{\"code\": null, \"discount\": \"27% OFF\", \"source_note\": \"FundedNext official site sale price 2027-01-02\"}]",
+      "source": "https://fundednext.com/cfds",
+      "kind": "promo"
+    },
+    {
+      "date": "2027-01-02",
+      "firm": "FundedNext",
+      "field": "promotion (5000 (Stellar Lite))",
+      "old": "[{\"code\": null, \"discount\": \"20% OFF\", \"source_note\": \"FundedNext official site sale price 2026-12-24\"}, {\"code\": \"DSTR\", \"discount\": \"up to 41%\", \"expiry\": null}, {\"code\": \"NOVSTR\", \"discount\": \"up to 41%\", \"expiry\": null}]",
+      "new": "[{\"code\": null, \"discount\": \"27% OFF\", \"source_note\": \"FundedNext official site sale price 2027-01-02\"}]",
+      "source": "https://fundednext.com/cfds",
+      "kind": "promo"
+    },
+    {
+      "date": "2027-01-02",
+      "firm": "FundedNext",
+      "field": "promotion (10000 (Stellar Lite))",
+      "old": "[{\"code\": null, \"discount\": \"20% OFF\", \"source_note\": \"FundedNext official site sale price 2026-12-24\"}, {\"code\": \"DSTR\", \"discount\": \"up to 41%\", \"expiry\": null}, {\"code\": \"NOVSTR\", \"discount\": \"up to 41%\", \"expiry\": null}]",
+      "new": "[{\"code\": null, \"discount\": \"27% OFF\", \"source_note\": \"FundedNext official site sale price 2027-01-02\"}]",
+      "source": "https://fundednext.com/cfds",
+      "kind": "promo"
+    },
+    {
+      "date": "2027-01-02",
+      "firm": "FundedNext",
+      "field": "promotion (25000 (Stellar Lite))",
+      "old": "[{\"code\": null, \"discount\": \"20% OFF\", \"source_note\": \"FundedNext official site sale price 2026-12-24\"}, {\"code\": \"DSTR\", \"discount\": \"up to 41%\", \"expiry\": null}, {\"code\": \"NOVSTR\", \"discount\": \"up to 41%\", \"expiry\": null}]",
+      "new": "[{\"code\": null, \"discount\": \"27% OFF\", \"source_note\": \"FundedNext official site sale price 2027-01-02\"}]",
+      "source": "https://fundednext.com/cfds",
+      "kind": "promo"
+    },
+    {
+      "date": "2027-01-02",
+      "firm": "FundedNext",
+      "field": "promotion (50000 (Stellar Lite))",
+      "old": "[{\"code\": null, \"discount\": \"20% OFF\", \"source_note\": \"FundedNext official site sale price 2026-12-24\"}, {\"code\": \"DSTR\", \"discount\": \"up to 41%\", \"expiry\": null}, {\"code\": \"NOVSTR\", \"discount\": \"up to 41%\", \"expiry\": null}]",
+      "new": "[{\"code\": null, \"discount\": \"27% OFF\", \"source_note\": \"FundedNext official site sale price 2027-01-02\"}]",
+      "source": "https://fundednext.com/cfds",
+      "kind": "promo"
+    },
+    {
+      "date": "2027-01-02",
+      "firm": "FundedNext",
+      "field": "promotion (100000 (Stellar Lite))",
+      "old": "[{\"code\": null, \"discount\": \"20% OFF\", \"source_note\": \"FundedNext official site sale price 2026-12-24\"}, {\"code\": \"DSTR\", \"discount\": \"up to 41%\", \"expiry\": null}, {\"code\": \"NOVSTR\", \"discount\": \"up to 41%\", \"expiry\": null}]",
+      "new": "[{\"code\": null, \"discount\": \"27% OFF\", \"source_note\": \"FundedNext official site sale price 2027-01-02\"}]",
+      "source": "https://fundednext.com/cfds",
+      "kind": "promo"
+    },
+    {
+      "date": "2027-01-02",
+      "firm": "FundedNext",
+      "field": "promotion (200000 (Stellar Lite))",
+      "old": "[{\"code\": null, \"discount\": \"20% OFF\", \"source_note\": \"FundedNext official site sale price 2026-12-24\"}, {\"code\": \"DSTR\", \"discount\": \"up to 41%\", \"expiry\": null}, {\"code\": \"NOVSTR\", \"discount\": \"up to 41%\", \"expiry\": null}]",
+      "new": "[{\"code\": null, \"discount\": \"27% OFF\", \"source_note\": \"FundedNext official site sale price 2027-01-02\"}]",
+      "source": "https://fundednext.com/cfds",
+      "kind": "promo"
+    },
     {
       "date": "2027-01-01",
       "firm": "Alpha Capital Group",
@@ -2501,204 +2699,6 @@
       "old": "",
       "new": "10.0",
       "source": "https://the5ers.com/high-stakes/",
-      "kind": "rule"
-    },
-    {
-      "date": "2026-10-31",
-      "firm": "The5ers",
-      "field": "plan added (10000 (High Stakes New))",
-      "old": "",
-      "new": "69.0",
-      "source": "https://the5ers.com/high-stakes/",
-      "kind": "other"
-    },
-    {
-      "date": "2026-10-31",
-      "firm": "The5ers",
-      "field": "daily_loss_pct (10000 (High Stakes New))",
-      "old": "",
-      "new": "5.0",
-      "source": "https://the5ers.com/high-stakes/",
-      "kind": "rule"
-    },
-    {
-      "date": "2026-10-31",
-      "firm": "The5ers",
-      "field": "max_drawdown_pct (10000 (High Stakes New))",
-      "old": "",
-      "new": "10.0",
-      "source": "https://the5ers.com/high-stakes/",
-      "kind": "rule"
-    },
-    {
-      "date": "2026-10-31",
-      "firm": "The5ers",
-      "field": "profit_target_pct (10000 (High Stakes New))",
-      "old": "",
-      "new": "10.0",
-      "source": "https://the5ers.com/high-stakes/",
-      "kind": "rule"
-    },
-    {
-      "date": "2026-10-31",
-      "firm": "The5ers",
-      "field": "plan added (25000 (High Stakes New))",
-      "old": "",
-      "new": "176.0",
-      "source": "https://the5ers.com/high-stakes/",
-      "kind": "other"
-    },
-    {
-      "date": "2026-10-31",
-      "firm": "The5ers",
-      "field": "daily_loss_pct (25000 (High Stakes New))",
-      "old": "",
-      "new": "5.0",
-      "source": "https://the5ers.com/high-stakes/",
-      "kind": "rule"
-    },
-    {
-      "date": "2026-10-31",
-      "firm": "The5ers",
-      "field": "max_drawdown_pct (25000 (High Stakes New))",
-      "old": "",
-      "new": "10.0",
-      "source": "https://the5ers.com/high-stakes/",
-      "kind": "rule"
-    },
-    {
-      "date": "2026-10-31",
-      "firm": "The5ers",
-      "field": "profit_target_pct (25000 (High Stakes New))",
-      "old": "",
-      "new": "10.0",
-      "source": "https://the5ers.com/high-stakes/",
-      "kind": "rule"
-    },
-    {
-      "date": "2026-10-31",
-      "firm": "The5ers",
-      "field": "plan added (50000 (High Stakes New))",
-      "old": "",
-      "new": "249.0",
-      "source": "https://the5ers.com/high-stakes/",
-      "kind": "other"
-    },
-    {
-      "date": "2026-10-31",
-      "firm": "The5ers",
-      "field": "daily_loss_pct (50000 (High Stakes New))",
-      "old": "",
-      "new": "4.0",
-      "source": "https://the5ers.com/high-stakes/",
-      "kind": "rule"
-    },
-    {
-      "date": "2026-10-31",
-      "firm": "The5ers",
-      "field": "max_drawdown_pct (50000 (High Stakes New))",
-      "old": "",
-      "new": "8.0",
-      "source": "https://the5ers.com/high-stakes/",
-      "kind": "rule"
-    },
-    {
-      "date": "2026-10-31",
-      "firm": "The5ers",
-      "field": "profit_target_pct (50000 (High Stakes New))",
-      "old": "",
-      "new": "10.0",
-      "source": "https://the5ers.com/high-stakes/",
-      "kind": "rule"
-    },
-    {
-      "date": "2026-10-31",
-      "firm": "The5ers",
-      "field": "plan added (100000 (High Stakes New))",
-      "old": "",
-      "new": "405.0",
-      "source": "https://the5ers.com/high-stakes/",
-      "kind": "other"
-    },
-    {
-      "date": "2026-10-31",
-      "firm": "The5ers",
-      "field": "daily_loss_pct (100000 (High Stakes New))",
-      "old": "",
-      "new": "4.0",
-      "source": "https://the5ers.com/high-stakes/",
-      "kind": "rule"
-    },
-    {
-      "date": "2026-10-31",
-      "firm": "The5ers",
-      "field": "max_drawdown_pct (100000 (High Stakes New))",
-      "old": "",
-      "new": "8.0",
-      "source": "https://the5ers.com/high-stakes/",
-      "kind": "rule"
-    },
-    {
-      "date": "2026-10-31",
-      "firm": "The5ers",
-      "field": "profit_target_pct (100000 (High Stakes New))",
-      "old": "",
-      "new": "10.0",
-      "source": "https://the5ers.com/high-stakes/",
-      "kind": "rule"
-    },
-    {
-      "date": "2026-10-31",
-      "firm": "FundedNext",
-      "field": "promotion",
-      "old": "{\"code\": \"FNTRICK\", \"discount\": \"up to 41%\", \"expiry\": null}",
-      "new": "{\"code\": null, \"discount\": \"\", \"expiry\": null, \"scoped\": [{\"code\": \"FNFLEX\", \"discount\": \"up to 47% off\", \"expiry\": null, \"scope\": \"futures flex\"}, {\"code\": \"RAPID\", \"discount\": \"up to 50% off\", \"expiry\": null, \"scope\": \"futures rapid\"}, {\"code\": \"FNDIRECT\", \"discount\": \"up to 40% off\", \"expiry\": null, \"scope\": \"futures direct\"}]}",
-      "source": "https://fundednext.com/cfds",
-      "kind": "promo"
-    },
-    {
-      "date": "2026-10-31",
-      "firm": "Top One Futures",
-      "field": "plan added (25000 (Elite Daily))",
-      "old": "",
-      "new": "178.0",
-      "source": "https://toponefutures.com/",
-      "kind": "other"
-    },
-    {
-      "date": "2026-10-31",
-      "firm": "Top One Futures",
-      "field": "drawdown_type (25000 (Elite Daily))",
-      "old": "",
-      "new": "eod",
-      "source": "https://toponefutures.com/",
-      "kind": "rule"
-    },
-    {
-      "date": "2026-10-31",
-      "firm": "Top One Futures",
-      "field": "profit_split (25000 (Elite Daily))",
-      "old": "",
-      "new": "90",
-      "source": "https://toponefutures.com/",
-      "kind": "rule"
-    },
-    {
-      "date": "2026-10-31",
-      "firm": "Top One Futures",
-      "field": "plan added (100000 (Elite Daily))",
-      "old": "",
-      "new": "398.0",
-      "source": "https://toponefutures.com/",
-      "kind": "other"
-    },
-    {
-      "date": "2026-10-31",
-      "firm": "Top One Futures",
-      "field": "drawdown_type (100000 (Elite Daily))",
-      "old": "",
-      "new": "eod",
-      "source": "https://toponefutures.com/",
       "kind": "rule"
     }
   ]
